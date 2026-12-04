@@ -11,7 +11,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = 'https://gi.yatta.moe/api/v2/%s/avatar'
 UA = {'User-Agent': 'genshin-team-builder'}
 EL = {'Wind': 'anemo', 'Rock': 'geo', 'Electric': 'electro', 'Grass': 'dendro', 'Water': 'hydro', 'Fire': 'pyro', 'Ice': 'cryo'}
-ELZH = {'anemo': '風', 'geo': '岩', 'electro': '雷', 'dendro': '草', 'hydro': '水', 'pyro': '火', 'cryo': '冰'}
+ELNAME = {  # 旅行者元素後綴
+    'zh-TW': {'anemo': '風', 'geo': '岩', 'electro': '雷', 'dendro': '草', 'hydro': '水', 'pyro': '火', 'cryo': '冰'},
+    'zh-CN': {'anemo': '风', 'geo': '岩', 'electro': '雷', 'dendro': '草', 'hydro': '水', 'pyro': '火', 'cryo': '冰'},
+    'ja': {'anemo': '風', 'geo': '岩', 'electro': '雷', 'dendro': '草', 'hydro': '水', 'pyro': '炎', 'cryo': '氷'},
+    'en': {'anemo': 'Anemo', 'geo': 'Geo', 'electro': 'Electro', 'dendro': 'Dendro', 'hydro': 'Hydro', 'pyro': 'Pyro', 'cryo': 'Cryo'},
+}
+TRAVELER = {'zh-TW': '旅行者（%s）', 'zh-CN': '旅行者（%s）', 'ja': '旅人（%s）', 'en': 'Traveler (%s)'}
+LANGS = {'zh-TW': 'cht', 'zh-CN': 'chs', 'ja': 'jp', 'en': 'en'}
 WP = {'SWORD_ONE_HAND': 'sword', 'CLAYMORE': 'claymore', 'POLE': 'polearm', 'CATALYST': 'catalyst', 'BOW': 'bow'}
 # 較長的英文名縮寫成好記的 key（teams.js 使用這些 key）
 RENAME = {'kaedeharakazuha': 'kazuha', 'kamisatoayaka': 'ayaka', 'raidenshogun': 'raiden', 'kujousara': 'sara',
@@ -24,26 +31,29 @@ def get(url):
 
 
 def main():
-    cht = json.loads(get(API % 'cht'))['data']['items']
-    en = json.loads(get(API % 'en'))['data']['items']
+    import sys
+    sys.stdout.reconfigure(encoding='utf-8')
+    data = {lang: json.loads(get(API % code))['data']['items'] for lang, code in LANGS.items()}
+    cht, en = data['zh-TW'], data['en']
     chars = []
     for k, x in sorted(cht.items(), key=lambda kv: kv[1]['release']):
         if x['element'] not in EL or k.startswith('10000005'):
             continue  # 略過無元素角色（奇偶）與重複的男主旅行者
         el = EL[x['element']]
         if k.startswith('10000007'):
-            key, name, ename = 'traveler-' + el, '旅行者（%s）' % ELZH[el], 'Traveler (%s)' % el.capitalize()
+            key = 'traveler-' + el
+            names = {lang: TRAVELER[lang] % ELNAME[lang][el] for lang in LANGS}
         else:
             ename = en[k]['name'] if k in en else x['route']
             key = re.sub(r'[^a-z0-9]+', '', ename.lower())
             key = RENAME.get(key, key)
-            name = x['name']
+            names = {lang: (data[lang][k]['name'] if k in data[lang] else x['name']) for lang in LANGS}
         fn = x['icon'].replace('UI_AvatarIcon_', '') + '.png'
         path = os.path.join(ROOT, 'assets', 'avatars', fn)
         if not os.path.exists(path):
             print('下載頭像', fn)
             open(path, 'wb').write(get('https://gi.yatta.moe/assets/UI/%s.png' % x['icon']))
-        chars.append(dict(key=key, name=name, en=ename, rarity=x['rank'], element=el, weapon=WP[x['weaponType'][7:]],
+        chars.append(dict(key=key, names=names, rarity=x['rank'], element=el, weapon=WP[x['weaponType'][7:]],
                           region=x.get('region', ''), release=time.strftime('%Y-%m-%d', time.gmtime(x['release'])),
                           img='assets/avatars/' + fn))
     with open(os.path.join(ROOT, 'js', 'characters.js'), 'w', encoding='utf-8') as f:

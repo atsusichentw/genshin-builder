@@ -53,7 +53,7 @@
         if (con >= +lvl) {
           const [p, text] = table[lvl];
           pts += p;
-          if (text) notes.push(`${c.name} C${lvl}：${text}`);
+          if (text) notes.push({ key, lvl: +lvl, text });
         }
       });
       // 沒列在表上的層數給一點基本分
@@ -211,8 +211,7 @@
       }
       if (sus) members.push(sus);
       teams.push({
-        tpl: { id: 'free-' + t, name: `${charMap[dps].name} 自由組合`, tier: 'C', tags: ['自由組合'],
-          note: '剩餘角色裡沒有符合攻略範本的組合，這是依「主C＋增益＋生存」原則自動湊出的隊伍，建議依實際練度調整。' },
+        tpl: { id: 'free-' + t, name: `{${dps}} 自由組合`, tier: 'C', tags: ['自由組合'], freeNote: true },
         picks: members.map((k, i) => ({ key: k, q: 1, src: 0 })),
         score: 40,
         why: [],

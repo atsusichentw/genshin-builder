@@ -2,21 +2,53 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>原神配隊小幫手</title>
   <meta name="description" content="勾選你擁有的原神角色與命座，自動依照攻略幫你排出最適合的隊伍。">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+  <meta name="theme-color" content="#12141c" id="meta-theme">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/icons/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <script>
+    // 在畫面繪製前套用主題，避免閃爍
+    (function () {
+      var t = localStorage.getItem('gtb-theme');
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
-      <h1>原神配隊小幫手</h1>
-      <p class="sub">勾選你擁有的角色與命座 → 選擇要配幾隊 → 依攻略自動排出互不重複的最佳隊伍</p>
+      <div class="topbar">
+        <h1 data-i18n="title">原神配隊小幫手</h1>
+        <div class="top-actions">
+          <button class="btn ghost small" id="btn-install" hidden data-i18n="install">安裝 App</button>
+          <label class="lang">
+            <span class="sr-only" data-i18n="language">語言</span>
+            <select id="lang-select" aria-label="Language">
+              <option value="zh-TW">繁體中文</option>
+              <option value="zh-CN">简体中文</option>
+              <option value="ja">日本語</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <button class="icon-btn" id="btn-theme" aria-label="theme">
+            <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+            <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="sub" data-i18n="subtitle"></p>
       <ol class="steps">
-        <li><b>1</b> 點選頭像標記已擁有的角色</li>
-        <li><b>2</b> 設定命座（C0–C6），可用 ★ 指定一定要上場的角色</li>
-        <li><b>3</b> 選擇隊伍數量，按「開始配隊」</li>
+        <li><b>1</b> <span data-i18n="step1"></span></li>
+        <li><b>2</b> <span data-i18n="step2"></span></li>
+        <li><b>3</b> <span data-i18n="step3"></span></li>
       </ol>
     </div>
   </header>
@@ -24,29 +56,31 @@
   <main class="wrap">
     <section class="panel" id="roster-panel">
       <div class="panel-head">
-        <h2>我的角色 <span class="count" id="owned-count">0</span></h2>
+        <h2><span data-i18n="myChars">我的角色</span> <span class="count" id="owned-count">0</span></h2>
         <div class="tools">
-          <button class="btn ghost" id="btn-select-visible" title="把目前篩選出來的角色全部標記為已擁有">全選目前列表</button>
-          <button class="btn ghost" id="btn-clear" title="清除所有已擁有角色">全部清除</button>
-          <button class="btn ghost" id="btn-share">複製分享連結</button>
-          <button class="btn ghost" id="btn-export">匯出</button>
-          <button class="btn ghost" id="btn-import">匯入</button>
+          <button class="btn ghost" id="btn-select-visible" data-i18n="selectVisible" data-i18n-title="selectVisibleTip"></button>
+          <button class="btn ghost" id="btn-clear" data-i18n="clearAll"></button>
+          <button class="btn ghost" id="btn-share" data-i18n="share"></button>
+          <button class="btn ghost" id="btn-export" data-i18n="export"></button>
+          <button class="btn ghost" id="btn-import" data-i18n="import"></button>
         </div>
       </div>
 
       <div class="filters">
-        <input type="search" id="search" placeholder="搜尋角色（中文或英文）">
-        <div class="chips" id="element-filter"></div>
-        <div class="chips" id="rarity-filter">
-          <button class="chip" data-rarity="5">5★</button>
-          <button class="chip" data-rarity="4">4★</button>
+        <input type="search" id="search" data-i18n-ph="searchPh">
+        <div class="filter-row">
+          <div class="chips" id="element-filter"></div>
+          <div class="chips" id="rarity-filter">
+            <button class="chip" data-rarity="5">5★</button>
+            <button class="chip" data-rarity="4">4★</button>
+          </div>
         </div>
-        <label class="toggle"><input type="checkbox" id="only-owned"> 只顯示已擁有</label>
+        <label class="toggle"><input type="checkbox" id="only-owned"> <span data-i18n="onlyOwned"></span></label>
         <select id="sort">
-          <option value="new">依推出時間（新→舊）</option>
-          <option value="old">依推出時間（舊→新）</option>
-          <option value="element">依元素</option>
-          <option value="rarity">依稀有度</option>
+          <option value="new" data-i18n="sortNew"></option>
+          <option value="old" data-i18n="sortOld"></option>
+          <option value="element" data-i18n="sortElement"></option>
+          <option value="rarity" data-i18n="sortRarity"></option>
         </select>
       </div>
 
@@ -54,22 +88,23 @@
     </section>
 
     <section class="panel" id="build-panel">
-      <div class="panel-head"><h2>配隊設定</h2></div>
+      <div class="panel-head"><h2 data-i18n="buildSettings"></h2></div>
       <div class="build-row">
-        <label>要配出幾隊？</label>
+        <label class="howmany" data-i18n="howMany"></label>
         <div class="stepper">
-          <button class="btn" id="team-minus">−</button>
+          <button class="btn" id="team-minus" aria-label="-">−</button>
           <span id="team-count">2</span>
-          <button class="btn" id="team-plus">＋</button>
+          <button class="btn" id="team-plus" aria-label="+">＋</button>
         </div>
         <div class="presets">
-          <button class="chip" data-n="2">深淵（2隊）</button>
-          <button class="chip" data-n="3">3隊</button>
-          <button class="chip" data-n="4">4隊</button>
+          <button class="chip" data-n="2" data-i18n="presetAbyss"></button>
+          <button class="chip" data-n="3" data-i18n-n="3"></button>
+          <button class="chip" data-n="4" data-i18n-n="4"></button>
         </div>
-        <label class="toggle"><input type="checkbox" id="opt-sustain" checked> 盡量讓每隊都有治療／護盾</label>
-        <button class="btn primary big" id="btn-build">開始配隊</button>
+        <label class="toggle sustain"><input type="checkbox" id="opt-sustain" checked> <span data-i18n="optSustain"></span></label>
+        <button class="btn primary big" id="btn-build" data-i18n="build"></button>
       </div>
+      <label class="toggle sustain mobile-only"><input type="checkbox" id="opt-sustain-m" checked> <span data-i18n="optSustain"></span></label>
       <p class="hint" id="build-hint"></p>
     </section>
 
@@ -77,23 +112,24 @@
   </main>
 
   <footer class="site-footer wrap">
-    <p>配隊資料整理自 Game8、KeqingMains、genshin.gg、Prydwen 等社群攻略（2026 年 12 月，7.2 版本），分數僅供參考，實際強度仍與練度、聖遺物、武器有關。</p>
-    <p>角色頭像來源：Project Amber（gi.yatta.moe）。本站為非官方粉絲作品，原神相關圖像版權屬於 HoYoverse。</p>
+    <p data-i18n="footer1"></p>
+    <p data-i18n="footer2"></p>
   </footer>
 
   <dialog id="io-dialog">
     <form method="dialog">
-      <h3 id="io-title">匯出／匯入</h3>
+      <h3 id="io-title"></h3>
       <textarea id="io-text" rows="8"></textarea>
       <div class="dialog-actions">
-        <button class="btn ghost" value="cancel">關閉</button>
-        <button class="btn primary" id="io-apply" value="apply">套用</button>
+        <button class="btn ghost" value="cancel" data-i18n="close"></button>
+        <button class="btn primary" id="io-apply" value="apply" data-i18n="apply"></button>
       </div>
     </form>
   </dialog>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="js/i18n.js"></script>
   <script src="js/characters.js"></script>
   <script src="js/teams.js"></script>
   <script src="js/solver.js"></script>

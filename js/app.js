@@ -2,19 +2,98 @@
   'use strict';
 
   const STORE_KEY = 'genshin-team-builder-v1';
-  const ELEMENTS = [
-    ['pyro', '火'], ['hydro', '水'], ['anemo', '風'], ['electro', '雷'], ['dendro', '草'], ['cryo', '冰'], ['geo', '岩'],
-  ];
-  const EL_ORDER = Object.fromEntries(ELEMENTS.map(([k], i) => [k, i]));
+  const LANG_KEY = 'gtb-lang';
+  const THEME_KEY = 'gtb-theme';
+  const LANGS = ['zh-TW', 'zh-CN', 'ja', 'en'];
+  const HTML_LANG = { 'zh-TW': 'zh-Hant-TW', 'zh-CN': 'zh-Hans-CN', ja: 'ja', en: 'en' };
+  const ELEMENTS = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo'];
+  const EL_ORDER = Object.fromEntries(ELEMENTS.map((k, i) => [k, i]));
   const { charMap, isSustain } = window.Solver;
+  const { ui: UI, phrases: PHRASES } = window.I18N;
 
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const fmt = (s) => esc(s || '').replace(/\{([\w-]+)\}/g, (m, k) => (charMap[k] ? charMap[k].name : k));
+
+  // ---------- 語言 ----------
+  function detectLang() {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (LANGS.includes(saved)) return saved;
+    for (const l of navigator.languages || [navigator.language || '']) {
+      const s = l.toLowerCase();
+      if (s.startsWith('zh')) return /cn|sg|hans/.test(s) ? 'zh-CN' : 'zh-TW';
+      if (s.startsWith('ja')) return 'ja';
+      if (s.startsWith('en')) return 'en';
+    }
+    return 'zh-TW';
+  }
+  let lang = detectLang();
+
+  /** 介面字串，{n} 等參數以 vars 代入 */
+  function t(id, vars) {
+    const e = UI[id];
+    let s = e ? (e[lang] || e['zh-TW']) : id;
+    if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+    return s;
+  }
+  /** 攻略資料中的繁中片語 → 目前語言 */
+  function tp(s) {
+    if (lang === 'zh-TW' || !s) return s;
+    const e = PHRASES[s.trim()];
+    return e && e[lang] ? e[lang] : s;
+  }
+  const nameOf = (key) => { const c = charMap[key]; return c ? (c.names[lang] || c.names['zh-TW']) : key; };
+  /** 把「{key} 片語」形式的字串翻譯並代入角色名，回傳安全的 HTML */
+  function fmt(s) {
+    if (!s) return '';
+    const whole = tp(s);
+    if (whole !== s) return esc(whole).replace(/\{([\w-]+)\}/g, (m, k) => esc(nameOf(k)));
+    // 逐段翻譯：「{a}＋{b} 星輝超導」
+    return s.split(/(\{[\w-]+\})/).map((seg) => {
+      const m = seg.match(/^\{([\w-]+)\}$/);
+      if (m) return esc(nameOf(m[1]));
+      if (!seg.trim()) return esc(seg);
+      const lead = seg.match(/^\s*/)[0], trail = seg.match(/\s*$/)[0];
+      return esc(lead + tp(seg.trim()) + trail);
+    }).join('').replace(/\s{2,}/g, ' ');
+  }
+
+  function applyStaticI18n() {
+    document.documentElement.lang = HTML_LANG[lang];
+    document.title = t('title');
+    document.querySelector('meta[name="description"]').content = t('metaDesc');
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => { el.title = t(el.dataset.i18nTitle); });
+    document.querySelectorAll('[data-i18n-n]').forEach((el) => { el.textContent = t('teamsN', { n: el.dataset.i18nN }); });
+    $('#lang-select').value = lang;
+    renderElementChips();
+    updateThemeButton();
+  }
+
+  // ---------- 主題 ----------
+  const getTheme = () => document.documentElement.dataset.theme || 'dark';
+  function setTheme(th) {
+    document.documentElement.dataset.theme = th;
+    localStorage.setItem(THEME_KEY, th);
+    updateThemeButton();
+  }
+  function updateThemeButton() {
+    const th = getTheme();
+    const label = th === 'dark' ? t('themeLight') : t('themeDark');
+    $('#btn-theme').title = label;
+    $('#btn-theme').setAttribute('aria-label', label);
+    $('#meta-theme').content = th === 'dark' ? '#12141c' : '#f3efe6';
+  }
+  $('#btn-theme').addEventListener('click', () => setTheme(getTheme() === 'dark' ? 'light' : 'dark'));
+  // 使用者沒有手動選過時，跟隨系統
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+    if (!localStorage.getItem(THEME_KEY)) { document.documentElement.dataset.theme = e.matches ? 'light' : 'dark'; updateThemeButton(); }
+  });
 
   // ---------- 狀態 ----------
   let state = { roster: {}, teams: 2, sustain: true };
   let autoBuild = false;
+  let lastResult = null;
   const filter = { q: '', elements: new Set(), rarity: new Set(), onlyOwned: false, sort: 'new' };
 
   function load() {
@@ -28,10 +107,9 @@
       const r = decodeRoster(decodeURIComponent(m[1]));
       const n = location.hash.match(/n=(\d+)/);
       if (n) state.teams = Math.max(1, Math.min(10, +n[1]));
-      if (Object.keys(r).length) { state.roster = r; save(); toast('已從分享連結載入角色'); autoBuild = true; }
+      if (Object.keys(r).length) { state.roster = r; save(); setTimeout(() => toast(t('loadedShare')), 300); autoBuild = true; }
       history.replaceState(null, '', location.pathname);
     }
-    // 移除不存在的角色
     Object.keys(state.roster).forEach((k) => { if (!charMap[k]) delete state.roster[k]; });
   }
   function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
@@ -62,7 +140,7 @@
   function visibleChars() {
     const q = filter.q.trim().toLowerCase();
     return sortedChars().filter((c) =>
-      (!q || c.name.toLowerCase().includes(q) || c.en.toLowerCase().includes(q) || c.key.includes(q)) &&
+      (!q || c.key.includes(q) || Object.values(c.names).some((n) => n.toLowerCase().includes(q))) &&
       (!filter.elements.size || filter.elements.has(c.element)) &&
       (!filter.rarity.size || filter.rarity.has(c.rarity)) &&
       (!filter.onlyOwned || state.roster[c.key]));
@@ -71,22 +149,24 @@
   function cardHTML(c) {
     const r = state.roster[c.key];
     const con = r ? r.con : 0;
+    const name = esc(nameOf(c.key));
     let cons = '';
-    for (let i = 1; i <= 6; i++) cons += `<button data-con="${i}" class="${r && i <= con ? 'on' : ''}" title="${i} 命（再點一次可降回）">${i}</button>`;
+    for (let i = 1; i <= 6; i++) cons += `<button data-con="${i}" class="${r && i <= con ? 'on' : ''}" title="${esc(t('conTip', { n: i }))}" aria-label="C${i}">${i}</button>`;
     return `<div class="card r${c.rarity} ${r ? 'owned' : ''}" data-key="${c.key}">
-      <button class="face" title="${esc(c.name)}（點擊切換擁有）">
-        <img src="${c.img}" alt="${esc(c.name)}" loading="lazy">
+      <button class="face" title="${name} — ${esc(t('cardTip'))}" aria-pressed="${!!r}">
+        <img src="${c.img}" alt="${name}" loading="lazy" decoding="async">
         <span class="el el-${c.element}"></span>
         <span class="clabel">C${con}</span>
       </button>
-      <button class="pin ${r && r.pin ? 'on' : ''}" title="一定要上場">★</button>
-      <div class="name">${esc(c.name)}</div>
+      <button class="pin ${r && r.pin ? 'on' : ''}" title="${esc(t('pinTip'))}" aria-label="${esc(t('pinTip'))}">★</button>
+      <div class="name">${name}</div>
       <div class="cons">${cons}</div>
+      <div class="cstep"><button data-step="-1" aria-label="-">−</button><b>C${con}</b><button data-step="1" aria-label="+">＋</button></div>
     </div>`;
   }
 
   function renderRoster() {
-    $('#roster').innerHTML = visibleChars().map(cardHTML).join('') || '<p class="hint">沒有符合條件的角色</p>';
+    $('#roster').innerHTML = visibleChars().map(cardHTML).join('') || `<p class="hint">${esc(t('noMatch'))}</p>`;
     updateCount();
   }
   function updateCard(key) {
@@ -97,25 +177,27 @@
   function updateCount() {
     const n = Object.keys(state.roster).length;
     $('#owned-count').textContent = n;
-    $('#build-hint').textContent = n < 4
-      ? '請先在上方點選至少 4 位擁有的角色。'
-      : `已選 ${n} 位角色，最多可配出 ${Math.floor(n / 4)} 隊。`;
+    $('#build-hint').textContent = n < 4 ? t('hintNeed4') : t('hintSelected', { n, m: Math.floor(n / 4) });
   }
 
   $('#roster').addEventListener('click', (e) => {
     const card = e.target.closest('.card');
     if (!card) return;
     const key = card.dataset.key;
+    const r = state.roster[key];
     const conBtn = e.target.closest('[data-con]');
+    const stepBtn = e.target.closest('[data-step]');
     if (conBtn) {
-      if (!state.roster[key]) return;
+      if (!r) return;
       const v = +conBtn.dataset.con;
-      // 再點一次同一格 → 降一層
-      state.roster[key].con = state.roster[key].con === v ? v - 1 : v;
+      r.con = r.con === v ? v - 1 : v; // 再點一次同一格 → 降一層
+    } else if (stepBtn) {
+      if (!r) return;
+      r.con = Math.max(0, Math.min(6, r.con + +stepBtn.dataset.step));
     } else if (e.target.closest('.pin')) {
-      if (state.roster[key]) state.roster[key].pin = !state.roster[key].pin;
+      if (r) r.pin = !r.pin;
     } else if (e.target.closest('.face')) {
-      if (state.roster[key]) delete state.roster[key];
+      if (r) delete state.roster[key];
       else state.roster[key] = { con: 0, pin: false };
     } else return;
     save();
@@ -123,8 +205,10 @@
   });
 
   // ---------- 篩選 ----------
-  $('#element-filter').innerHTML = ELEMENTS.map(([k, n]) =>
-    `<button class="chip" data-el="${k}"><span class="dot el-${k}"></span>${n}</button>`).join('');
+  function renderElementChips() {
+    $('#element-filter').innerHTML = ELEMENTS.map((k) =>
+      `<button class="chip ${filter.elements.has(k) ? 'active' : ''}" data-el="${k}"><span class="dot el-${k}"></span>${esc(t('el_' + k))}</button>`).join('');
+  }
   $('#element-filter').addEventListener('click', (e) => {
     const b = e.target.closest('[data-el]'); if (!b) return;
     const k = b.dataset.el;
@@ -149,22 +233,23 @@
   });
   $('#btn-clear').addEventListener('click', () => {
     if (!Object.keys(state.roster).length) return;
-    if (!confirm('確定要清除所有已擁有的角色嗎？')) return;
+    if (!confirm(t('confirmClear'))) return;
     state.roster = {}; save(); renderRoster();
+    lastResult = null;
     $('#results').innerHTML = '';
   });
 
   // ---------- 匯出 / 匯入 / 分享 ----------
   const dlg = $('#io-dialog');
   $('#btn-export').addEventListener('click', () => {
-    $('#io-title').textContent = '匯出角色資料（複製下方文字保存）';
+    $('#io-title').textContent = t('ioExportTitle');
     $('#io-text').value = encodeRoster(state.roster);
     $('#io-apply').style.display = 'none';
     dlg.showModal();
     $('#io-text').select();
   });
   $('#btn-import').addEventListener('click', () => {
-    $('#io-title').textContent = '匯入角色資料（貼上之前匯出的文字）';
+    $('#io-title').textContent = t('ioImportTitle');
     $('#io-text').value = '';
     $('#io-apply').style.display = '';
     dlg.showModal();
@@ -172,13 +257,13 @@
   dlg.addEventListener('close', () => {
     if (dlg.returnValue !== 'apply') return;
     const r = decodeRoster($('#io-text').value);
-    if (!Object.keys(r).length) { toast('格式不正確，沒有讀到角色'); return; }
-    state.roster = r; save(); renderRoster(); toast(`已匯入 ${Object.keys(r).length} 位角色`);
+    if (!Object.keys(r).length) { toast(t('ioBad')); return; }
+    state.roster = r; save(); renderRoster(); toast(t('ioImported', { n: Object.keys(r).length }));
   });
   $('#btn-share').addEventListener('click', async () => {
     const url = location.origin + location.pathname + '#n=' + state.teams + '&r=' + encodeURIComponent(encodeRoster(state.roster));
-    try { await navigator.clipboard.writeText(url); toast('分享連結已複製'); }
-    catch (e) { prompt('複製這個連結：', url); }
+    try { await navigator.clipboard.writeText(url); toast(t('shareCopied')); }
+    catch (e) { prompt(t('copyPrompt'), url); }
   });
 
   // ---------- 配隊設定 ----------
@@ -192,94 +277,138 @@
   document.querySelector('.presets').addEventListener('click', (e) => {
     const b = e.target.closest('[data-n]'); if (b) setTeams(+b.dataset.n);
   });
-  $('#opt-sustain').addEventListener('change', (e) => { state.sustain = e.target.checked; save(); });
+  // 桌面版與手機版各有一個「治療／護盾」勾選框，保持同步
+  ['#opt-sustain', '#opt-sustain-m'].forEach((id) => $(id).addEventListener('change', (e) => {
+    state.sustain = e.target.checked; save();
+    $('#opt-sustain').checked = $('#opt-sustain-m').checked = state.sustain;
+  }));
+  $('#btn-build').addEventListener('click', () => build(true));
 
-  $('#btn-build').addEventListener('click', build);
-
-  function build() {
+  function build(scroll) {
     const n = Object.keys(state.roster).length;
-    if (n < 4) { toast('請至少選擇 4 位角色'); return; }
-    const want = state.teams;
-    const res = window.Solver.solve(state.roster, want, { sustain: state.sustain });
-    renderResults(res, want);
-    $('#results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (n < 4) { toast(t('need4')); return; }
+    lastResult = { res: window.Solver.solve(state.roster, state.teams, { sustain: state.sustain }), want: state.teams };
+    renderResults();
+    if (scroll) $('#results').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function roleOf(key, i) {
-    if (i === 0) return '主C';
-    if (isSustain(key)) return '生存';
-    return '輔助';
+    if (i === 0) return t('roleDps');
+    if (isSustain(key)) return t('roleSustain');
+    return t('roleSupport');
   }
 
-  function teamHTML(t, idx) {
+  function teamHTML(tm, idx) {
     const why = [];
-    t.picks.forEach((p, i) => {
+    tm.picks.forEach((p, i) => {
       if (p.src > 0) {
-        const first = t.tpl.parsed && t.tpl.parsed[i][0];
+        const first = tm.tpl.parsed && tm.tpl.parsed[i][0];
         if (first && first.type === 'char' && charMap[first.value]) {
-          why.push(`以 ${charMap[p.key].name} 替代攻略首選 ${charMap[first.value].name}${first.minC ? '（C' + first.minC + '）' : ''}`);
+          why.push(t('whySub', { a: nameOf(p.key), b: nameOf(first.value) + (first.minC ? ` (C${first.minC})` : '') }));
         }
       }
-      if (state.roster[p.key] && state.roster[p.key].pin) why.push(`${charMap[p.key].name} 為你指定必上的角色`);
+      if (state.roster[p.key] && state.roster[p.key].pin) why.push(t('whyPin', { a: nameOf(p.key) }));
     });
-    why.push(...t.why);
-    const members = t.picks.map((p, i) => {
+    tm.why.forEach((w) => why.push(t('whyCons', { a: nameOf(w.key), n: w.lvl, t: tp(w.text) })));
+    if (state.sustain && !tm.picks.some((p) => isSustain(p.key))) why.push(t('noSustain'));
+
+    const members = tm.picks.map((p, i) => {
       const c = charMap[p.key];
       const con = state.roster[p.key] ? state.roster[p.key].con : 0;
-      return `<div class="member r${c.rarity} ${p.src > 0 ? 'sub' : ''}">
-        <div class="av"><img src="${c.img}" alt="${esc(c.name)}">
-          <span class="role">${roleOf(p.key, i)}</span>
+      const name = esc(nameOf(p.key));
+      return `<div class="member r${c.rarity}">
+        <div class="av"><img src="${c.img}" alt="${name}">
+          <span class="role">${esc(roleOf(p.key, i))}</span>
           <span class="el el-${c.element}"></span>
-          <span class="clabel">C${con}</span></div>
-        <div class="mname">${esc(c.name)}</div>
+          <span class="clabel">C${con}</span>
+          ${p.src > 0 ? `<span class="subb">${esc(t('subBadge'))}</span>` : ''}</div>
+        <div class="mname">${name}</div>
       </div>`;
     }).join('');
-    const tags = (t.tpl.tags || []).map((x) => `<span class="tag">${esc(x)}</span>`).join('');
-    const sustainWarn = state.sustain && !t.picks.some((p) => isSustain(p.key)) ? '<li>這隊沒有治療或護盾，打高難度時要注意生存</li>' : '';
+    const tags = (tm.tpl.tags || []).map((x) => `<span class="tag">${esc(tp(x))}</span>`).join('');
+    const note = tm.tpl.freeNote ? esc(t('freeNote')) : fmt(tm.tpl.note);
     return `<article class="team">
       <div class="team-top">
-        <span class="team-no">第 ${idx + 1} 隊</span>
-        <span class="team-name">${fmt(t.tpl.name)}</span>
-        <span class="tier tier-${t.tpl.tier}" title="攻略強度評級">${t.tpl.tier}</span>
+        <span class="team-no">${esc(t('teamNo', { n: idx + 1 }))}</span>
+        <span class="team-name">${fmt(tm.tpl.name)}</span>
+        <span class="tier tier-${tm.tpl.tier}" title="${esc(t('tierTip'))}">${tm.tpl.tier}</span>
       </div>
-      <div class="tags">${tags}<span class="score">推薦分數 ${Math.round(t.score)}</span></div>
-      <div class="members" style="margin-top:10px">${members}</div>
-      ${t.tpl.note ? `<p class="team-note">${fmt(t.tpl.note)}</p>` : ''}
-      ${why.length || sustainWarn ? `<ul class="team-why">${why.map((w) => `<li>${esc(w)}</li>`).join('')}${sustainWarn}</ul>` : ''}
+      <div class="tags">${tags}<span class="score">${esc(t('score', { n: Math.round(tm.score) }))}</span></div>
+      <div class="members">${members}</div>
+      ${note ? `<p class="team-note">${note}</p>` : ''}
+      ${why.length ? `<ul class="team-why">${why.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
     </article>`;
   }
 
-  function renderResults(res, want) {
-    let html = `<div class="result-head"><h2>推薦配隊</h2>
-      <span class="total">共 ${res.teams.length} 隊・從 ${res.candidateCount} 種可行組合中挑選</span></div>`;
-    if (res.teams.length < want) {
-      html += `<div class="warn">你的角色數量只夠組出 ${res.teams.length} 隊（每隊 4 人、角色不重複）。</div>`;
-    }
+  function renderResults() {
+    if (!lastResult) return;
+    const { res, want } = lastResult;
+    let html = `<div class="result-head"><h2>${esc(t('resultsTitle'))}</h2>
+      <span class="total">${esc(t('resultsTotal', { n: res.teams.length, m: res.candidateCount }))}</span></div>`;
+    if (res.teams.length < want) html += `<div class="warn">${esc(t('notEnough', { n: res.teams.length }))}</div>`;
     if (res.pinnedMissing.length) {
-      html += `<div class="warn">以下指定必上的角色沒能排進隊伍（找不到適合的組合）：${res.pinnedMissing.map((k) => esc(charMap[k].name)).join('、')}</div>`;
+      html += `<div class="warn">${esc(t('pinnedMissing'))}${res.pinnedMissing.map((k) => esc(nameOf(k))).join(esc(t('listSep')))}</div>`;
     }
     html += `<div class="teams">${res.teams.map(teamHTML).join('')}</div>`;
     if (res.leftovers.length) {
-      html += `<div class="leftover"><h3>未上場的角色（${res.leftovers.length}）</h3><div class="mini-list">${
-        res.leftovers.map((k) => `<div class="mini r${charMap[k].rarity}" title="${esc(charMap[k].name)}"><img src="${charMap[k].img}" alt="${esc(charMap[k].name)}" loading="lazy"></div>`).join('')
+      html += `<div class="leftover"><h3>${esc(t('leftover', { n: res.leftovers.length }))}</h3><div class="mini-list">${
+        res.leftovers.map((k) => `<div class="mini r${charMap[k].rarity}" title="${esc(nameOf(k))}"><img src="${charMap[k].img}" alt="${esc(nameOf(k))}" loading="lazy"></div>`).join('')
       }</div></div>`;
     }
     $('#results').innerHTML = html;
   }
 
+  // ---------- 切換語言 ----------
+  $('#lang-select').addEventListener('change', (e) => {
+    lang = e.target.value;
+    localStorage.setItem(LANG_KEY, lang);
+    applyStaticI18n();
+    renderRoster();
+    renderResults();
+  });
+
   // ---------- Toast ----------
   let toastTimer;
   function toast(msg) {
-    const t = $('#toast');
-    t.textContent = msg; t.classList.add('show');
+    const el = $('#toast');
+    el.textContent = msg; el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  // ---------- PWA ----------
+  let installEvt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    installEvt = e;
+    $('#btn-install').hidden = false;
+  });
+  $('#btn-install').addEventListener('click', async () => {
+    if (!installEvt) return;
+    installEvt.prompt();
+    await installEvt.userChoice;
+    installEvt = null;
+    $('#btn-install').hidden = true;
+  });
+  window.addEventListener('appinstalled', () => { $('#btn-install').hidden = true; });
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', () => {
+      const firstInstall = !navigator.serviceWorker.controller;
+      navigator.serviceWorker.register('sw.js').then((reg) => {
+        const sw = reg.installing || reg.waiting;
+        if (sw && firstInstall) {
+          sw.addEventListener('statechange', () => { if (sw.state === 'activated') toast(t('offlineReady')); });
+        }
+      }).catch((err) => console.warn('SW register failed', err));
+    });
   }
 
   // ---------- 初始化 ----------
   load();
+  applyStaticI18n();
   $('#team-count').textContent = state.teams;
-  $('#opt-sustain').checked = state.sustain;
+  $('#opt-sustain').checked = $('#opt-sustain-m').checked = state.sustain;
   renderRoster();
-  if (autoBuild) build();
+  if (autoBuild) build(false);
 })();
