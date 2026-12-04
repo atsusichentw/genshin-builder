@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>原神配隊小幫手</title>
+  <meta name="description" content="勾選你擁有的原神角色與命座，自動依照攻略幫你排出最適合的隊伍。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>原神配隊小幫手</h1>
+      <p class="sub">勾選你擁有的角色與命座 → 選擇要配幾隊 → 依攻略自動排出互不重複的最佳隊伍</p>
+      <ol class="steps">
+        <li><b>1</b> 點選頭像標記已擁有的角色</li>
+        <li><b>2</b> 設定命座（C0–C6），可用 ★ 指定一定要上場的角色</li>
+        <li><b>3</b> 選擇隊伍數量，按「開始配隊」</li>
+      </ol>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" id="roster-panel">
+      <div class="panel-head">
+        <h2>我的角色 <span class="count" id="owned-count">0</span></h2>
+        <div class="tools">
+          <button class="btn ghost" id="btn-select-visible" title="把目前篩選出來的角色全部標記為已擁有">全選目前列表</button>
+          <button class="btn ghost" id="btn-clear" title="清除所有已擁有角色">全部清除</button>
+          <button class="btn ghost" id="btn-share">複製分享連結</button>
+          <button class="btn ghost" id="btn-export">匯出</button>
+          <button class="btn ghost" id="btn-import">匯入</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input type="search" id="search" placeholder="搜尋角色（中文或英文）">
+        <div class="chips" id="element-filter"></div>
+        <div class="chips" id="rarity-filter">
+          <button class="chip" data-rarity="5">5★</button>
+          <button class="chip" data-rarity="4">4★</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="only-owned"> 只顯示已擁有</label>
+        <select id="sort">
+          <option value="new">依推出時間（新→舊）</option>
+          <option value="old">依推出時間（舊→新）</option>
+          <option value="element">依元素</option>
+          <option value="rarity">依稀有度</option>
+        </select>
+      </div>
+
+      <div class="grid" id="roster"></div>
+    </section>
+
+    <section class="panel" id="build-panel">
+      <div class="panel-head"><h2>配隊設定</h2></div>
+      <div class="build-row">
+        <label>要配出幾隊？</label>
+        <div class="stepper">
+          <button class="btn" id="team-minus">−</button>
+          <span id="team-count">2</span>
+          <button class="btn" id="team-plus">＋</button>
+        </div>
+        <div class="presets">
+          <button class="chip" data-n="2">深淵（2隊）</button>
+          <button class="chip" data-n="3">3隊</button>
+          <button class="chip" data-n="4">4隊</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="opt-sustain" checked> 盡量讓每隊都有治療／護盾</label>
+        <button class="btn primary big" id="btn-build">開始配隊</button>
+      </div>
+      <p class="hint" id="build-hint"></p>
+    </section>
+
+    <section id="results"></section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>配隊資料整理自 Game8、KeqingMains、genshin.gg、Prydwen 等社群攻略（2026 年 12 月，7.2 版本），分數僅供參考，實際強度仍與練度、聖遺物、武器有關。</p>
+    <p>角色頭像來源：Project Amber（gi.yatta.moe）。本站為非官方粉絲作品，原神相關圖像版權屬於 HoYoverse。</p>
+  </footer>
+
+  <dialog id="io-dialog">
+    <form method="dialog">
+      <h3 id="io-title">匯出／匯入</h3>
+      <textarea id="io-text" rows="8"></textarea>
+      <div class="dialog-actions">
+        <button class="btn ghost" value="cancel">關閉</button>
+        <button class="btn primary" id="io-apply" value="apply">套用</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/characters.js"></script>
+  <script src="js/teams.js"></script>
+  <script src="js/solver.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

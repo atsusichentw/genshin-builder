@@ -1,0 +1,248 @@
+// 配隊演算法：
+// 1. 每個隊伍範本（js/teams.js）依玩家擁有的角色展開成數個實際組合並計分
+// 2. 從所有組合中挑出 N 隊「角色互不重複」且總分最高的組合（分支界定搜尋）
+// 3. 湊不滿時，用剩下的角色組出「自由組合」隊伍
+(function () {
+  'use strict';
+
+  const TIER_BASE = { S: 100, A: 88, B: 76, C: 64 };
+  const ROLE_LABEL = ['主C', '', '', ''];
+
+  const charMap = {};
+  window.CHARACTERS.forEach((c) => { charMap[c.key] = c; });
+
+  // 解析 slot 字串，例如 "xingqiu|yelan~.95|#healer~.7|*hydro~.6|fischl@6"
+  function parseSlot(str) {
+    return str.split('|').map((raw) => {
+      let s = raw.trim();
+      let q = 1, minC = 0;
+      const qm = s.match(/~([\d.]+)$/);
+      if (qm) { q = parseFloat(qm[1]); s = s.slice(0, qm.index); }
+      const cm = s.match(/@(\d)$/);
+      if (cm) { minC = parseInt(cm[1], 10); s = s.slice(0, cm.index); }
+      if (s[0] === '#') return { type: 'tag', value: s.slice(1), q, minC };
+      if (s[0] === '*') return { type: 'element', value: s.slice(1), q, minC };
+      return { type: 'char', value: s, q, minC };
+    });
+  }
+
+  // 預先解析所有範本，並檢查 key 是否存在（方便維護資料時抓錯字）
+  const TEMPLATES = window.TEAMS.map((t) => {
+    const slots = t.slots.map(parseSlot);
+    slots.forEach((opts) => opts.forEach((o) => {
+      if (o.type === 'char' && !charMap[o.value]) console.warn('[teams.js] 未知角色 key：', o.value, '於', t.id);
+      if (o.type === 'tag' && !window.TAGS[o.value]) console.warn('[teams.js] 未知標籤：', o.value, '於', t.id);
+    }));
+    return Object.assign({}, t, { parsed: slots });
+  });
+
+  const tagSets = {};
+  Object.keys(window.TAGS).forEach((k) => { tagSets[k] = new Set(window.TAGS[k]); });
+  // 旅行者在遊戲中只有一位：不同元素的旅行者視為同一個角色
+  const ident = (key) => (key.startsWith('traveler-') ? 'traveler' : key);
+  const hasTag = (key, tag) => tagSets[tag] && tagSets[tag].has(key);
+  const isSustain = (key) => hasTag(key, 'healer') || hasTag(key, 'shield');
+
+  // 命座加分：CONS 表中有特別註記的用表格，其餘用通用公式
+  function consBonus(key, con, isCarry) {
+    const table = window.CONS[key];
+    const c = charMap[key];
+    let pts = 0; const notes = [];
+    if (table) {
+      Object.keys(table).forEach((lvl) => {
+        if (con >= +lvl) {
+          const [p, text] = table[lvl];
+          pts += p;
+          if (text) notes.push(`${c.name} C${lvl}：${text}`);
+        }
+      });
+      // 沒列在表上的層數給一點基本分
+      pts += con * (c.rarity === 5 ? 0.3 : 0.1);
+    } else {
+      pts += con * (c.rarity === 5 ? 0.8 : 0.25);
+    }
+    if (isCarry) pts *= 1.5;
+    return { pts, notes };
+  }
+
+  // 角色「泛用強度」：給萬用欄位（#tag / *element）排序用
+  function power(key, roster) {
+    const c = charMap[key];
+    const con = roster[key].con;
+    return (c.rarity === 5 ? 10 : 6) + con * 0.6 + (window.POWER && window.POWER[key] || 0);
+  }
+
+  function resolveOptions(opts, roster) {
+    const out = [];
+    const seen = new Set();
+    const push = (key, q, src) => {
+      if (seen.has(key)) return;
+      seen.add(key);
+      out.push({ key, q, src });
+    };
+    opts.forEach((o, idx) => {
+      if (o.type === 'char') {
+        const r = roster[o.value];
+        if (r && r.con >= o.minC) push(o.value, o.q, idx);
+      } else {
+        const pool = Object.keys(roster).filter((k) =>
+          roster[k].con >= o.minC &&
+          (o.type === 'tag' ? hasTag(k, o.value) : (o.value === 'any' || charMap[k].element === o.value)));
+        pool.sort((a, b) => power(b, roster) - power(a, roster));
+        pool.forEach((k) => push(k, o.q - 0.001 * (pool.length ? 0 : 0), idx));
+      }
+    });
+    return out.slice(0, 10);
+  }
+
+  function scoreTeam(tpl, picks, roster, opts) {
+    const base = TIER_BASE[tpl.tier] || 70;
+    let wsum = 0, wq = 0;
+    picks.forEach((p, i) => { const w = i === 0 ? 2 : 1; wsum += w; wq += w * p.q; });
+    let score = base * (wq / wsum);
+    const why = [];
+    let consPts = 0;
+    picks.forEach((p, i) => {
+      const b = consBonus(p.key, roster[p.key].con, i === 0);
+      consPts += b.pts;
+      why.push(...b.notes);
+    });
+    score += consPts;
+    let pinned = 0;
+    picks.forEach((p) => { if (roster[p.key].pin) pinned++; });
+    score += pinned * 30;
+    if (opts.sustain && !picks.some((p) => isSustain(p.key)) && !tpl.noSustainOk) score -= 8;
+    return { score, why, consPts };
+  }
+
+  // 把一個範本展開成多組實際隊伍
+  function expandTemplate(tpl, roster, opts) {
+    const optLists = tpl.parsed.map((slot) => resolveOptions(slot, roster));
+    if (optLists.some((l) => l.length === 0)) return [];
+    const results = [];
+    const used = new Set();
+    const picks = [];
+    let nodes = 0;
+    (function dfs(i) {
+      if (nodes++ > 4000) return;
+      if (i === optLists.length) {
+        const s = scoreTeam(tpl, picks, roster, opts);
+        results.push({ tpl, picks: picks.slice(), score: s.score, why: s.why });
+        return;
+      }
+      for (const o of optLists[i]) {
+        if (used.has(ident(o.key))) continue;
+        used.add(ident(o.key)); picks.push(o);
+        dfs(i + 1);
+        picks.pop(); used.delete(ident(o.key));
+      }
+    })(0);
+    // 同一組成員只保留最高分的排列
+    const best = new Map();
+    results.forEach((r) => {
+      const sig = r.picks.map((p) => p.key).slice(1).sort().join(',') + '|' + r.picks[0].key;
+      if (!best.has(sig) || best.get(sig).score < r.score) best.set(sig, r);
+    });
+    return [...best.values()].sort((a, b) => b.score - a.score).slice(0, 8);
+  }
+
+  // 從候選中挑 N 隊不重複角色、總分最高
+  function pickTeams(cands, n) {
+    cands.sort((a, b) => b.score - a.score);
+    cands = cands.slice(0, 700);
+    const keysOf = cands.map((c) => c.picks.map((p) => ident(p.key)));
+    let best = { sum: -Infinity, sel: [] };
+    let bestPartial = { count: 0, sum: -Infinity, sel: [] };
+    const used = new Set();
+    const sel = [];
+    let nodes = 0;
+    const LIMIT = 400000;
+    (function dfs(start, sum) {
+      if (nodes++ > LIMIT) return;
+      if (sel.length > bestPartial.count || (sel.length === bestPartial.count && sum > bestPartial.sum)) {
+        bestPartial = { count: sel.length, sum, sel: sel.slice() };
+      }
+      if (sel.length === n) {
+        if (sum > best.sum) best = { sum, sel: sel.slice() };
+        return;
+      }
+      for (let i = start; i < cands.length; i++) {
+        // 上界：剩下每隊都拿目前這個分數
+        if (sum + cands[i].score * (n - sel.length) <= best.sum) return;
+        const ks = keysOf[i];
+        if (ks.some((k) => used.has(k))) continue;
+        // 同一範本不重複出現兩次
+        if (sel.some((s) => s.tpl.id === cands[i].tpl.id)) continue;
+        ks.forEach((k) => used.add(k)); sel.push(cands[i]);
+        dfs(i + 1, sum + cands[i].score);
+        sel.pop(); ks.forEach((k) => used.delete(k));
+      }
+    })(0, 0);
+    return best.sel.length ? best.sel : bestPartial.sel;
+  }
+
+  // 剩餘角色湊成「自由組合」
+  function fallbackTeams(roster, usedKeys, need, opts) {
+    const usedId = new Set([...usedKeys].map(ident));
+    const left = Object.keys(roster).filter((k) => !usedId.has(ident(k)));
+    const teams = [];
+    const take = (pred) => {
+      let bestK = null, bestP = -1;
+      left.forEach((k) => { if (pred(k) && power(k, roster) > bestP) { bestP = power(k, roster); bestK = k; } });
+      if (bestK) {
+        // 取走一位旅行者時，其他元素的旅行者也一併移除
+        for (let i = left.length - 1; i >= 0; i--) if (ident(left[i]) === ident(bestK)) left.splice(i, 1);
+      }
+      return bestK;
+    };
+    for (let t = 0; t < need && left.length >= 1; t++) {
+      const members = [];
+      const dps = take((k) => hasTag(k, 'dps')) || take(() => true);
+      if (!dps) break;
+      members.push(dps);
+      const el = charMap[dps].element;
+      const sus = opts.sustain ? take(isSustain) : null;
+      const buffer = take((k) => hasTag(k, 'buffer') || hasTag(k, 'vv'));
+      if (buffer) members.push(buffer);
+      while (members.length < (sus ? 3 : 4) && left.length) {
+        const k = take((x) => charMap[x].element !== el && !hasTag(x, 'dps')) || take(() => true);
+        if (!k) break;
+        members.push(k);
+      }
+      if (sus) members.push(sus);
+      teams.push({
+        tpl: { id: 'free-' + t, name: `${charMap[dps].name} 自由組合`, tier: 'C', tags: ['自由組合'],
+          note: '剩餘角色裡沒有符合攻略範本的組合，這是依「主C＋增益＋生存」原則自動湊出的隊伍，建議依實際練度調整。' },
+        picks: members.map((k, i) => ({ key: k, q: 1, src: 0 })),
+        score: 40,
+        why: [],
+        free: true,
+      });
+    }
+    return teams;
+  }
+
+  /**
+   * @param {Object} roster  { key: { con: 0-6, pin: bool } }
+   * @param {number} n       隊伍數
+   * @param {Object} opts    { sustain: bool }
+   */
+  function solve(roster, n, opts) {
+    opts = opts || {};
+    const cands = [];
+    TEMPLATES.forEach((tpl) => { cands.push(...expandTemplate(tpl, roster, opts)); });
+    const chosen = pickTeams(cands, n);
+    const usedKeys = new Set();
+    chosen.forEach((t) => t.picks.forEach((p) => usedKeys.add(p.key)));
+    let extra = [];
+    if (chosen.length < n) extra = fallbackTeams(roster, usedKeys, n - chosen.length, opts);
+    extra.forEach((t) => t.picks.forEach((p) => usedKeys.add(p.key)));
+    const teams = chosen.concat(extra);
+    const usedIds = new Set([...usedKeys].map(ident));
+    const leftovers = Object.keys(roster).filter((k) => !usedKeys.has(k) && !(ident(k) === 'traveler' && usedIds.has('traveler')));
+    const pinnedMissing = Object.keys(roster).filter((k) => roster[k].pin && !usedKeys.has(k));
+    return { teams, leftovers, pinnedMissing, candidateCount: cands.length };
+  }
+
+  window.Solver = { solve, charMap, hasTag, isSustain, parseSlot, TEMPLATES, ROLE_LABEL };
+})();
