@@ -67,18 +67,6 @@ window.I18N = {
    "en": "Copy share link",
    "zh-CN": "拷贝分享链接"
   },
-  "export": {
-   "zh-TW": "匯出",
-   "ja": "エクスポート",
-   "en": "Export",
-   "zh-CN": "导出"
-  },
-  "import": {
-   "zh-TW": "匯入",
-   "ja": "インポート",
-   "en": "Import",
-   "zh-CN": "导入"
-  },
   "searchPh": {
    "zh-TW": "搜尋角色",
    "ja": "キャラを検索",
@@ -163,30 +151,6 @@ window.I18N = {
    "en": "Portraits: Project Amber (gi.yatta.moe). This is an unofficial fan project; Genshin Impact assets belong to HoYoverse.",
    "zh-CN": "角色头像来源：Project Amber（gi.yatta.moe）。本站为非官方粉丝作品，原神相关图像版权属于 HoYoverse。"
   },
-  "ioExportTitle": {
-   "zh-TW": "匯出角色資料（複製下方文字保存）",
-   "ja": "キャラデータをエクスポート（下のテキストをコピーして保存）",
-   "en": "Export characters (copy the text below)",
-   "zh-CN": "导出角色数据（拷贝下方文本保存）"
-  },
-  "ioImportTitle": {
-   "zh-TW": "匯入角色資料（貼上之前匯出的文字）",
-   "ja": "キャラデータをインポート（エクスポートしたテキストを貼り付け）",
-   "en": "Import characters (paste exported text)",
-   "zh-CN": "导入角色数据（粘贴之前导出的文本）"
-  },
-  "close": {
-   "zh-TW": "關閉",
-   "ja": "閉じる",
-   "en": "Close",
-   "zh-CN": "关闭"
-  },
-  "apply": {
-   "zh-TW": "套用",
-   "ja": "適用",
-   "en": "Apply",
-   "zh-CN": "套用"
-  },
   "hintNeed4": {
    "zh-TW": "請先在上方點選至少 4 位擁有的角色。",
    "ja": "まず所持キャラを4人以上選択してください。",
@@ -234,18 +198,6 @@ window.I18N = {
    "ja": "所持キャラをすべてクリアしますか？",
    "en": "Clear all owned characters?",
    "zh-CN": "确定要清除所有已拥有的角色吗？"
-  },
-  "ioBad": {
-   "zh-TW": "格式不正確，沒有讀到角色",
-   "ja": "形式が正しくありません",
-   "en": "Invalid format — no characters found",
-   "zh-CN": "格式不正确，没有读到角色"
-  },
-  "ioImported": {
-   "zh-TW": "已匯入 {n} 位角色",
-   "ja": "{n}人のキャラをインポートしました",
-   "en": "Imported {n} characters",
-   "zh-CN": "已导入 {n} 位角色"
   },
   "shareCopied": {
    "zh-TW": "分享連結已複製",
@@ -456,18 +408,769 @@ window.I18N = {
    "ja": "岩",
    "en": "Geo",
    "zh-CN": "岩"
+  },
+  "whyFreed": {
+   "zh-TW": "{a} C{n}：{t}，因此生存位改放 {b}",
+   "ja": "{a} {n}凸：{t}。そのため耐久枠に{b}を採用",
+   "en": "{a} C{n}: {t} — so the sustain slot goes to {b}",
+   "zh-CN": "{a} C{n}：{t}，因此生存位改放 {b}"
   }
  },
  "phrases": {
-  "自由組合": {
-   "ja": "おまかせ編成",
-   "en": "Free-form Team",
-   "zh-CN": "自由组合"
+  "+350 攻擊": {
+   "ja": "攻撃力+350",
+   "en": "+350 ATK",
+   "zh-CN": "+350 攻击"
   },
-  "＋": {
-   "ja": "＋",
-   "en": " + ",
-   "zh-CN": "＋"
+  "E 冷卻 -20%": {
+   "ja": "スキルCT-20%",
+   "en": "-20% Skill cooldown",
+   "zh-CN": "E 冷却 -20%"
+  },
+  "E 冷卻縮短、Q 重置 E": {
+   "ja": "スキルCT短縮、爆発でスキルリセット",
+   "en": "Shorter Skill CD; Burst resets Skill",
+   "zh-CN": "E 冷却缩短、Q 重置 E"
+  },
+  "E 冷卻縮短、前台水傷 +15%": {
+   "ja": "スキルCT短縮・表キャラの水ダメ+15%",
+   "en": "Shorter Skill CD, on-field +15% Hydro",
+   "zh-CN": "E 冷却缩短、前台水伤 +15%"
+  },
+  "E 冷卻縮短並回能": {
+   "ja": "スキルCT短縮＋エネルギー回復",
+   "en": "Shorter Skill CD and energy",
+   "zh-CN": "E 冷却缩短并回能"
+  },
+  "E 命中降防 23%": {
+   "ja": "スキル命中で防御-23%",
+   "en": "Skill hits shred 23% DEF",
+   "zh-CN": "E 命中降防 23%"
+  },
+  "E 多 1 次": {
+   "ja": "元素スキル＋1回",
+   "en": "Extra Skill charge",
+   "zh-CN": "E 多 1 次"
+  },
+  "E 多 1 次並助充能": {
+   "ja": "元素スキル＋1回、エネルギー効率アップ",
+   "en": "Extra Skill charge; easier energy",
+   "zh-CN": "E 多 1 次并助充能"
+  },
+  "E 多 1 次，Q 循環更順": {
+   "ja": "元素スキル＋1回",
+   "en": "Extra Skill charge",
+   "zh-CN": "E 多 1 次，Q 循环更顺"
+  },
+  "E 多 1 次，掛水更穩": {
+   "ja": "元素スキル＋1回、水付着が安定",
+   "en": "Extra Skill charge for steadier Hydro",
+   "zh-CN": "E 多 1 次，挂水更稳"
+  },
+  "E 後普攻增傷、不重置段數": {
+   "ja": "スキル後の通常攻撃強化、段数リセットなし",
+   "en": "Stronger NA after Skill, no combo reset",
+   "zh-CN": "E 后普攻增伤、不重置段数"
+  },
+  "E 減防 15%": {
+   "ja": "スキルで防御-15%",
+   "en": "Skill shreds 15% DEF",
+   "zh-CN": "E 减防 15%"
+  },
+  "E 與 Q 吃生命值，可當 Q 型主C": {
+   "ja": "スキル・爆発がHP依存に、爆発メインで運用可",
+   "en": "Skill/Burst scale on HP — viable Burst DPS",
+   "zh-CN": "E 与 Q 吃生命值，可当 Q 型主C"
+  },
+  "Q 依空居力增傷，最多 +200%": {
+   "ja": "空居力に応じて元素爆発+200%まで",
+   "en": "Burst up to +200% from Kuugoryoku",
+   "zh-CN": "Q 依空居力增伤，最多 +200%"
+  },
+  "Q 延長並提升冰爆傷": {
+   "ja": "元素爆発延長＋氷会心ダメアップ",
+   "en": "Longer Burst, Cryo CRIT DMG",
+   "zh-CN": "Q 延长并提升冰爆伤"
+  },
+  "Q 後攻速 +20%": {
+   "ja": "元素爆発後の攻撃速度+20%",
+   "en": "+20% ATK SPD after Burst",
+   "zh-CN": "Q 后攻速 +20%"
+  },
+  "Q 後立即疊層": {
+   "ja": "元素爆発後すぐにスタック獲得",
+   "en": "Instant stacks after Burst",
+   "zh-CN": "Q 后立即叠层"
+  },
+  "{citlali}掛冰並降抗，{xilonen}減抗加治療，{bennett}加攻。": {
+   "ja": "{citlali}が氷付着と耐性ダウン、{xilonen}が耐性ダウンと回復、{bennett}が攻撃力バフ。",
+   "en": "{citlali} applies Cryo and shreds RES, {xilonen} shreds RES and heals, {bennett} buffs ATK.",
+   "zh-CN": "{citlali}挂冰并降抗，{xilonen}减抗加治疗，{bennett}加攻。"
+  },
+  "{flins}特殊 E → 6 秒內短 Q，重複兩次。需要兩名以上月兆角色達成「昇揚」。": {
+   "ja": "{flins}は特殊スキル→6秒以内に短縮爆発を2回繰り返す。月兆キャラ2人以上で「満輝」が必要。",
+   "en": "{flins}: special Skill → short Burst within 6s, twice. Needs 2+ Moonsign characters for Ascendant Gleam.",
+   "zh-CN": "{flins}特殊 E → 6 秒内短 Q，重复两次。需要两名以上月兆角色达成「升扬」。"
+  },
+  "{mitya}長按 E 進入站場模式，以精通縮放，需要較高充能。": {
+   "ja": "{mitya}は元素スキル長押しで表アタッカーモードに。熟知依存で、高めの元素チャージ効率が必要。",
+   "en": "{mitya} enters on-field mode with a held Skill; scales on Elemental Mastery and needs high Energy Recharge.",
+   "zh-CN": "{mitya}长按 E 进入站场模式，以精通缩放，需要较高充能。"
+  },
+  "{neuvillette}重擊站場，{furina}增傷，風擴散減抗。": {
+   "ja": "{neuvillette}が重撃で表に立ち、{furina}がダメージバフ、風元素の拡散で耐性ダウン。",
+   "en": "{neuvillette} stays on-field with charged attacks, {furina} buffs damage, and Anemo swirl shreds RES.",
+   "zh-CN": "{neuvillette}重击站场，{furina}增伤，风扩散减抗。"
+  },
+  "{raiden}全隊回能，配{xiangling}、{xingqiu}、{bennett}經典打法。": {
+   "ja": "{raiden}がチーム全体のエネルギーを回復。{xiangling}・{xingqiu}・{bennett}との定番編成。",
+   "en": "{raiden} provides team-wide energy; the classic setup with {xiangling}, {xingqiu} and {bennett}.",
+   "zh-CN": "{raiden}全队回能，配{xiangling}、{xingqiu}、{bennett}经典打法。"
+  },
+  "{sandrone}站場重擊召喚光束，{odette}把超導轉為星輝反應，{yae}掛雷。": {
+   "ja": "{sandrone}が表で重撃してビームを召喚、{odette}が超電導を星輝反応に変換し、{yae}が雷を付着。",
+   "en": "{sandrone} stays on-field using charged attacks to summon beams, {odette} converts Superconduct into Stellar reactions, and {yae} applies Electro.",
+   "zh-CN": "{sandrone}站场重击召唤光束，{odette}把超导转为星辉反应，{yae}挂雷。"
+  },
+  "{varka}傷害依隊友元素轉換（火＞水＞雷＞冰），雙火最強；大招基本不放。": {
+   "ja": "{varka}のダメージは味方の元素で変化（炎＞水＞雷＞氷）。炎2が最強、元素爆発は基本使わない。",
+   "en": "{varka}'s damage converts based on teammates' elements (Pyro > Hydro > Electro > Cryo); double Pyro is strongest. Burst is usually skipped.",
+   "zh-CN": "{varka}伤害依队友元素转换（火＞水＞雷＞冰），双火最强；大招基本不放。"
+  },
+  "{vesna}站場持續擴散冰元素觸發星輝，靠攻擊力縮放。": {
+   "ja": "{vesna}が表で氷元素を拡散し続けて星輝を発動。攻撃力依存。",
+   "en": "{vesna} stays on-field constantly swirling Cryo to trigger Stellar reactions; scales on ATK.",
+   "zh-CN": "{vesna}站场持续扩散冰元素触发星辉，靠攻击力缩放。"
+  },
+  "下落": {
+   "ja": "落下攻撃",
+   "en": "Plunge",
+   "zh-CN": "下落"
+  },
+  "下落後直接極限驅動並回能": {
+   "ja": "落下後すぐ極限状態＋エネルギー回復",
+   "en": "Instant Limit Drive after plunge, energy refund",
+   "zh-CN": "下落后直接极限驱动并回能"
+  },
+  "下落蒸發": {
+   "ja": "落下蒸発",
+   "en": "Plunge Vaporize",
+   "zh-CN": "下落蒸发"
+  },
+  "下落轉化": {
+   "ja": "落下変換",
+   "en": "Plunge Conversion",
+   "zh-CN": "下落转化"
+  },
+  "依反應給場上角色回能／抗打斷／護盾": {
+   "ja": "反応に応じて表キャラにエネルギー・中断耐性・シールド",
+   "en": "Energy/interrupt resistance/shield by reaction",
+   "zh-CN": "依反应给场上角色回能／抗打断／护盾"
+  },
+  "依精通給全隊增傷、減抗 20%": {
+   "ja": "熟知に応じて全員ダメージアップ・耐性-20%",
+   "en": "Team DMG from EM and -20% RES",
+   "zh-CN": "依精通给全队增伤、减抗 20%"
+  },
+  "依防禦提升攻擊，可當主C": {
+   "ja": "防御力に応じて攻撃力アップ、メイン運用可",
+   "en": "ATK from DEF — viable main DPS",
+   "zh-CN": "依防御提升攻击，可当主C"
+  },
+  "元素轉化機率提升，配隊更自由": {
+   "ja": "元素変換確率アップ、編成の自由度アップ",
+   "en": "Higher conversion chance — more flexible teams",
+   "zh-CN": "元素转化几率提升，配队更自由"
+  },
+  "全四星星輝": {
+   "ja": "星4星輝",
+   "en": "All-4★ Stellar",
+   "zh-CN": "全四星星辉"
+  },
+  "全水冰隊時冰爆傷 +60%": {
+   "ja": "水・氷のみの編成で氷会心ダメ+60%",
+   "en": "+60% Cryo CRIT DMG in all Hydro/Cryo teams",
+   "zh-CN": "全水冰队时冰爆伤 +60%"
+  },
+  "全隊 +100 精通": {
+   "ja": "チーム全体の元素熟知+100",
+   "en": "Team-wide +100 EM",
+   "zh-CN": "全队 +100 精通"
+  },
+  "全隊元素傷 +12%": {
+   "ja": "全員の元素ダメージ+12%",
+   "en": "Team +12% elemental DMG",
+   "zh-CN": "全队元素伤 +12%"
+  },
+  "全隊對應元素增傷": {
+   "ja": "チーム全体の該当元素ダメージアップ",
+   "en": "Team-wide elemental DMG bonus",
+   "zh-CN": "全队对应元素增伤"
+  },
+  "全隊攻擊 +15%": {
+   "ja": "全員の攻撃力+15%",
+   "en": "Team +15% ATK",
+   "zh-CN": "全队攻击 +15%"
+  },
+  "全隊星感電 +30%": {
+   "ja": "全員の星感電+30%",
+   "en": "Team Stellar-Conduct +30%",
+   "zh-CN": "全队星感电 +30%"
+  },
+  "全隊普攻傷害 +15%": {
+   "ja": "全員の通常攻撃ダメージ+15%",
+   "en": "Team +15% NA DMG",
+   "zh-CN": "全队普攻伤害 +15%"
+  },
+  "全隊暴擊率 +15%": {
+   "ja": "全員の会心率+15%",
+   "en": "Team +15% CRIT Rate",
+   "zh-CN": "全队暴击率 +15%"
+  },
+  "全隊月感電傷害提升": {
+   "ja": "全員の月感電ダメージアップ",
+   "en": "Team Lunar-Charged DMG up",
+   "zh-CN": "全队月感电伤害提升"
+  },
+  "全隊月結晶 +30%": {
+   "ja": "全員の月結晶+30%",
+   "en": "Team Lunar-Crystallize +30%",
+   "zh-CN": "全队月结晶 +30%"
+  },
+  "全隊火傷加成": {
+   "ja": "チーム全体の炎元素ダメージアップ",
+   "en": "Team-wide Pyro DMG bonus",
+   "zh-CN": "全队火伤加成"
+  },
+  "全隊火與反應傷害 +50%": {
+   "ja": "全員の炎・反応ダメージ+50%",
+   "en": "Team +50% Pyro/reaction DMG",
+   "zh-CN": "全队火与反应伤害 +50%"
+  },
+  "全隊火雷增傷，超載隊大幅強化": {
+   "ja": "全員の炎・雷ダメアップ、過負荷編成が大幅強化",
+   "en": "Team Pyro/Electro DMG — big Overload upgrade",
+   "zh-CN": "全队火雷增伤，超载队大幅强化"
+  },
+  "全隊精通 +60": {
+   "ja": "全員の元素熟知+60",
+   "en": "Team +60 EM",
+   "zh-CN": "全队精通 +60"
+  },
+  "全隊精通 +60~120": {
+   "ja": "全員の元素熟知+60~120",
+   "en": "Team +60–120 EM",
+   "zh-CN": "全队精通 +60~120"
+  },
+  "全隊精通提升": {
+   "ja": "全員の元素熟知アップ",
+   "en": "Team Elemental Mastery boost",
+   "zh-CN": "全队精通提升"
+  },
+  "全隊額外元素精通 +200": {
+   "ja": "全員に元素熟知+200",
+   "en": "Team +200 Elemental Mastery",
+   "zh-CN": "全队额外元素精通 +200"
+  },
+  "六命前最好的節點，月曜反應全面提升": {
+   "ja": "完凸前で最良の区切り、月反応全般を強化",
+   "en": "Best stopping point before C6 — boosts all Lunar reactions",
+   "zh-CN": "六命前最好的节点，月曜反应全面提升"
+  },
+  "冰": {
+   "ja": "氷",
+   "en": "Cryo",
+   "zh-CN": "冰"
+  },
+  "冰抗 -15% 並回能": {
+   "ja": "氷耐性-15%＋エネルギー回復",
+   "en": "-15% Cryo RES and energy",
+   "zh-CN": "冰抗 -15% 并回能"
+  },
+  "冰雷減抗 20%、隊友精通提升": {
+   "ja": "氷・雷耐性-20%・味方の熟知アップ",
+   "en": "-20% Cryo/Electro RES and teammate EM",
+   "zh-CN": "冰雷减抗 20%、队友精通提升"
+  },
+  "冷卻光束爆傷提升": {
+   "ja": "冷却ビームの会心ダメージアップ",
+   "en": "Cooling beam CRIT DMG up",
+   "zh-CN": "冷却光束爆伤提升"
+  },
+  "凍結": {
+   "ja": "凍結",
+   "en": "Freeze",
+   "zh-CN": "冻结"
+  },
+  "前台攻擊提升": {
+   "ja": "表キャラの攻撃力アップ",
+   "en": "On-field ATK up",
+   "zh-CN": "前台攻击提升"
+  },
+  "前台攻擊補盾，可當主要生存": {
+   "ja": "表キャラの攻撃でシールド補充、主な耐久役に",
+   "en": "On-field hits refresh shield — main sustain",
+   "zh-CN": "前台攻击补盾，可当主要生存"
+  },
+  "加精通、盾覆蓋場上角色、減抗 40%": {
+   "ja": "熟知アップ・表キャラにシールド・耐性-40%",
+   "en": "EM, on-field shield, -40% RES",
+   "zh-CN": "加精通、盾覆盖场上角色、减抗 40%"
+  },
+  "協同攻擊追加水箭": {
+   "ja": "協同攻撃で水の矢が追加",
+   "en": "Extra arrows on coordinated attacks",
+   "zh-CN": "协同攻击追加水箭"
+  },
+  "反應延長新芽": {
+   "ja": "反応で新芽が延長",
+   "en": "Sprout extended by reactions",
+   "zh-CN": "反应延长新芽"
+  },
+  "受傷疊攻擊與攻速": {
+   "ja": "被ダメージで攻撃力・攻撃速度アップ",
+   "en": "ATK/ATK SPD stacks when hit",
+   "zh-CN": "受伤叠攻击与攻速"
+  },
+  "可同時兩頂帽、多 1 層": {
+   "ja": "帽子2つ同時設置、スタック+1",
+   "en": "Two hats at once, extra stack",
+   "zh-CN": "可同时两顶帽、多 1 层"
+  },
+  "可打 N5C": {
+   "ja": "5段目から重撃に派生",
+   "en": "Unlocks N5C",
+   "zh-CN": "可打 N5C"
+  },
+  "可穩定觸發四件套並召喚協同攻擊": {
+   "ja": "4セットを安定発動＋協同攻撃",
+   "en": "Reliable 4-piece and coordinated attacks",
+   "zh-CN": "可稳定触发四件套并召唤协同攻击"
+  },
+  "同時追蹤兩種元素": {
+   "ja": "2元素を同時に追跡",
+   "en": "Tracks two elements at once",
+   "zh-CN": "同时追踪两种元素"
+  },
+  "吸收元素球時全隊攻速、移速 +15%": {
+   "ja": "元素粒子吸収で全員の攻撃・移動速度+15%",
+   "en": "Particles grant team +15% ATK/move speed",
+   "zh-CN": "吸收元素球时全队攻速、移速 +15%"
+  },
+  "吸收結晶片並回能": {
+   "ja": "結晶片吸収でエネルギー回復",
+   "en": "Energy from crystallize shards",
+   "zh-CN": "吸收结芯片并回能"
+  },
+  "四星感電擴散": {
+   "ja": "星4感電拡散",
+   "en": "All-4★ EC Swirl",
+   "zh-CN": "四星感电扩散"
+  },
+  "四星激化": {
+   "ja": "星4激化",
+   "en": "All-4★ Aggravate",
+   "zh-CN": "四星激化"
+  },
+  "四星融化": {
+   "ja": "星4溶解",
+   "en": "All-4★ Melt",
+   "zh-CN": "四星融化"
+  },
+  "四星超綻放": {
+   "ja": "星4超開花",
+   "en": "All-4★ Hyperbloom",
+   "zh-CN": "四星超绽放"
+  },
+  "回能": {
+   "ja": "エネルギー回復",
+   "en": "Energy regen",
+   "zh-CN": "回能"
+  },
+  "回能並在超導／星導後全隊增傷": {
+   "ja": "エネルギー回復＋超電導・星導で全員ダメージアップ",
+   "en": "Energy and team DMG after Superconduct/Stellar",
+   "zh-CN": "回能并在超导／星导后全队增伤"
+  },
+  "回能並提升防禦": {
+   "ja": "エネルギー回復＋防御力アップ",
+   "en": "Energy regen and DEF up",
+   "zh-CN": "回能并提升防御"
+  },
+  "國家隊": {
+   "ja": "ナショナル",
+   "en": "National",
+   "zh-CN": "国家队"
+  },
+  "在場疊爆傷": {
+   "ja": "出場中に会心ダメージアップ",
+   "en": "CRIT DMG stacks on-field",
+   "zh-CN": "在场叠爆伤"
+  },
+  "基礎傷害吃精通": {
+   "ja": "基礎ダメージに熟知を加算",
+   "en": "Adds EM to base damage",
+   "zh-CN": "基础伤害吃精通"
+  },
+  "基礎攻擊 +200、降防 20%": {
+   "ja": "基礎攻撃力+200・防御-20%",
+   "en": "+200 base ATK and -20% DEF",
+   "zh-CN": "基础攻击 +200、降防 20%"
+  },
+  "場上角色水冰爆傷 +50%": {
+   "ja": "表キャラの水・氷会心ダメ+50%",
+   "en": "On-field Hydro/Cryo CRIT DMG +50%",
+   "zh-CN": "场上角色水冰爆伤 +50%"
+  },
+  "增傷並增加芳香生成": {
+   "ja": "ダメージアップ＋香りの生成増加",
+   "en": "DMG up and more Scents",
+   "zh-CN": "增伤并增加芳香生成"
+  },
+  "增益強化": {
+   "ja": "バフ強化",
+   "en": "Stronger buffs",
+   "zh-CN": "增益强化"
+  },
+  "增益翻倍並提升抗打斷，不一定要帶盾": {
+   "ja": "バフ倍増＋中断耐性、シールドなしでも可",
+   "en": "Doubled buff and interruption resistance — shield optional",
+   "zh-CN": "增益翻倍并提升抗打断，不一定要带盾"
+  },
+  "多一次四風並傷害翻倍": {
+   "ja": "四風+1回＋ダメージ倍増",
+   "en": "Extra Four Winds and doubled damage",
+   "zh-CN": "多一次四风并伤害翻倍"
+  },
+  "多一次鯊鯊咬": {
+   "ja": "噛みつき+1回",
+   "en": "One extra shark bite",
+   "zh-CN": "多一次鲨鲨咬"
+  },
+  "夜巡追擊": {
+   "ja": "夜巡の追撃",
+   "en": "Night Vigil follow-up attacks",
+   "zh-CN": "夜巡追击"
+  },
+  "夜魂": {
+   "ja": "夜魂",
+   "en": "Nightsoul",
+   "zh-CN": "夜魂"
+  },
+  "夜魂不消耗並持續治療全隊": {
+   "ja": "夜魂を消費せず全員を継続回復",
+   "en": "Free Nightsoul and continuous team healing",
+   "zh-CN": "夜魂不消耗并持续治疗全队"
+  },
+  "大幅降低充能需求": {
+   "ja": "元素チャージ効率の必要量が大きく減る",
+   "en": "Greatly reduces Energy Recharge needs",
+   "zh-CN": "大幅降低充能需求"
+  },
+  "大招可隔輪施放": {
+   "ja": "元素爆発を1ローテおきに",
+   "en": "Burst only needed every other rotation",
+   "zh-CN": "大招可隔轮施放"
+  },
+  "大招回能": {
+   "ja": "元素爆発でエネルギー回復",
+   "en": "Burst restores energy",
+   "zh-CN": "大招回能"
+  },
+  "大招回能並增傷": {
+   "ja": "元素爆発でエネルギー回復＋ダメージアップ",
+   "en": "Burst energy refund and DMG",
+   "zh-CN": "大招回能并增伤"
+  },
+  "大招多 1 根冰柱並返還能量": {
+   "ja": "元素爆発の氷柱+1＋エネルギー返還",
+   "en": "Extra icicle and energy refund",
+   "zh-CN": "大招多 1 根冰柱并返还能量"
+  },
+  "大招多兩道小冰風暴": {
+   "ja": "元素爆発に小さな氷嵐が2つ追加",
+   "en": "Burst adds two smaller frost storms",
+   "zh-CN": "大招多两道小冰风暴"
+  },
+  "大招多跳目標": {
+   "ja": "元素爆発の跳ね返り増加",
+   "en": "More Burst bounces",
+   "zh-CN": "大招多跳目标"
+  },
+  "大招延長": {
+   "ja": "元素爆発延長",
+   "en": "Longer Burst",
+   "zh-CN": "大招延长"
+  },
+  "大招延長並降水抗": {
+   "ja": "元素爆発延長＋水耐性ダウン",
+   "en": "Longer Burst and Hydro RES shred",
+   "zh-CN": "大招延长并降水抗"
+  },
+  "大招後回能": {
+   "ja": "元素爆発後エネルギー回復",
+   "en": "Energy after Burst",
+   "zh-CN": "大招后回能"
+  },
+  "大招持續延長": {
+   "ja": "元素爆発の継続時間延長",
+   "en": "Longer Burst",
+   "zh-CN": "大招持续延长"
+  },
+  "大招攻擊加成不受血量限制": {
+   "ja": "元素爆発の攻撃力バフがHP制限なし",
+   "en": "Burst ATK buff has no HP requirement",
+   "zh-CN": "大招攻击加成不受血量限制"
+  },
+  "大招每層 +40% 傷害": {
+   "ja": "元素爆発がスタックごとに+40%",
+   "en": "Burst +40% per stack",
+   "zh-CN": "大招每层 +40% 伤害"
+  },
+  "大招無視 60% 防禦，可當主C": {
+   "ja": "元素爆発が防御力60%無視、メインアタッカー向きに",
+   "en": "Burst ignores 60% DEF — real main DPS",
+   "zh-CN": "大招无视 60% 防御，可当主C"
+  },
+  "大招等級 +3": {
+   "ja": "元素爆発レベル+3",
+   "en": "Burst level +3",
+   "zh-CN": "大招等级 +3"
+  },
+  "大招給 7 顆星璇": {
+   "ja": "元素爆発で星璇7個",
+   "en": "Burst grants 7 Star Jades",
+   "zh-CN": "大招给 7 颗星璇"
+  },
+  "大招給護盾": {
+   "ja": "元素爆発でシールド",
+   "en": "Burst grants a shield",
+   "zh-CN": "大招给护盾"
+  },
+  "大招降風抗並提升自身爆傷": {
+   "ja": "元素爆発で風耐性ダウン＋自身会心ダメ大幅アップ",
+   "en": "Burst shreds Anemo RES, big self CRIT DMG",
+   "zh-CN": "大招降风抗并提升自身爆伤"
+  },
+  "大量精通傷害並給 +40% 月綻放增傷": {
+   "ja": "熟知依存の大ダメージ＋月開花ダメージ+40%",
+   "en": "Big EM-based damage and +40% Lunar-Bloom DMG",
+   "zh-CN": "大量精通伤害并给 +40% 月绽放增伤"
+  },
+  "奧茲協同攻擊，雷附著大增": {
+   "ja": "オズの協同攻撃で雷付着が大幅増加",
+   "en": "Oz coordinated attacks — far more Electro application",
+   "zh-CN": "奥兹协同攻击，雷附着大增"
+  },
+  "岩": {
+   "ja": "岩",
+   "en": "Geo",
+   "zh-CN": "岩"
+  },
+  "岩傷爆擊提升，成為茲白隊最佳": {
+   "ja": "岩会心アップ、ズーバイ編成の最適解に",
+   "en": "Geo CRIT up — best for Zibai",
+   "zh-CN": "岩伤爆击提升，成为兹白队最佳"
+  },
+  "岩元素爆傷，純岩必備": {
+   "ja": "岩元素会心ダメ、純岩に必須",
+   "en": "Geo CRIT DMG — essential for Mono Geo",
+   "zh-CN": "岩元素爆伤，纯岩必备"
+  },
+  "岩打在水上產生月結晶；沒有{columbina}輸出會明顯下降。": {
+   "ja": "水に岩を当てて月結晶を発生。{columbina}がいないと火力が大きく落ちる。",
+   "en": "Geo hitting Hydro creates Lunar-Crystallize; damage drops noticeably without {columbina}.",
+   "zh-CN": "岩打在水上产生月结晶；没有{columbina}输出会明显下降。"
+  },
+  "岩水": {
+   "ja": "岩水",
+   "en": "Geo/Hydro",
+   "zh-CN": "岩水"
+  },
+  "岩火": {
+   "ja": "岩炎",
+   "en": "Geo/Pyro",
+   "zh-CN": "岩火"
+  },
+  "岩蒸發": {
+   "ja": "岩蒸発",
+   "en": "Geo Vaporize",
+   "zh-CN": "岩蒸发"
+  },
+  "岩隊友越多，Q 冷卻與充能越好": {
+   "ja": "岩の味方が多いほど爆発CT短縮・エネルギー回復",
+   "en": "Geo teammates cut Burst CD and refund energy",
+   "zh-CN": "岩队友越多，Q 冷却与充能越好"
+  },
+  "平民": {
+   "ja": "無課金",
+   "en": "F2P",
+   "zh-CN": "平民"
+  },
+  "平民凍結": {
+   "ja": "無課金凍結",
+   "en": "F2P Freeze",
+   "zh-CN": "平民冻结"
+  },
+  "平民友善": {
+   "ja": "低コスト",
+   "en": "Budget-friendly",
+   "zh-CN": "平民友善"
+  },
+  "平民岩": {
+   "ja": "無課金岩",
+   "en": "F2P Geo",
+   "zh-CN": "平民岩"
+  },
+  "平民星輝": {
+   "ja": "無課金星輝",
+   "en": "F2P Stellar",
+   "zh-CN": "平民星辉"
+  },
+  "平民月感電": {
+   "ja": "無課金月感電",
+   "en": "F2P Lunar-Charged",
+   "zh-CN": "平民月感电"
+  },
+  "平民水冰": {
+   "ja": "無課金水氷",
+   "en": "F2P Hydro/Cryo",
+   "zh-CN": "平民水冰"
+  },
+  "平民綻放": {
+   "ja": "無課金開花",
+   "en": "F2P Bloom",
+   "zh-CN": "平民绽放"
+  },
+  "平民超導": {
+   "ja": "無課金超電導",
+   "en": "F2P Superconduct",
+   "zh-CN": "平民超导"
+  },
+  "強化草原核觸發": {
+   "ja": "草原核の起爆を強化",
+   "en": "Better Dendro Core triggering",
+   "zh-CN": "强化草原核触发"
+  },
+  "後台星輝超導": {
+   "ja": "裏星輝超電導",
+   "en": "Off-field Stellar-Conduct",
+   "zh-CN": "后台星辉超导"
+  },
+  "後台範圍水附著，可帶進蒸發隊": {
+   "ja": "後半の範囲水付着、蒸発編成で運用可",
+   "en": "Off-field AoE Hydro — fits vaporize teams",
+   "zh-CN": "后台范围水附着，可带进蒸发队"
+  },
+  "後台給前台攻擊 +30%": {
+   "ja": "後半から表キャラに攻撃力+30%",
+   "en": "Off-field +30% ATK for active character",
+   "zh-CN": "后台给前台攻击 +30%"
+  },
+  "後台草擊與治療": {
+   "ja": "後半で草攻撃と回復を追加",
+   "en": "Off-field Dendro hits and healing",
+   "zh-CN": "后台草击与治疗"
+  },
+  "性價比最高的命座": {
+   "ja": "最もコスパの良い凸",
+   "en": "Best value constellation",
+   "zh-CN": "性价比最高的命座"
+  },
+  "感電": {
+   "ja": "感電",
+   "en": "Electro-Charged",
+   "zh-CN": "感电"
+  },
+  "感電擴散": {
+   "ja": "感電拡散",
+   "en": "Electro-Charged Swirl",
+   "zh-CN": "感电扩散"
+  },
+  "持續治療": {
+   "ja": "継続回復",
+   "en": "Continuous healing",
+   "zh-CN": "持续治疗"
+  },
+  "提升站場角色感電／綻放／月曜傷害": {
+   "ja": "表キャラの感電・開花・月反応ダメージアップ",
+   "en": "Boosts the active character's Electro-Charged/Bloom/Lunar damage",
+   "zh-CN": "提升站场角色感电／绽放／月曜伤害"
+  },
+  "擴散": {
+   "ja": "拡散",
+   "en": "Swirl",
+   "zh-CN": "扩散"
+  },
+  "擴散增傷": {
+   "ja": "拡散ダメージアップ",
+   "en": "Swirl DMG up",
+   "zh-CN": "扩散增伤"
+  },
+  "攻擊 +20% 並強化下落增益": {
+   "ja": "攻撃力+20%＋落下バフ強化",
+   "en": "+20% ATK and stronger plunge buff",
+   "zh-CN": "攻击 +20% 并强化下落增益"
+  },
+  "攻擊 +300、減抗 25% 並給護盾": {
+   "ja": "攻撃力+300・耐性-25%＋シールド",
+   "en": "+300 ATK, -25% RES and a shield",
+   "zh-CN": "攻击 +300、减抗 25% 并给护盾"
+  },
+  "攻擊加成並回戰意": {
+   "ja": "攻撃力アップ＋戦意回復",
+   "en": "ATK bonus and Fighting Spirit regen",
+   "zh-CN": "攻击加成并回战意"
+  },
+  "攻擊最多 +40%": {
+   "ja": "攻撃力最大+40%",
+   "en": "Up to +40% ATK",
+   "zh-CN": "攻击最多 +40%"
+  },
+  "攻擊疊層並抗打斷": {
+   "ja": "攻撃スタック＋中断耐性",
+   "en": "ATK stacks and interruption resistance",
+   "zh-CN": "攻击叠层并抗打断"
+  },
+  "攻擊疊層並減抗 20%": {
+   "ja": "攻撃力スタック＋耐性-20%",
+   "en": "ATK stacks and -20% RES",
+   "zh-CN": "攻击叠层并减抗 20%"
+  },
+  "攻速 +10% 並追加風箭": {
+   "ja": "攻撃速度+10%＋風の矢追加",
+   "en": "+10% ATK SPD and extra wind arrows",
+   "zh-CN": "攻速 +10% 并追加风箭"
+  },
+  "旋火輪持續時間延長": {
+   "ja": "旋火輪の継続時間延長",
+   "en": "Longer Pyronado",
+   "zh-CN": "旋火轮持续时间延长"
+  },
+  "星刃增傷": {
+   "ja": "星刃のダメージアップ",
+   "en": "Stronger Star Blades",
+   "zh-CN": "星刃增伤"
+  },
+  "星感電隊輔助強化並可復活": {
+   "ja": "星感電サポート強化＋蘇生",
+   "en": "Stellar-Conduct buffs and revive",
+   "zh-CN": "星感电队辅助强化并可复活"
+  },
+  "星異敵人反應增傷": {
+   "ja": "星異の敵への反応ダメージアップ",
+   "en": "Reaction DMG vs Stellar-marked enemies",
+   "zh-CN": "星异敌人反应增伤"
+  },
+  "星輝": {
+   "ja": "星輝",
+   "en": "Stellar",
+   "zh-CN": "星辉"
+  },
+  "星輝擴散": {
+   "ja": "星輝拡散",
+   "en": "Stellar-Swirl",
+   "zh-CN": "星辉扩散"
   },
   "星輝超導": {
    "ja": "星輝超電導",
@@ -479,425 +1182,95 @@ window.I18N = {
    "en": "Stellar-Conduct Carry",
    "zh-CN": "星辉超导主C"
   },
-  "星輝擴散": {
-   "ja": "星輝拡散",
-   "en": "Stellar-Swirl",
-   "zh-CN": "星辉扩散"
-  },
-  "雙火魔女隊": {
-   "ja": "炎2魔女会",
-   "en": "Double Pyro Hexerei",
-   "zh-CN": "双火魔女队"
-  },
-  "雙火": {
-   "ja": "炎2",
-   "en": "Double Pyro",
-   "zh-CN": "双火"
-  },
-  "水系魔女隊": {
-   "ja": "水魔女会",
-   "en": "Hydro Hexerei",
-   "zh-CN": "水系魔女队"
-  },
-  "冰系星輝": {
-   "ja": "氷星輝",
-   "en": "Cryo Stellar",
-   "zh-CN": "冰系星辉"
-  },
-  "雷系": {
-   "ja": "雷",
-   "en": "Electro",
-   "zh-CN": "雷系"
-  },
-  "融化": {
-   "ja": "溶解",
-   "en": "Melt",
-   "zh-CN": "融化"
-  },
-  "冰系": {
-   "ja": "氷",
-   "en": "Cryo",
-   "zh-CN": "冰系"
-  },
-  "魔女會超載": {
-   "ja": "魔女会過負荷",
-   "en": "Hexerei Overload",
-   "zh-CN": "魔女会超载"
-  },
-  "月感電": {
-   "ja": "月感電",
-   "en": "Lunar-Charged",
-   "zh-CN": "月感电"
-  },
-  "平民月感電": {
-   "ja": "無課金月感電",
-   "en": "F2P Lunar-Charged",
-   "zh-CN": "平民月感电"
-  },
-  "月綻放": {
-   "ja": "月開花",
-   "en": "Lunar-Bloom",
-   "zh-CN": "月绽放"
-  },
-  "站場月綻放": {
-   "ja": "表アタッカー月開花",
-   "en": "On-field Lunar-Bloom",
-   "zh-CN": "站场月绽放"
-  },
-  "綻放": {
-   "ja": "開花",
-   "en": "Bloom",
-   "zh-CN": "绽放"
-  },
-  "超綻放": {
-   "ja": "超開花",
-   "en": "Hyperbloom",
-   "zh-CN": "超绽放"
-  },
-  "月結晶": {
-   "ja": "月結晶",
-   "en": "Lunar-Crystallize",
-   "zh-CN": "月结晶"
-  },
-  "雙水月結晶": {
-   "ja": "水2月結晶",
-   "en": "Double Hydro Lunar-Crystallize",
-   "zh-CN": "双水月结晶"
-  },
-  "月結晶（平民）": {
-   "ja": "月結晶（無課金）",
-   "en": "Lunar-Crystallize (F2P)",
-   "zh-CN": "月结晶（平民）"
-  },
-  "月感電輔助隊": {
-   "ja": "月感電サポート",
-   "en": "Lunar-Charged Support",
-   "zh-CN": "月感电辅助队"
-  },
-  "超載": {
-   "ja": "過負荷",
-   "en": "Overload",
-   "zh-CN": "超载"
-  },
-  "黑形態融化": {
-   "ja": "黒形態溶解",
-   "en": "Dark Form Melt",
-   "zh-CN": "黑形态融化"
-  },
-  "融化（夜魂）": {
-   "ja": "溶解（夜魂）",
-   "en": "Melt (Nightsoul)",
-   "zh-CN": "融化（夜魂）"
-  },
-  "燃燒": {
-   "ja": "燃焼",
-   "en": "Burning",
-   "zh-CN": "燃烧"
-  },
-  "重擊 Hypercarry": {
-   "ja": "重撃ハイパーキャリー",
-   "en": "Charged Attack Hypercarry",
-   "zh-CN": "重击 Hypercarry"
-  },
-  "感電": {
-   "ja": "感電",
-   "en": "Electro-Charged",
-   "zh-CN": "感电"
-  },
-  "純凍": {
-   "ja": "純凍結",
-   "en": "Mono Cryo Freeze",
-   "zh-CN": "纯冻"
-  },
-  "蒸發": {
-   "ja": "蒸発",
-   "en": "Vaporize",
-   "zh-CN": "蒸发"
-  },
-  "雙水蒸發": {
-   "ja": "水2蒸発",
-   "en": "Double Hydro Vaporize",
-   "zh-CN": "双水蒸发"
-  },
-  "國家隊": {
-   "ja": "ナショナル",
-   "en": "National",
-   "zh-CN": "国家队"
-  },
-  "超激化／雷電站場": {
-   "ja": "超激化／雷電表",
-   "en": "Aggravate / On-field Raiden",
-   "zh-CN": "超激化／雷电站场"
-  },
-  "激化／超綻放": {
-   "ja": "激化／超開花",
-   "en": "Spread / Hyperbloom",
-   "zh-CN": "激化／超绽放"
-  },
-  "下落": {
-   "ja": "落下攻撃",
-   "en": "Plunge",
-   "zh-CN": "下落"
-  },
-  "激化": {
-   "ja": "激化",
-   "en": "Aggravate",
-   "zh-CN": "激化"
-  },
-  "下落轉化": {
-   "ja": "落下変換",
-   "en": "Plunge Conversion",
-   "zh-CN": "下落转化"
-  },
-  "凍結": {
-   "ja": "凍結",
-   "en": "Freeze",
-   "zh-CN": "冻结"
-  },
-  "結晶": {
-   "ja": "結晶",
-   "en": "Crystallize",
-   "zh-CN": "结晶"
-  },
-  "雙岩": {
-   "ja": "岩2",
-   "en": "Double Geo",
-   "zh-CN": "双岩"
-  },
-  "蔓激化": {
-   "ja": "草激化",
-   "en": "Spread",
-   "zh-CN": "蔓激化"
-  },
-  "風系主C": {
-   "ja": "風メイン",
-   "en": "Anemo Carry",
-   "zh-CN": "风系主C"
-  },
-  "物理": {
-   "ja": "物理",
-   "en": "Physical",
-   "zh-CN": "物理"
-  },
-  "純岩": {
-   "ja": "純岩",
-   "en": "Mono Geo",
-   "zh-CN": "纯岩"
-  },
-  "水系": {
-   "ja": "水",
-   "en": "Hydro",
-   "zh-CN": "水系"
-  },
-  "擴散": {
-   "ja": "拡散",
-   "en": "Swirl",
-   "zh-CN": "扩散"
-  },
-  "純四星國家隊": {
-   "ja": "星4ナショナル",
-   "en": "All-4★ National",
-   "zh-CN": "纯四星国家队"
-  },
-  "平民超綻放": {
-   "ja": "無課金超開花",
-   "en": "F2P Hyperbloom",
-   "zh-CN": "平民超绽放"
-  },
-  "平民綻放": {
-   "ja": "無課金開花",
-   "en": "F2P Bloom",
-   "zh-CN": "平民绽放"
-  },
-  "平民凍結": {
-   "ja": "無課金凍結",
-   "en": "F2P Freeze",
-   "zh-CN": "平民冻结"
-  },
-  "國家隊（砂糖版）": {
-   "ja": "ナショナル（スクロース版）",
-   "en": "National (Sucrose)",
-   "zh-CN": "国家队（砂糖版）"
-  },
-  "平民星輝": {
-   "ja": "無課金星輝",
-   "en": "F2P Stellar",
-   "zh-CN": "平民星辉"
-  },
-  "全四星星輝": {
-   "ja": "星4星輝",
-   "en": "All-4★ Stellar",
-   "zh-CN": "全四星星辉"
-  },
-  "平民星輝擴散": {
-   "ja": "無課金星輝拡散",
-   "en": "F2P Stellar-Swirl",
-   "zh-CN": "平民星辉扩散"
-  },
-  "岩系": {
-   "ja": "岩",
-   "en": "Geo",
-   "zh-CN": "岩系"
-  },
-  "融化擴散": {
-   "ja": "溶解拡散",
-   "en": "Melt Swirl",
-   "zh-CN": "融化扩散"
-  },
-  "平民激化": {
-   "ja": "無課金激化",
-   "en": "F2P Aggravate",
-   "zh-CN": "平民激化"
-  },
-  "物理隊": {
-   "ja": "物理編成",
-   "en": "Physical",
-   "zh-CN": "物理队"
-  },
-  "星輝": {
-   "ja": "星輝",
-   "en": "Stellar",
-   "zh-CN": "星辉"
-  },
-  "超導": {
-   "ja": "超電導",
-   "en": "Superconduct",
-   "zh-CN": "超导"
-  },
-  "平民": {
-   "ja": "無課金",
-   "en": "F2P",
-   "zh-CN": "平民"
-  },
-  "魔女會": {
-   "ja": "魔女会",
-   "en": "Hexerei",
-   "zh-CN": "魔女会"
-  },
-  "冰": {
-   "ja": "氷",
-   "en": "Cryo",
-   "zh-CN": "冰"
-  },
-  "月兆": {
-   "ja": "月兆",
-   "en": "Moonsign",
-   "zh-CN": "月兆"
-  },
-  "重擊": {
-   "ja": "重撃",
-   "en": "Charged Attack",
-   "zh-CN": "重击"
-  },
-  "岩": {
-   "ja": "岩",
-   "en": "Geo",
-   "zh-CN": "岩"
-  },
-  "夜魂": {
-   "ja": "夜魂",
-   "en": "Nightsoul",
-   "zh-CN": "夜魂"
-  },
-  "水": {
-   "ja": "水",
-   "en": "Hydro",
-   "zh-CN": "水"
-  },
-  "平民友善": {
-   "ja": "低コスト",
-   "en": "Budget-friendly",
-   "zh-CN": "平民友善"
-  },
-  "雷": {
-   "ja": "雷",
-   "en": "Electro",
-   "zh-CN": "雷"
-  },
-  "風": {
-   "ja": "風",
-   "en": "Anemo",
-   "zh-CN": "风"
-  },
-  "{sandrone}站場重擊召喚光束，{odette}把超導轉為星輝反應，{yae}掛雷。": {
-   "ja": "{sandrone}が表で重撃してビームを召喚、{odette}が超電導を星輝反応に変換し、{yae}が雷を付着。",
-   "en": "{sandrone} stays on-field using charged attacks to summon beams, {odette} converts Superconduct into Stellar reactions, and {yae} applies Electro.",
-   "zh-CN": "{sandrone}站场重击召唤光束，{odette}把超导转为星辉反应，{yae}挂雷。"
-  },
-  "{mitya}長按 E 進入站場模式，以精通縮放，需要較高充能。": {
-   "ja": "{mitya}は元素スキル長押しで表アタッカーモードに。熟知依存で、高めの元素チャージ効率が必要。",
-   "en": "{mitya} enters on-field mode with a held Skill; scales on Elemental Mastery and needs high Energy Recharge.",
-   "zh-CN": "{mitya}长按 E 进入站场模式，以精通缩放，需要较高充能。"
-  },
-  "{vesna}站場持續擴散冰元素觸發星輝，靠攻擊力縮放。": {
-   "ja": "{vesna}が表で氷元素を拡散し続けて星輝を発動。攻撃力依存。",
-   "en": "{vesna} stays on-field constantly swirling Cryo to trigger Stellar reactions; scales on ATK.",
-   "zh-CN": "{vesna}站场持续扩散冰元素触发星辉，靠攻击力缩放。"
-  },
-  "{varka}傷害依隊友元素轉換（火＞水＞雷＞冰），雙火最強；大招基本不放。": {
-   "ja": "{varka}のダメージは味方の元素で変化（炎＞水＞雷＞氷）。炎2が最強、元素爆発は基本使わない。",
-   "en": "{varka}'s damage converts based on teammates' elements (Pyro > Hydro > Electro > Cryo); double Pyro is strongest. Burst is usually skipped.",
-   "zh-CN": "{varka}伤害依队友元素转换（火＞水＞雷＞冰），双火最强；大招基本不放。"
-  },
-  "隊友先放技能，{lohen}長時間站場打 N1C，穿插特殊 E。": {
-   "ja": "味方がスキルを使った後、{lohen}が長時間表で通常1段＋重撃を繰り返し、特殊スキルを挟む。",
-   "en": "Teammates use their skills first, then {lohen} stays on-field with N1C combos, weaving in the special Skill.",
-   "zh-CN": "队友先放技能，{lohen}长时间站场打 N1C，穿插特殊 E。"
-  },
-  "{flins}特殊 E → 6 秒內短 Q，重複兩次。需要兩名以上月兆角色達成「昇揚」。": {
-   "ja": "{flins}は特殊スキル→6秒以内に短縮爆発を2回繰り返す。月兆キャラ2人以上で「満輝」が必要。",
-   "en": "{flins}: special Skill → short Burst within 6s, twice. Needs 2+ Moonsign characters for Ascendant Gleam.",
-   "zh-CN": "{flins}特殊 E → 6 秒内短 Q，重复两次。需要两名以上月兆角色达成「升扬」。"
-  },
-  "隊友先放技能，{nefer} E→E→Q 打 6 發特殊重擊；{lauma}幾乎不可替代。": {
-   "ja": "味方がスキルを使った後、{nefer}がE→E→Qで特殊重撃を6回。{lauma}はほぼ代用不可。",
-   "en": "Teammates go first, then {nefer} uses E→E→Q for 6 special charged attacks; {lauma} is nearly irreplaceable.",
-   "zh-CN": "队友先放技能，{nefer} E→E→Q 打 6 发特殊重击；{lauma}几乎不可替代。"
-  },
-  "岩打在水上產生月結晶；沒有{columbina}輸出會明顯下降。": {
-   "ja": "水に岩を当てて月結晶を発生。{columbina}がいないと火力が大きく落ちる。",
-   "en": "Geo hitting Hydro creates Lunar-Crystallize; damage drops noticeably without {columbina}.",
-   "zh-CN": "岩打在水上产生月结晶；没有{columbina}输出会明显下降。"
-  },
-  "{citlali}掛冰並降抗，{xilonen}減抗加治療，{bennett}加攻。": {
-   "ja": "{citlali}が氷付着と耐性ダウン、{xilonen}が耐性ダウンと回復、{bennett}が攻撃力バフ。",
-   "en": "{citlali} applies Cryo and shreds RES, {xilonen} shreds RES and heals, {bennett} buffs ATK.",
-   "zh-CN": "{citlali}挂冰并降抗，{xilonen}减抗加治疗，{bennett}加攻。"
-  },
-  "{neuvillette}重擊站場，{furina}增傷，風擴散減抗。": {
-   "ja": "{neuvillette}が重撃で表に立ち、{furina}がダメージバフ、風元素の拡散で耐性ダウン。",
-   "en": "{neuvillette} stays on-field with charged attacks, {furina} buffs damage, and Anemo swirl shreds RES.",
-   "zh-CN": "{neuvillette}重击站场，{furina}增伤，风扩散减抗。"
-  },
-  "隊上只放冰、水角色以發揮{skirk}天賦；{escoffier}是核心輔助。": {
-   "ja": "{skirk}の天賦を活かすため氷・水キャラのみで編成。{escoffier}が核となるサポート。",
-   "en": "Use only Cryo and Hydro characters to enable {skirk}'s passive; {escoffier} is the core support.",
-   "zh-CN": "队上只放冰、水角色以发挥{skirk}天赋；{escoffier}是内核辅助。"
-  },
-  "{raiden}全隊回能，配{xiangling}、{xingqiu}、{bennett}經典打法。": {
-   "ja": "{raiden}がチーム全体のエネルギーを回復。{xiangling}・{xingqiu}・{bennett}との定番編成。",
-   "en": "{raiden} provides team-wide energy; the classic setup with {xiangling}, {xingqiu} and {bennett}.",
-   "zh-CN": "{raiden}全队回能，配{xiangling}、{xingqiu}、{bennett}经典打法。"
-  },
-  "水草純綻放，豐穰之核傷害極高；隊上只能放水、草角色。": {
-   "ja": "水と草だけの純開花。豊穣の核のダメージが非常に高い。水・草キャラのみで編成。",
-   "en": "Pure Hydro/Dendro Bloom with very high Bountiful Core damage; only Hydro and Dendro characters allowed.",
-   "zh-CN": "水草纯绽放，丰穰之核伤害极高；队上只能放水、草角色。"
+  "普攻吃防禦，可當主C": {
+   "ja": "通常攻撃が防御依存に、メイン運用可",
+   "en": "NA scale on DEF — viable main DPS",
+   "zh-CN": "普攻吃防御，可当主C"
+  },
+  "普攻攻速 +12%": {
+   "ja": "通常攻撃速度+12%",
+   "en": "+12% NA speed",
+   "zh-CN": "普攻攻速 +12%"
+  },
+  "普攻段數不重置，不需要護盾": {
+   "ja": "通常攻撃の段数がリセットされずシールド不要",
+   "en": "NA combo no longer resets — no shield needed",
+   "zh-CN": "普攻段数不重置，不需要护盾"
+  },
+  "普攻轉水並為全隊治療": {
+   "ja": "通常攻撃が水元素化し、チーム全体を回復",
+   "en": "NA becomes Hydro and heals the whole team",
+   "zh-CN": "普攻转水并为全队治疗"
+  },
+  "普攻追加水魚": {
+   "ja": "通常攻撃で水魚追加",
+   "en": "Extra fish on final NA",
+   "zh-CN": "普攻追加水鱼"
+  },
+  "暴擊率 +10%、爆傷 +70%": {
+   "ja": "会心率+10%・会心ダメ+70%",
+   "en": "+10% CRIT Rate, +70% CRIT DMG",
+   "zh-CN": "暴击率 +10%、爆伤 +70%"
+  },
+  "暴擊率 +20%、爆傷 +40%": {
+   "ja": "会心率+20%・会心ダメ+40%",
+   "en": "+20% CRIT Rate, +40% CRIT DMG",
+   "zh-CN": "暴击率 +20%、爆伤 +40%"
+  },
+  "暴擊率提升並追加炮擊": {
+   "ja": "会心率アップ＋砲撃追加",
+   "en": "CRIT Rate up and extra shells",
+   "zh-CN": "暴击率提升并追加炮击"
+  },
+  "暴擊路線最強": {
+   "ja": "会心型で最強",
+   "en": "Best for CRIT builds",
+   "zh-CN": "暴击路线最强"
   },
   "最強的四星隊伍，{xiangling}鍋巴＋{xingqiu}雨簾＋{bennett}加攻。": {
    "ja": "最強の星4編成。{xiangling}のグゥオパァー＋{xingqiu}の雨すだれ＋{bennett}の攻撃バフ。",
    "en": "The strongest all-4★ team: {xiangling}'s Pyronado + {xingqiu}'s rain swords + {bennett}'s ATK buff.",
    "zh-CN": "最强的四星队伍，{xiangling}锅巴＋{xingqiu}雨帘＋{bennett}加攻。"
   },
-  "大招無視 60% 防禦，傷害大幅提升": {
-   "ja": "元素爆発が防御力60%無視、ダメージ大幅アップ",
-   "en": "Burst ignores 60% DEF — huge damage boost",
-   "zh-CN": "大招无视 60% 防御，伤害大幅提升"
+  "月兆": {
+   "ja": "月兆",
+   "en": "Moonsign",
+   "zh-CN": "月兆"
   },
-  "綻放／燃燒／原核可暴擊並降防，草反應隊核心": {
-   "ja": "開花・燃焼・草原核が会心発生＋防御ダウン、草反応編成の要",
-   "en": "Bloom/Burning/cores can crit and DEF is shredded — key for Dendro reaction teams",
-   "zh-CN": "绽放／燃烧／原核可暴击并降防，草反应队内核"
+  "月兆角色 +5% 暴擊率、+40% 爆傷": {
+   "ja": "月兆キャラの会心率+5%・会心ダメージ+40%",
+   "en": "Moonsign characters get +5% CRIT Rate and +40% CRIT DMG",
+   "zh-CN": "月兆角色 +5% 暴击率、+40% 爆伤"
+  },
+  "月感電": {
+   "ja": "月感電",
+   "en": "Lunar-Charged",
+   "zh-CN": "月感电"
+  },
+  "月結晶": {
+   "ja": "月結晶",
+   "en": "Lunar-Crystallize",
+   "zh-CN": "月结晶"
+  },
+  "月結晶（抗打斷）": {
+   "ja": "月結晶（中断耐性）",
+   "en": "Lunar-Crystallize (Poise)",
+   "zh-CN": "月结晶（抗打断）"
+  },
+  "月綻放": {
+   "ja": "月開花",
+   "en": "Lunar-Bloom",
+   "zh-CN": "月绽放"
+  },
+  "樣本常駐並依元素給增益，雙岩／三岩可用": {
+   "ja": "サンプル常駐＋元素別バフ、岩2・岩3編成が可能に",
+   "en": "Permanent sample and element buffs; enables double/triple Geo",
+   "zh-CN": "样本常驻并依元素给增益，双岩／三岩可用"
+  },
+  "機率追加攻擊": {
+   "ja": "確率で追加攻撃",
+   "en": "Chance for extra attack",
+   "zh-CN": "几率追加攻击"
   },
   "氣氛值上限提高": {
    "ja": "気炎値の上限アップ",
@@ -909,390 +1282,600 @@ window.I18N = {
    "en": "Fanfare also grants HP — big personal damage boost",
    "zh-CN": "气氛值转为生命值加成，个人输出大幅提升"
   },
-  "重擊不被打斷": {
-   "ja": "重撃が中断されない",
-   "en": "Charged attack can't be interrupted",
-   "zh-CN": "重击不被打断"
-  },
-  "重擊爆傷大幅提升": {
-   "ja": "重撃の会心ダメージ大幅アップ",
-   "en": "Large charged attack CRIT DMG boost",
-   "zh-CN": "重击爆伤大幅提升"
-  },
-  "攻擊加成並回戰意": {
-   "ja": "攻撃力アップ＋戦意回復",
-   "en": "ATK bonus and Fighting Spirit regen",
-   "zh-CN": "攻击加成并回战意"
-  },
-  "坐騎形態強化並降防": {
-   "ja": "騎乗形態強化＋防御ダウン",
-   "en": "Stronger mounted form and DEF shred",
-   "zh-CN": "坐骑形态强化并降防"
-  },
-  "白曜冰火增傷": {
-   "ja": "氷・炎ダメージアップ",
-   "en": "Boosts Cryo and Pyro damage",
-   "zh-CN": "白曜冰火增伤"
-  },
-  "額外抗性削減": {
-   "ja": "追加の耐性ダウン",
-   "en": "Extra RES shred",
-   "zh-CN": "额外抗性削减"
-  },
-  "依隊伍元素提供額外增益": {
-   "ja": "チームの元素に応じて追加バフ",
-   "en": "Extra buffs depending on team elements",
-   "zh-CN": "依队伍元素提供额外增益"
-  },
-  "大招強化、攻擊提升": {
-   "ja": "元素爆発強化・攻撃力アップ",
-   "en": "Stronger Burst and ATK boost",
-   "zh-CN": "大招强化、攻击提升"
-  },
-  "全隊冰元素爆傷大幅提升": {
-   "ja": "チーム全体の氷元素会心ダメージ大幅アップ",
-   "en": "Large team-wide Cryo CRIT DMG boost",
-   "zh-CN": "全队冰元素爆伤大幅提升"
-  },
-  "重擊不耗體力，循環更順": {
-   "ja": "重撃がスタミナを消費しない",
-   "en": "Charged attacks cost no stamina",
-   "zh-CN": "重击不耗体力，循环更顺"
-  },
-  "血債印記直接引爆，輸出更穩定": {
-   "ja": "血債の印を直接起爆、火力が安定",
-   "en": "Bond of Life marks detonate directly — steadier damage",
-   "zh-CN": "血债印记直接引爆，输出更稳定"
-  },
-  "全隊額外元素精通": {
-   "ja": "チーム全体に元素熟知を付与",
-   "en": "Team-wide Elemental Mastery",
-   "zh-CN": "全队额外元素精通"
-  },
-  "多一次 E，掛水更穩": {
-   "ja": "元素スキル＋1回、水付着が安定",
-   "en": "Extra Skill charge for steadier Hydro application",
-   "zh-CN": "多一次 E，挂水更稳"
-  },
-  "大招多兩道小冰風暴": {
-   "ja": "元素爆発に小さな氷嵐が2つ追加",
-   "en": "Burst adds two smaller frost storms",
-   "zh-CN": "大招多两道小冰风暴"
-  },
-  "元素精通提升": {
-   "ja": "元素熟知アップ",
-   "en": "Elemental Mastery boost",
-   "zh-CN": "元素精通提升"
-  },
-  "全隊增傷": {
-   "ja": "チーム全体のダメージアップ",
-   "en": "Team-wide DMG bonus",
-   "zh-CN": "全队增伤"
-  },
-  "E 冷卻縮短": {
-   "ja": "元素スキルのCT短縮",
-   "en": "Shorter Skill cooldown",
-   "zh-CN": "E 冷却缩短"
-  },
-  "大招提升，蒸發爆發更強": {
-   "ja": "元素爆発強化、蒸発の瞬間火力アップ",
-   "en": "Stronger Burst for bigger vaporize nukes",
-   "zh-CN": "大招提升，蒸发爆发更强"
-  },
-  "追加協同攻擊": {
-   "ja": "追加の協同攻撃",
-   "en": "Additional coordinated attacks",
-   "zh-CN": "追加协同攻击"
-  },
-  "六命前最好的節點，月曜反應全面提升": {
-   "ja": "完凸前で最良の区切り、月反応全般を強化",
-   "en": "Best stopping point before C6 — boosts all Lunar reactions",
-   "zh-CN": "六命前最好的节点，月曜反应全面提升"
-  },
-  "大幅降低充能需求": {
-   "ja": "元素チャージ効率の必要量が大きく減る",
-   "en": "Greatly reduces Energy Recharge needs",
-   "zh-CN": "大幅降低充能需求"
-  },
-  "終極強化": {
-   "ja": "最終強化",
-   "en": "Ultimate upgrade",
-   "zh-CN": "终极强化"
-  },
-  "護盾給全隊月感電增傷": {
-   "ja": "シールドがチーム全体の月感電ダメージをアップ",
-   "en": "Shield grants team-wide Lunar-Charged DMG",
-   "zh-CN": "护盾给全队月感电增伤"
-  },
-  "追加爆炸": {
-   "ja": "追加の爆発",
-   "en": "Extra explosion",
-   "zh-CN": "追加爆炸"
-  },
-  "多一輪特殊 E＋短 Q": {
-   "ja": "特殊スキル＋短縮爆発が1サイクル追加",
-   "en": "One more special Skill + short Burst cycle",
-   "zh-CN": "多一轮特殊 E＋短 Q"
-  },
-  "減雷抗": {
-   "ja": "雷耐性ダウン",
-   "en": "Electro RES shred",
-   "zh-CN": "减雷抗"
-  },
-  "月感電 Elevation +35%": {
-   "ja": "月感電 昇華+35%",
-   "en": "Lunar-Charged Elevation +35%",
-   "zh-CN": "月感电 Elevation +35%"
-  },
-  "大量精通傷害並給 +40% 月綻放增傷": {
-   "ja": "熟知依存の大ダメージ＋月開花ダメージ+40%",
-   "en": "Big EM-based damage and +40% Lunar-Bloom DMG",
-   "zh-CN": "大量精通伤害并给 +40% 月绽放增伤"
-  },
-  "可轉為站場": {
-   "ja": "表アタッカー運用が可能に",
-   "en": "Can be played on-field",
-   "zh-CN": "可转为站场"
-  },
-  "基礎傷害吃 60% 精通": {
-   "ja": "基礎ダメージに熟知の60%を加算",
-   "en": "Adds 60% EM to base damage",
-   "zh-CN": "基础伤害吃 60% 精通"
-  },
-  "+200 精通等強化": {
-   "ja": "元素熟知+200など",
-   "en": "+200 EM and more",
-   "zh-CN": "+200 精通等强化"
-  },
-  "多一次 E 充能": {
-   "ja": "元素スキルのチャージ＋1",
-   "en": "Extra Skill charge",
-   "zh-CN": "多一次 E 充能"
-  },
-  "隊伍月結晶增傷": {
-   "ja": "チームの月結晶ダメージアップ",
-   "en": "Team Lunar-Crystallize DMG bonus",
-   "zh-CN": "队伍月结晶增伤"
-  },
-  "全隊火反應增傷": {
-   "ja": "チーム全体の炎反応ダメージアップ",
-   "en": "Team-wide Pyro reaction DMG bonus",
-   "zh-CN": "全队火反应增伤"
+  "水": {
+   "ja": "水",
+   "en": "Hydro",
+   "zh-CN": "水"
   },
   "水、岩隊友 +40% 爆傷": {
    "ja": "水・岩の味方の会心ダメージ+40%",
    "en": "+40% CRIT DMG for Hydro and Geo teammates",
    "zh-CN": "水、岩队友 +40% 爆伤"
   },
-  "大幅提升": {
-   "ja": "大幅強化",
-   "en": "Major upgrade",
-   "zh-CN": "大幅提升"
+  "水抗 -35%": {
+   "ja": "水耐性-35%",
+   "en": "-35% Hydro RES",
+   "zh-CN": "水抗 -35%"
   },
-  "風傷提升": {
-   "ja": "風元素ダメージアップ",
-   "en": "Anemo DMG boost",
-   "zh-CN": "风伤提升"
+  "水抗與草抗 -35%": {
+   "ja": "水・草耐性-35%",
+   "en": "-35% Hydro and Dendro RES",
+   "zh-CN": "水抗与草抗 -35%"
   },
-  "增益強化": {
-   "ja": "バフ強化",
-   "en": "Stronger buffs",
-   "zh-CN": "增益强化"
+  "水系": {
+   "ja": "水",
+   "en": "Hydro",
+   "zh-CN": "水系"
   },
-  "增益大幅強化": {
-   "ja": "バフ大幅強化",
-   "en": "Much stronger buffs",
-   "zh-CN": "增益大幅强化"
+  "水草純綻放，豐穰之核傷害極高；隊上只能放水、草角色。": {
+   "ja": "水と草だけの純開花。豊穣の核のダメージが非常に高い。水・草キャラのみで編成。",
+   "en": "Pure Hydro/Dendro Bloom with very high Bountiful Core damage; only Hydro and Dendro characters allowed.",
+   "zh-CN": "水草纯绽放，丰穰之核伤害极高；队上只能放水、草角色。"
+  },
+  "治療與攻擊同時觸發": {
+   "ja": "回復と攻撃が同時発動",
+   "en": "Heals and attacks together",
+   "zh-CN": "治疗与攻击同时触发"
+  },
+  "泡泡多彈 3 次": {
+   "ja": "泡が3回多く跳ねる",
+   "en": "Bubble bounces 3 more times",
+   "zh-CN": "泡泡多弹 3 次"
+  },
+  "浪閃上限 5 層並提升生命": {
+   "ja": "浪閃上限5層＋HPアップ",
+   "en": "Namisen cap 5 and HP up",
+   "zh-CN": "浪闪上限 5 层并提升生命"
+  },
+  "減雷抗": {
+   "ja": "雷耐性ダウン",
+   "en": "Electro RES shred",
+   "zh-CN": "减雷抗"
+  },
+  "減雷抗 15%": {
+   "ja": "雷耐性-15%",
+   "en": "-15% Electro RES",
+   "zh-CN": "减雷抗 15%"
+  },
+  "減風抗與吸收元素抗性": {
+   "ja": "風・変化元素耐性ダウン",
+   "en": "Anemo and absorbed-element RES shred",
+   "zh-CN": "减风抗与吸收元素抗性"
+  },
+  "激化": {
+   "ja": "激化",
+   "en": "Aggravate",
+   "zh-CN": "激化"
+  },
+  "火": {
+   "ja": "炎",
+   "en": "Pyro",
+   "zh-CN": "火"
+  },
+  "火傷暴擊後火傷 +25%": {
+   "ja": "炎会心後に炎ダメージ+25%",
+   "en": "+25% Pyro DMG after crits",
+   "zh-CN": "火伤暴击后火伤 +25%"
+  },
+  "火元素附魔會干擾非火主C，建議停在 5 命": {
+   "ja": "炎元素付与が炎以外のメインの邪魔になるため5凸止め推奨",
+   "en": "Pyro infusion interferes with non-Pyro carries — consider stopping at C5",
+   "zh-CN": "火元素附魔会干扰非火主C，建议停在 5 命"
+  },
+  "火岩": {
+   "ja": "炎岩",
+   "en": "Pyro/Geo",
+   "zh-CN": "火岩"
+  },
+  "火附魔並提升爆傷，可當主C": {
+   "ja": "炎元素付与＋会心ダメアップ、メイン運用可",
+   "en": "Pyro infusion and CRIT DMG — viable main DPS",
+   "zh-CN": "火附魔并提升爆伤，可当主C"
+  },
+  "火雷水角色數量各 +1": {
+   "ja": "炎・雷・水キャラ数+1扱い",
+   "en": "Counts one more Pyro/Electro/Hydro ally",
+   "zh-CN": "火雷水角色数量各 +1"
+  },
+  "烈綻放": {
+   "ja": "烈開花",
+   "en": "Burgeon",
+   "zh-CN": "烈绽放"
+  },
+  "燃燒": {
+   "ja": "燃焼",
+   "en": "Burning",
+   "zh-CN": "燃烧"
+  },
+  "爆傷 +100%": {
+   "ja": "会心ダメージ+100%",
+   "en": "+100% CRIT DMG",
+   "zh-CN": "爆伤 +100%"
+  },
+  "爆傷 +40% 並回能，可取代八重神子": {
+   "ja": "会心ダメ+40%＋エネルギー回復、八重神子の代わりに",
+   "en": "+40% CRIT DMG and energy — can replace Yae",
+   "zh-CN": "爆伤 +40% 并回能，可取代八重神子"
+  },
+  "爆擊提升並大幅減傷": {
+   "ja": "会心アップ＋被ダメージ大幅軽減",
+   "en": "CRIT up and big damage reduction",
+   "zh-CN": "爆击提升并大幅减伤"
+  },
+  "物傷 +30%": {
+   "ja": "物理ダメージ+30%",
+   "en": "+30% Physical DMG",
+   "zh-CN": "物伤 +30%"
+  },
+  "物理": {
+   "ja": "物理",
+   "en": "Physical",
+   "zh-CN": "物理"
+  },
+  "物理爆傷 +60%，物理隊必備": {
+   "ja": "物理会心ダメ+60%、物理編成に必須",
+   "en": "+60% Physical CRIT DMG — key for Physical",
+   "zh-CN": "物理爆伤 +60%，物理队必备"
+  },
+  "特殊技次數增加": {
+   "ja": "特殊スキル回数アップ",
+   "en": "More special Skill uses",
+   "zh-CN": "特殊技次数增加"
+  },
+  "特殊重擊傷害翻倍": {
+   "ja": "特殊重撃ダメージ倍増",
+   "en": "Doubled special charged attack damage",
+   "zh-CN": "特殊重击伤害翻倍"
+  },
+  "玉璣屏碎掉重置 E": {
+   "ja": "ジェードスクリーン破壊でスキルリセット",
+   "en": "Jade Screen break resets Skill",
+   "zh-CN": "玉玑屏碎掉重置 E"
+  },
+  "生成光幕時精通提升": {
+   "ja": "光幕生成で元素熟知アップ",
+   "en": "EM up when mirrors spawn",
+   "zh-CN": "生成光幕时精通提升"
+  },
+  "碎冰": {
+   "ja": "砕氷",
+   "en": "Shatter",
+   "zh-CN": "碎冰"
+  },
+  "站場月綻放": {
+   "ja": "表アタッカー月開花",
+   "en": "On-field Lunar-Bloom",
+   "zh-CN": "站场月绽放"
+  },
+  "第二個人偶，任何岩隊友即可觸發": {
+   "ja": "人形が2体に、岩キャラ1人で発動可",
+   "en": "Second doll; any Geo ally enables it",
+   "zh-CN": "第二个人偶，任何岩队友即可触发"
+  },
+  "範圍內暴擊率 +10%": {
+   "ja": "範囲内の会心率+10%",
+   "en": "+10% CRIT Rate in field",
+   "zh-CN": "范围内暴击率 +10%"
+  },
+  "精通提升": {
+   "ja": "元素熟知アップ",
+   "en": "EM boost",
+   "zh-CN": "精通提升"
+  },
+  "純凍": {
+   "ja": "純凍結",
+   "en": "Mono Cryo Freeze",
+   "zh-CN": "纯冻"
+  },
+  "純四星國家隊": {
+   "ja": "星4ナショナル",
+   "en": "All-4★ National",
+   "zh-CN": "纯四星国家队"
+  },
+  "純岩": {
+   "ja": "純岩",
+   "en": "Mono Geo",
+   "zh-CN": "纯岩"
+  },
+  "純水": {
+   "ja": "純水",
+   "en": "Mono Hydro",
+   "zh-CN": "纯水"
+  },
+  "純火": {
+   "ja": "純炎",
+   "en": "Mono Pyro",
+   "zh-CN": "纯火"
+  },
+  "結晶": {
+   "ja": "結晶",
+   "en": "Crystallize",
+   "zh-CN": "结晶"
+  },
+  "綻放": {
+   "ja": "開花",
+   "en": "Bloom",
+   "zh-CN": "绽放"
+  },
+  "綻放／燃燒／原核可暴擊並降防，草反應隊核心": {
+   "ja": "開花・燃焼・草原核が会心発生＋防御ダウン、草反応編成の要",
+   "en": "Bloom/Burning/cores can crit and DEF is shredded — key for Dendro reaction teams",
+   "zh-CN": "绽放／燃烧／原核可暴击并降防，草反应队内核"
+  },
+  "自由組合": {
+   "ja": "おまかせ編成",
+   "en": "Free-form Team",
+   "zh-CN": "自由组合"
+  },
+  "自身與前台精通 +80": {
+   "ja": "自身と表キャラの熟知+80",
+   "en": "+80 EM to self and on-field",
+   "zh-CN": "自身与前台精通 +80"
+  },
+  "草原核傷害 +60%": {
+   "ja": "草原核ダメージ+60%",
+   "en": "+60% Dendro Core DMG",
+   "zh-CN": "草原核伤害 +60%"
+  },
+  "草抗 -30%": {
+   "ja": "草耐性-30%",
+   "en": "-30% Dendro RES",
+   "zh-CN": "草抗 -30%"
+  },
+  "蒸發": {
+   "ja": "蒸発",
+   "en": "Vaporize",
+   "zh-CN": "蒸发"
+  },
+  "蓮燈延長": {
+   "ja": "蓮灯の継続時間延長",
+   "en": "Longer Lea Lotus Lamp",
+   "zh-CN": "莲灯延长"
+  },
+  "蔓激化": {
+   "ja": "草激化",
+   "en": "Spread",
+   "zh-CN": "蔓激化"
+  },
+  "薔薇額外放雷": {
+   "ja": "薔薇の雷が追加",
+   "en": "Lightning Rose fires extra bolts",
+   "zh-CN": "蔷薇额外放雷"
+  },
+  "蛇之狡謀上限提升、攻擊 +70%": {
+   "ja": "蛇の狡知上限アップ・攻撃力+70%",
+   "en": "Higher Serpent cap and +70% ATK",
+   "zh-CN": "蛇之狡谋上限提升、攻击 +70%"
+  },
+  "融化": {
+   "ja": "溶解",
+   "en": "Melt",
+   "zh-CN": "融化"
+  },
+  "融化（夜魂）": {
+   "ja": "溶解（夜魂）",
+   "en": "Melt (Nightsoul)",
+   "zh-CN": "融化（夜魂）"
+  },
+  "血債印記直接引爆，輸出更穩定": {
+   "ja": "血債の印を直接起爆、火力が安定",
+   "en": "Bond of Life marks detonate directly — steadier damage",
+   "zh-CN": "血债印记直接引爆，输出更稳定"
+  },
+  "血梅香增傷": {
+   "ja": "血梅香のダメージアップ",
+   "en": "Stronger Blood Blossom",
+   "zh-CN": "血梅香增伤"
+  },
+  "被動強化，傷害上限提升": {
+   "ja": "固有天賦強化、ダメージ上限アップ",
+   "en": "Stronger passive, higher damage cap",
+   "zh-CN": "被动强化，伤害上限提升"
+  },
+  "觸發月綻放時大量治療，可當補師": {
+   "ja": "月開花で大回復、ヒーラーとして運用可",
+   "en": "Big healing on Lunar-Bloom — works as healer",
+   "zh-CN": "触发月绽放时大量治疗，可当补师"
+  },
+  "護盾 +20%": {
+   "ja": "シールド+20%",
+   "en": "+20% shield",
+   "zh-CN": "护盾 +20%"
+  },
+  "護盾強化並給隊友護盾": {
+   "ja": "シールド強化＋味方にもシールド",
+   "en": "Stronger shield, also on allies",
+   "zh-CN": "护盾强化并给队友护盾"
+  },
+  "護盾時普攻／重擊／下落增傷": {
+   "ja": "シールド中の通常・重撃・落下ダメージアップ",
+   "en": "Shielded NA/CA/plunge DMG up",
+   "zh-CN": "护盾时普攻／重击／下落增伤"
+  },
+  "護盾期間治療必定觸發": {
+   "ja": "シールド中の回復が確定発動",
+   "en": "Guaranteed healing while shielded",
+   "zh-CN": "护盾期间治疗必定触发"
+  },
+  "護盾穩定": {
+   "ja": "シールドが安定",
+   "en": "Reliable shield",
+   "zh-CN": "护盾稳定"
+  },
+  "超導": {
+   "ja": "超電導",
+   "en": "Superconduct",
+   "zh-CN": "超导"
+  },
+  "超導與星感電傷害 +40%": {
+   "ja": "超電導・星感電ダメージ+40%",
+   "en": "+40% Superconduct/Stellar-Conduct DMG",
+   "zh-CN": "超导与星感电伤害 +40%"
+  },
+  "超綻放": {
+   "ja": "超開花",
+   "en": "Hyperbloom",
+   "zh-CN": "超绽放"
+  },
+  "超載": {
+   "ja": "過負荷",
+   "en": "Overload",
+   "zh-CN": "超载"
+  },
+  "越祓草輪延長": {
+   "ja": "越祓草輪の継続時間延長",
+   "en": "Longer Grass Ring",
+   "zh-CN": "越祓草轮延长"
+  },
+  "跳躍 +1 次，降低充能需求": {
+   "ja": "跳躍+1回、元素チャージ効率の必要量ダウン",
+   "en": "Extra leap; lower ER needs",
+   "zh-CN": "跳跃 +1 次，降低充能需求"
+  },
+  "輔助性能大幅提升": {
+   "ja": "サポート性能が大幅アップ",
+   "en": "Much better as a support",
+   "zh-CN": "辅助性能大幅提升"
   },
   "輸出提升": {
    "ja": "火力アップ",
    "en": "Damage boost",
    "zh-CN": "输出提升"
   },
-  "星輝傷害 +30%": {
-   "ja": "星輝ダメージ+30%",
-   "en": "Stellar DMG +30%",
-   "zh-CN": "星辉伤害 +30%"
+  "追加傷害並給場上角色護盾": {
+   "ja": "追加ダメージ＋表キャラにシールド",
+   "en": "Extra damage and on-field shield",
+   "zh-CN": "追加伤害并给场上角色护盾"
   },
-  "最佳早期命座": {
-   "ja": "序盤で最もおすすめの凸",
-   "en": "Best early constellation",
-   "zh-CN": "最佳早期命座"
+  "追加風傷": {
+   "ja": "風ダメージ追加",
+   "en": "Extra Anemo damage",
+   "zh-CN": "追加风伤"
   },
-  "增益大幅強化（強於專武）": {
-   "ja": "バフ大幅強化（モチーフ武器より優先）",
-   "en": "Much stronger buffs (better than signature weapon)",
-   "zh-CN": "增益大幅强化（强于专武）"
+  "逆蒸發": {
+   "ja": "逆蒸発",
+   "en": "Reverse Vaporize",
+   "zh-CN": "逆蒸发"
   },
-  "強力早期命座": {
-   "ja": "強力な序盤の凸",
-   "en": "Strong early constellation",
-   "zh-CN": "强力早期命座"
+  "逆融化": {
+   "ja": "逆溶解",
+   "en": "Reverse Melt",
+   "zh-CN": "逆融化"
   },
-  "性價比最高的命座": {
-   "ja": "最もコスパの良い凸",
-   "en": "Best value constellation",
-   "zh-CN": "性价比最高的命座"
+  "配布火岩": {
+   "ja": "配布炎岩",
+   "en": "Free Pyro/Geo",
+   "zh-CN": "配布火岩"
   },
-  "移除起手疊層": {
-   "ja": "開幕のスタック稼ぎが不要に",
-   "en": "Removes opening stack-up",
-   "zh-CN": "移除起手叠层"
+  "配布角色隊": {
+   "ja": "配布キャラ編成",
+   "en": "Free Characters",
+   "zh-CN": "配布角色队"
   },
-  "信標上限提升並回能": {
-   "ja": "ビーコン上限アップ＋エネルギー回復",
-   "en": "Higher beacon cap and energy regen",
-   "zh-CN": "信标上限提升并回能"
+  "重擊": {
+   "ja": "重撃",
+   "en": "Charged Attack",
+   "zh-CN": "重击"
   },
-  "降冰、雷抗 25%": {
-   "ja": "氷・雷耐性25%ダウン",
-   "en": "-25% Cryo and Electro RES",
-   "zh-CN": "降冰、雷抗 25%"
+  "重擊 Hypercarry": {
+   "ja": "重撃ハイパーキャリー",
+   "en": "Charged Attack Hypercarry",
+   "zh-CN": "重击 Hypercarry"
   },
-  "大招攻擊加成不受血量限制": {
-   "ja": "元素爆発の攻撃力バフがHP制限なし",
-   "en": "Burst ATK buff has no HP requirement",
-   "zh-CN": "大招攻击加成不受血量限制"
+  "重擊不耗體力，循環更順": {
+   "ja": "重撃がスタミナを消費しない",
+   "en": "Charged attacks cost no stamina",
+   "zh-CN": "重击不耗体力，循环更顺"
   },
-  "鍋巴持續時間延長": {
-   "ja": "グゥオパァーの継続時間延長",
-   "en": "Longer Guoba duration",
-   "zh-CN": "锅巴持续时间延长"
+  "重擊不被打斷，可把防禦位換成增益": {
+   "ja": "重撃が中断されず、防御枠をバフ役に変更可",
+   "en": "Uninterruptible charged attack — defense slot can be a buffer",
+   "zh-CN": "重击不被打断，可把防御位换成增益"
   },
-  "全隊火傷加成": {
-   "ja": "チーム全体の炎元素ダメージアップ",
-   "en": "Team-wide Pyro DMG bonus",
-   "zh-CN": "全队火伤加成"
+  "重擊多 2 支箭": {
+   "ja": "重撃の矢が2本追加",
+   "en": "Charged shots fire 2 extra arrows",
+   "zh-CN": "重击多 2 支箭"
   },
-  "大招延長並降水抗": {
-   "ja": "元素爆発延長＋水耐性ダウン",
-   "en": "Longer Burst and Hydro RES shred",
-   "zh-CN": "大招延长并降水抗"
+  "重擊延長並追加水柱": {
+   "ja": "重撃延長＋水柱追加",
+   "en": "Longer charged attack, extra currents",
+   "zh-CN": "重击延长并追加水柱"
   },
-  "大招回能": {
-   "ja": "元素爆発でエネルギー回復",
-   "en": "Burst restores energy",
-   "zh-CN": "大招回能"
+  "重擊手動引爆兔兔伯爵，可當融化主C": {
+   "ja": "重撃でウサギ伯爵を起爆、溶解メイン運用可",
+   "en": "Detonate Baron Bunny — viable melt DPS",
+   "zh-CN": "重击手动引爆兔兔伯爵，可当融化主C"
   },
-  "奧茲協同攻擊，雷附著大增": {
-   "ja": "オズの協同攻撃で雷付着が大幅増加",
-   "en": "Oz coordinated attacks — far more Electro application",
-   "zh-CN": "奥兹协同攻击，雷附着大增"
+  "重擊治療提升至 50% 生命": {
+   "ja": "重撃の回復がHP50%に",
+   "en": "Charged attack heals 50% HP",
+   "zh-CN": "重击治疗提升至 50% 生命"
   },
-  "額外風壓，下落／風系主C必備": {
-   "ja": "追加の風圧、落下・風メインに必須",
-   "en": "Extra pressure wave — essential for plunge/Anemo carries",
-   "zh-CN": "额外风压，下落／风系主C必备"
+  "重擊爆傷提升": {
+   "ja": "重撃の会心ダメージアップ",
+   "en": "Charged attack CRIT DMG up",
+   "zh-CN": "重击爆伤提升"
   },
-  "全隊對應元素增傷": {
-   "ja": "チーム全体の該当元素ダメージアップ",
-   "en": "Team-wide elemental DMG bonus",
-   "zh-CN": "全队对应元素增伤"
+  "重擊給全隊 +80 精通": {
+   "ja": "重撃で全員の元素熟知+80",
+   "en": "Charged attack grants team +80 EM",
+   "zh-CN": "重击给全队 +80 精通"
   },
-  "強化草原核觸發": {
-   "ja": "草原核の起爆を強化",
-   "en": "Better Dendro Core triggering",
-   "zh-CN": "强化草原核触发"
+  "重擊耐力消耗降低": {
+   "ja": "重撃のスタミナ消費ダウン",
+   "en": "Cheaper charged attacks",
+   "zh-CN": "重击耐力消耗降低"
   },
-  "生存能力提升": {
-   "ja": "耐久力アップ",
-   "en": "Better survivability",
-   "zh-CN": "生存能力提升"
+  "長按 E 冷卻與點按相同": {
+   "ja": "長押しスキルのCTが短押しと同じに",
+   "en": "Hold Skill has tap cooldown",
+   "zh-CN": "长按 E 冷却与点按相同"
   },
-  "降低雷抗（超導星輝隊可用）": {
-   "ja": "雷耐性ダウン（星輝超電導でも有効）",
-   "en": "Electro RES shred (useful in Stellar-Conduct)",
-   "zh-CN": "降低雷抗（超导星辉队可用）"
+  "開場滿層、攻擊 +40%": {
+   "ja": "開幕からスタック最大・攻撃力+40%",
+   "en": "Full stacks at start and +40% ATK",
+   "zh-CN": "开场满层、攻击 +40%"
   },
-  "協同攻擊": {
-   "ja": "協同攻撃",
-   "en": "Coordinated attacks",
-   "zh-CN": "协同攻击"
-  },
-  "全隊火雷增傷": {
-   "ja": "チーム全体の炎・雷ダメージアップ",
-   "en": "Team-wide Pyro/Electro DMG bonus",
-   "zh-CN": "全队火雷增伤"
-  },
-  "全隊精通": {
-   "ja": "チーム全体の元素熟知アップ",
-   "en": "Team-wide Elemental Mastery",
-   "zh-CN": "全队精通"
-  },
-  "全隊精通／治療強化": {
-   "ja": "チーム全体の熟知・回復強化",
-   "en": "Team-wide EM and stronger healing",
-   "zh-CN": "全队精通／治疗强化"
+  "降低充能需求": {
+   "ja": "元素チャージ効率の必要量ダウン",
+   "en": "Lower ER needs",
+   "zh-CN": "降低充能需求"
   },
   "降物理抗性": {
    "ja": "物理耐性ダウン",
    "en": "Physical RES shred",
    "zh-CN": "降物理抗性"
   },
-  "岩元素爆傷，純岩必備": {
-   "ja": "岩元素会心ダメージアップ、純岩に必須",
-   "en": "Geo CRIT DMG — essential for Mono Geo",
-   "zh-CN": "岩元素爆伤，纯岩必备"
+  "降防 30%": {
+   "ja": "防御-30%",
+   "en": "-30% DEF",
+   "zh-CN": "降防 30%"
   },
-  "恰斯卡隊核心強化": {
-   "ja": "チャスカ編成の核となる強化",
-   "en": "Key upgrade for Chasca teams",
-   "zh-CN": "恰斯卡队内核强化"
+  "降雷抗，星感電隊關鍵": {
+   "ja": "雷耐性ダウン、星感電編成で重要",
+   "en": "Electro RES shred — key in Stellar-Conduct",
+   "zh-CN": "降雷抗，星感电队关键"
   },
-  "全隊攻擊提升": {
-   "ja": "チーム全体の攻撃力アップ",
-   "en": "Team-wide ATK boost",
-   "zh-CN": "全队攻击提升"
+  "隊上只放冰、水角色以發揮{skirk}天賦；{escoffier}是核心輔助。": {
+   "ja": "{skirk}の天賦を活かすため氷・水キャラのみで編成。{escoffier}が核となるサポート。",
+   "en": "Use only Cryo and Hydro characters to enable {skirk}'s passive; {escoffier} is the core support.",
+   "zh-CN": "队上只放冰、水角色以发挥{skirk}天赋；{escoffier}是内核辅助。"
   },
-  "提升站場角色感電／綻放／月曜傷害": {
-   "ja": "表キャラの感電・開花・月反応ダメージアップ",
-   "en": "Boosts the active character's Electro-Charged/Bloom/Lunar damage",
-   "zh-CN": "提升站场角色感电／绽放／月曜伤害"
+  "隊友先放技能，{lohen}長時間站場打 N1C，穿插特殊 E。": {
+   "ja": "味方がスキルを使った後、{lohen}が長時間表で通常1段＋重撃を繰り返し、特殊スキルを挟む。",
+   "en": "Teammates use their skills first, then {lohen} stays on-field with N1C combos, weaving in the special Skill.",
+   "zh-CN": "队友先放技能，{lohen}长时间站场打 N1C，穿插特殊 E。"
   },
-  "月兆角色 +5% 暴擊率、+40% 爆傷": {
-   "ja": "月兆キャラの会心率+5%・会心ダメージ+40%",
-   "en": "Moonsign characters get +5% CRIT Rate and +40% CRIT DMG",
-   "zh-CN": "月兆角色 +5% 暴击率、+40% 爆伤"
+  "隊友先放技能，{nefer} E→E→Q 打 6 發特殊重擊；{lauma}幾乎不可替代。": {
+   "ja": "味方がスキルを使った後、{nefer}がE→E→Qで特殊重撃を6回。{lauma}はほぼ代用不可。",
+   "en": "Teammates go first, then {nefer} uses E→E→Q for 6 special charged attacks; {lauma} is nearly irreplaceable.",
+   "zh-CN": "队友先放技能，{nefer} E→E→Q 打 6 发特殊重击；{lauma}几乎不可替代。"
   },
-  "四件套近乎全程覆蓋": {
-   "ja": "4セット効果がほぼ常時発動",
-   "en": "Near-permanent 4-piece set uptime",
-   "zh-CN": "四件套近乎全程覆盖"
+  "隊友精通 +200": {
+   "ja": "味方の元素熟知+200",
+   "en": "Teammates +200 EM",
+   "zh-CN": "队友精通 +200"
   },
-  "團隊輸出提升": {
-   "ja": "チーム火力アップ",
-   "en": "Team damage boost",
-   "zh-CN": "团队输出提升"
+  "雙水蒸發": {
+   "ja": "水2蒸発",
+   "en": "Double Hydro Vaporize",
+   "zh-CN": "双水蒸发"
   },
-  "降低約 30% 充能需求": {
-   "ja": "元素チャージ効率の必要量が約30%減",
-   "en": "About 30% lower Energy Recharge needs",
-   "zh-CN": "降低约 30% 充能需求"
+  "雙火魔女隊": {
+   "ja": "炎2魔女会",
+   "en": "Double Pyro Hexerei",
+   "zh-CN": "双火魔女队"
   },
-  "+350 攻擊": {
-   "ja": "攻撃力+350",
-   "en": "+350 ATK",
-   "zh-CN": "+350 攻击"
+  "雷": {
+   "ja": "雷",
+   "en": "Electro",
+   "zh-CN": "雷"
   },
-  "大招可隔輪施放": {
-   "ja": "元素爆発を1ローテおきに",
-   "en": "Burst only needed every other rotation",
-   "zh-CN": "大招可隔轮施放"
+  "雷傷爆傷 +60%": {
+   "ja": "雷元素会心ダメ+60%",
+   "en": "+60% Electro CRIT DMG",
+   "zh-CN": "雷伤爆伤 +60%"
   },
-  "增益翻倍並 +100 精通": {
-   "ja": "バフが倍増＋元素熟知+100",
-   "en": "Doubled buffs and +100 EM",
-   "zh-CN": "增益翻倍并 +100 精通"
+  "雷傷疊層，強化星電導隊友": {
+   "ja": "雷ダメージスタック、星導の味方を強化",
+   "en": "Electro stacks; buffs Stellar teammates",
+   "zh-CN": "雷伤叠层，强化星电导队友"
   },
-  "全隊 +100 精通": {
-   "ja": "チーム全体の元素熟知+100",
-   "en": "Team-wide +100 EM",
-   "zh-CN": "全队 +100 精通"
+  "雷反應後攻擊 +25%": {
+   "ja": "雷反応後に攻撃力+25%",
+   "en": "+25% ATK after Electro reactions",
+   "zh-CN": "雷反应后攻击 +25%"
   },
-  "雷系雙爆加成": {
-   "ja": "雷キャラの会心率・会心ダメージアップ",
-   "en": "CRIT Rate/DMG bonus for Electro",
-   "zh-CN": "雷系双爆加成"
+  "雷附魔並普攻治療全隊，可站場": {
+   "ja": "雷元素付与＋通常攻撃で全員回復、表運用可",
+   "en": "Electro infusion, NA heal team — on-field usable",
+   "zh-CN": "雷附魔并普攻治疗全队，可站场"
+  },
+  "領域內敵人風抗 -40%": {
+   "ja": "領域内の敵の風耐性-40%",
+   "en": "-40% Anemo RES in field",
+   "zh-CN": "领域内敌人风抗 -40%"
+  },
+  "領域延長": {
+   "ja": "領域が延長",
+   "en": "Longer field",
+   "zh-CN": "领域延长"
+  },
+  "額外風壓，下落／風系主C必備": {
+   "ja": "追加の風圧、落下・風メインに必須",
+   "en": "Extra pressure wave — essential for plunge/Anemo carries",
+   "zh-CN": "额外风压，下落／风系主C必备"
+  },
+  "風": {
+   "ja": "風",
+   "en": "Anemo",
+   "zh-CN": "风"
+  },
+  "風抗、物抗 -24%": {
+   "ja": "風・物理耐性-24%",
+   "en": "-24% Anemo/Physical RES",
+   "zh-CN": "风抗、物抗 -24%"
+  },
+  "風系主C": {
+   "ja": "風メイン",
+   "en": "Anemo Carry",
+   "zh-CN": "风系主C"
+  },
+  "風附魔，可當主C": {
+   "ja": "風元素付与、メイン運用可",
+   "en": "Anemo infusion — viable main DPS",
+   "zh-CN": "风附魔，可当主C"
+  },
+  "首咬吃生命倍率提升": {
+   "ja": "最初の噛みつきがHP倍率アップ",
+   "en": "First bite gets bonus HP scaling",
+   "zh-CN": "首咬吃生命倍率提升"
+  },
+  "魔女會": {
+   "ja": "魔女会",
+   "en": "Hexerei",
+   "zh-CN": "魔女会"
+  },
+  "魔女會燃燒": {
+   "ja": "魔女会燃焼",
+   "en": "Hexerei Burning",
+   "zh-CN": "魔女会燃烧"
+  },
+  "魔女會融化": {
+   "ja": "魔女会溶解",
+   "en": "Hexerei Melt",
+   "zh-CN": "魔女会融化"
+  },
+  "魔女會超載": {
+   "ja": "魔女会過負荷",
+   "en": "Hexerei Overload",
+   "zh-CN": "魔女会超载"
+  },
+  "＋": {
+   "ja": "＋",
+   "en": " + ",
+   "zh-CN": "＋"
   }
  }
 };

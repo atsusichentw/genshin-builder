@@ -27,8 +27,12 @@
   }
 
   // 預先解析所有範本，並檢查 key 是否存在（方便維護資料時抓錯字）
+  // sus：生存位的格子編號；flex：隊上已有別人負責生存時，生存位可改放的角色
   const TEMPLATES = window.TEAMS.map((t) => {
     const slots = t.slots.map(parseSlot);
+    if (t.sus != null && t.flex) {
+      parseSlot(t.flex).forEach((o) => { o.flex = true; slots[t.sus].push(o); });
+    }
     slots.forEach((opts) => opts.forEach((o) => {
       if (o.type === 'char' && !charMap[o.value]) console.warn('[teams.js] 未知角色 key：', o.value, '於', t.id);
       if (o.type === 'tag' && !window.TAGS[o.value]) console.warn('[teams.js] 未知標籤：', o.value, '於', t.id);
@@ -42,6 +46,18 @@
   const ident = (key) => (key.startsWith('traveler-') ? 'traveler' : key);
   const hasTag = (key, tag) => tagSets[tag] && tagSets[tag].has(key);
   const isSustain = (key) => hasTag(key, 'healer') || hasTag(key, 'shield');
+
+  // ---- 命座造成的定位變化（CONS_ROLES）----
+  const CONS_ROLES = window.CONS_ROLES || {};
+  const rolesAt = (key, con) => (CONS_ROLES[key] || []).filter((r) => con >= r.at);
+  /** 是否能擔任生存位（考慮命座），回傳觸發的命座規則或 true */
+  function sustainOf(key, con) {
+    if (isSustain(key)) return true;
+    return rolesAt(key, con).find((r) => r.sustain) || false;
+  }
+  /** 主C自己就能維持生存（不需要另外的生存位） */
+  const selfSustainOf = (key, con) => rolesAt(key, con).find((r) => r.selfSustain) || false;
+  const dpsOf = (key, con) => hasTag(key, 'dps') || rolesAt(key, con).some((r) => r.dps);
 
   // 命座加分：CONS 表中有特別註記的用表格，其餘用通用公式
   function consBonus(key, con, isCarry) {
@@ -81,6 +97,14 @@
       out.push({ key, q, src });
     };
     opts.forEach((o, idx) => {
+      if (o.flex) { // 生存位的替代選項，另外處理（避免被前面同名選項吃掉）
+        const pool = o.type === 'char' ? [o.value] : Object.keys(roster).filter((k) =>
+          o.type === 'tag' ? hasTag(k, o.value) : (o.value === 'any' || charMap[k].element === o.value));
+        pool.filter((k) => roster[k] && roster[k].con >= o.minC)
+          .sort((a, b) => power(b, roster) - power(a, roster))
+          .forEach((k) => out.push({ key: k, q: o.q, src: idx, flex: true }));
+        return;
+      }
       if (o.type === 'char') {
         const r = roster[o.value];
         if (r && r.con >= o.minC) push(o.value, o.q, idx);
@@ -92,10 +116,39 @@
         pool.forEach((k) => push(k, o.q - 0.001 * (pool.length ? 0 : 0), idx));
       }
     });
-    return out.slice(0, 10);
+    return out.slice(0, 14);
+  }
+
+  // 檢查命座帶來的懲罰（例如 6 命班尼特的火元素附魔會干擾非火近戰主C）
+  function penaltiesOf(picks, roster) {
+    const carry = charMap[picks[0].key];
+    let pts = 0; const notes = [];
+    picks.forEach((p, i) => {
+      rolesAt(p.key, roster[p.key].con).forEach((r) => {
+        const pen = r.penalty;
+        if (!pen || i === 0) return;
+        const hit = (!pen.weapons || pen.weapons.includes(carry.weapon)) &&
+          (!pen.notElements || !pen.notElements.includes(carry.element)) &&
+          (!pen.except || !pen.except.includes(carry.key)) &&
+          (!pen.only || pen.only.includes(carry.key));
+        if (hit) { pts += pen.pts; notes.push({ key: p.key, lvl: r.at, text: pen.text, warn: true }); }
+      });
+    });
+    return { pts, notes };
   }
 
   function scoreTeam(tpl, picks, roster, opts) {
+    // ---- 生存判定（考慮命座）----
+    const susInfo = picks.map((p, i) => (tpl.sus != null && i === tpl.sus && p.flex) ? false : sustainOf(p.key, roster[p.key].con));
+    const selfSus = selfSustainOf(picks[0].key, roster[picks[0].key].con);
+    const sustained = susInfo.some(Boolean) || !!selfSus;
+    // 生存位改放其他角色，前提是隊上已有人（因命座）負責生存
+    const flexPick = tpl.sus != null && picks[tpl.sus].flex;
+    if (flexPick && !sustained) return null;
+    // 生存位仍放專職生存角色，但其他隊員「因命座」已能負責生存（或主C自保）→ 生存位重複，扣分
+    const consCovered = susInfo.some((v, i) => v && v !== true && i !== tpl.sus) || !!selfSus;
+    const redundant = tpl.sus != null && tpl.flex && !flexPick && consCovered;
+
     const base = TIER_BASE[tpl.tier] || 70;
     let wsum = 0, wq = 0;
     picks.forEach((p, i) => { const w = i === 0 ? 2 : 1; wsum += w; wq += w * p.q; });
@@ -108,11 +161,24 @@
       why.push(...b.notes);
     });
     score += consPts;
+    const pen = penaltiesOf(picks, roster);
+    score -= pen.pts;
+    why.push(...pen.notes);
+    if (redundant) score -= 7;
+    // 說明：哪位角色因命座而負責生存，讓生存位得以改放其他角色
+    if (flexPick) {
+      const who = picks.findIndex((p, i) => susInfo[i] && susInfo[i] !== true);
+      if (who >= 0) why.push({ key: picks[who].key, lvl: susInfo[who].at, text: susInfo[who].text, freed: picks[tpl.sus].key });
+      else if (selfSus) why.push({ key: picks[0].key, lvl: selfSus.at, text: selfSus.text, freed: picks[tpl.sus].key });
+    } else {
+      picks.forEach((p, i) => { const r = susInfo[i]; if (r && r !== true && r.text) why.push({ key: p.key, lvl: r.at, text: r.text, role: 'sustain' }); });
+      if (selfSus && selfSus.text) why.push({ key: picks[0].key, lvl: selfSus.at, text: selfSus.text, role: 'self' });
+    }
     let pinned = 0;
     picks.forEach((p) => { if (roster[p.key].pin) pinned++; });
     score += pinned * 30;
-    if (opts.sustain && !picks.some((p) => isSustain(p.key)) && !tpl.noSustainOk) score -= 8;
-    return { score, why, consPts };
+    if (opts.sustain && !sustained && !tpl.noSustainOk) score -= 8;
+    return { score, why, consPts, sustained };
   }
 
   // 把一個範本展開成多組實際隊伍
@@ -127,7 +193,7 @@
       if (nodes++ > 4000) return;
       if (i === optLists.length) {
         const s = scoreTeam(tpl, picks, roster, opts);
-        results.push({ tpl, picks: picks.slice(), score: s.score, why: s.why });
+        if (s) results.push({ tpl, picks: picks.slice(), score: s.score, why: s.why, sustained: s.sustained });
         return;
       }
       for (const o of optLists[i]) {
@@ -197,15 +263,17 @@
     };
     for (let t = 0; t < need && left.length >= 1; t++) {
       const members = [];
-      const dps = take((k) => hasTag(k, 'dps')) || take(() => true);
+      const dps = take((k) => dpsOf(k, roster[k].con)) ||
+        take((k) => !sustainOf(k, roster[k].con) && !hasTag(k, 'buffer')) || take(() => true);
       if (!dps) break;
       members.push(dps);
       const el = charMap[dps].element;
-      const sus = opts.sustain ? take(isSustain) : null;
+      const needSus = opts.sustain && !selfSustainOf(dps, roster[dps].con) && !sustainOf(dps, roster[dps].con);
+      const sus = needSus ? take((k) => !!sustainOf(k, roster[k].con)) : null;
       const buffer = take((k) => hasTag(k, 'buffer') || hasTag(k, 'vv'));
       if (buffer) members.push(buffer);
       while (members.length < (sus ? 3 : 4) && left.length) {
-        const k = take((x) => charMap[x].element !== el && !hasTag(x, 'dps')) || take(() => true);
+        const k = take((x) => charMap[x].element !== el && !dpsOf(x, roster[x].con)) || take(() => true);
         if (!k) break;
         members.push(k);
       }
@@ -216,6 +284,7 @@
         score: 40,
         why: [],
         free: true,
+        sustained: members.some((k, i) => sustainOf(k, roster[k].con) || (i === 0 && selfSustainOf(k, roster[k].con))),
       });
     }
     return teams;
@@ -243,5 +312,5 @@
     return { teams, leftovers, pinnedMissing, candidateCount: cands.length };
   }
 
-  window.Solver = { solve, charMap, hasTag, isSustain, parseSlot, TEMPLATES, ROLE_LABEL };
+  window.Solver = { solve, charMap, hasTag, isSustain, sustainOf, parseSlot, TEMPLATES, ROLE_LABEL };
 })();

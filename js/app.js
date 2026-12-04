@@ -8,7 +8,7 @@
   const HTML_LANG = { 'zh-TW': 'zh-Hant-TW', 'zh-CN': 'zh-Hans-CN', ja: 'ja', en: 'en' };
   const ELEMENTS = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo'];
   const EL_ORDER = Object.fromEntries(ELEMENTS.map((k, i) => [k, i]));
-  const { charMap, isSustain } = window.Solver;
+  const { charMap, sustainOf } = window.Solver;
   const { ui: UI, phrases: PHRASES } = window.I18N;
 
   const $ = (s) => document.querySelector(s);
@@ -239,27 +239,7 @@
     $('#results').innerHTML = '';
   });
 
-  // ---------- 匯出 / 匯入 / 分享 ----------
-  const dlg = $('#io-dialog');
-  $('#btn-export').addEventListener('click', () => {
-    $('#io-title').textContent = t('ioExportTitle');
-    $('#io-text').value = encodeRoster(state.roster);
-    $('#io-apply').style.display = 'none';
-    dlg.showModal();
-    $('#io-text').select();
-  });
-  $('#btn-import').addEventListener('click', () => {
-    $('#io-title').textContent = t('ioImportTitle');
-    $('#io-text').value = '';
-    $('#io-apply').style.display = '';
-    dlg.showModal();
-  });
-  dlg.addEventListener('close', () => {
-    if (dlg.returnValue !== 'apply') return;
-    const r = decodeRoster($('#io-text').value);
-    if (!Object.keys(r).length) { toast(t('ioBad')); return; }
-    state.roster = r; save(); renderRoster(); toast(t('ioImported', { n: Object.keys(r).length }));
-  });
+  // ---------- 分享 ----------
   $('#btn-share').addEventListener('click', async () => {
     const url = location.origin + location.pathname + '#n=' + state.teams + '&r=' + encodeURIComponent(encodeRoster(state.roster));
     try { await navigator.clipboard.writeText(url); toast(t('shareCopied')); }
@@ -294,14 +274,15 @@
 
   function roleOf(key, i) {
     if (i === 0) return t('roleDps');
-    if (isSustain(key)) return t('roleSustain');
+    const con = state.roster[key] ? state.roster[key].con : 0;
+    if (sustainOf(key, con)) return t('roleSustain');
     return t('roleSupport');
   }
 
   function teamHTML(tm, idx) {
     const why = [];
     tm.picks.forEach((p, i) => {
-      if (p.src > 0) {
+      if (p.src > 0 && !p.flex) {
         const first = tm.tpl.parsed && tm.tpl.parsed[i][0];
         if (first && first.type === 'char' && charMap[first.value]) {
           why.push(t('whySub', { a: nameOf(p.key), b: nameOf(first.value) + (first.minC ? ` (C${first.minC})` : '') }));
@@ -309,8 +290,14 @@
       }
       if (state.roster[p.key] && state.roster[p.key].pin) why.push(t('whyPin', { a: nameOf(p.key) }));
     });
-    tm.why.forEach((w) => why.push(t('whyCons', { a: nameOf(w.key), n: w.lvl, t: tp(w.text) })));
-    if (state.sustain && !tm.picks.some((p) => isSustain(p.key))) why.push(t('noSustain'));
+    // 同一命座若已有「生存位改放」說明，就不再重複列出
+    const freedKeys = new Set(tm.why.filter((w) => w.freed).map((w) => w.key + ':' + w.lvl));
+    tm.why.forEach((w) => {
+      if (!w.freed && freedKeys.has(w.key + ':' + w.lvl)) return;
+      if (w.freed) why.push(t('whyFreed', { a: nameOf(w.key), n: w.lvl, t: tp(w.text), b: nameOf(w.freed) }));
+      else why.push((w.warn ? '⚠ ' : '') + t('whyCons', { a: nameOf(w.key), n: w.lvl, t: tp(w.text) }));
+    });
+    if (state.sustain && !tm.sustained) why.push(t('noSustain'));
 
     const members = tm.picks.map((p, i) => {
       const c = charMap[p.key];
@@ -321,7 +308,7 @@
           <span class="role">${esc(roleOf(p.key, i))}</span>
           <span class="el el-${c.element}"></span>
           <span class="clabel">C${con}</span>
-          ${p.src > 0 ? `<span class="subb">${esc(t('subBadge'))}</span>` : ''}</div>
+          ${p.src > 0 && !p.flex ? `<span class="subb">${esc(t('subBadge'))}</span>` : ''}</div>
         <div class="mname">${name}</div>
       </div>`;
     }).join('');

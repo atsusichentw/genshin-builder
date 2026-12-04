@@ -8,7 +8,7 @@
 - 每位角色可設定 C0–C6 命座；按 ★ 可指定「一定要上場」
 - 可自訂隊伍數量（1–10 隊）；可選擇「盡量讓每隊都有治療／護盾」
 - 每隊結果都會顯示：攻略評級、主C／輔助／生存定位、替補說明，以及命座帶來的加成
-- 資料存在瀏覽器（localStorage）；也可以匯出、匯入，或複製分享連結
+- 資料存在瀏覽器（localStorage）；可複製分享連結給別人
 - **多國語言**：繁體中文、简体中文、日本語、English（依瀏覽器語言自動選擇，可手動切換）
 - **深色／淺色模式**：預設跟隨系統，可手動切換並記住
 - **手機版 RWD**：配隊列固定在畫面底部，命座改用 −／＋ 按鈕
@@ -39,7 +39,9 @@ git push -u origin main
 | `manifest.webmanifest` | PWA 設定 |
 | `tools/i18n_source.json` | **翻譯原稿**（繁中／日文／英文） |
 | `tools/build_i18n.py` | 由翻譯原稿產生 `js/i18n.js`，簡中以 OpenCC 自動轉換 |
-| `js/teams.js` | **配隊資料庫**：隊伍範本、角色標籤、命座加分 |
+| `js/teams.js` | 配隊資料庫（由 `tools/build_teams.py` 自動產生） |
+| `tools/team_data.py` | **隊伍資料**（GameWith 標準配隊） |
+| `tools/cons_data.py` | **命座資料**（加分、定位變化、四語說明） |
 | `js/solver.js` | 配隊演算法 |
 | `js/app.js` | 介面邏輯 |
 | `assets/avatars/` | 角色頭像 |
@@ -53,6 +55,7 @@ git push -u origin main
    - 攻略評級：S 100、A 88、B 76、C 64
    - 替補品質
    - 命座加分（關鍵命座額外加分，主C 的命座加成 ×1.5）
+   - 命座造成的定位變化：例如芙寧娜 6 命可擔任生存位、那維萊特 1 命可以自保。這時生存位會改放輸出或增益角色；6 命班尼特在非火近戰主C隊會扣分
 3. 用分支界定搜尋挑出 N 隊，條件是角色不重複、總分最高。旅行者只算一位角色。
 4. 剩下的角色如果湊不出攻略範本，會依「主C＋增益＋生存」的原則自動湊成「自由組合」。
 
@@ -60,23 +63,26 @@ git push -u origin main
 
 每次修改檔案後，請把 `sw.js` 第一行的 `VERSION` 加一（例如 `v3` → `v4`），已安裝的使用者才會拿到新的離線快取。
 
-## 翻譯
+## 配隊與命座資料（主要參考 GameWith）
 
-- 介面文字與攻略文字的翻譯都在 `tools/i18n_source.json`，修改後執行：
+- 隊伍：`tools/team_data.py`（以 GameWith「最強パーティ編成」與各角色編成為主）
+- 命座加分與定位變化：`tools/cons_data.py`（依 GameWith 凸評價換算）
+  - `CONS`：每個命座的加分與說明（同時寫好日文、英文）
+  - `ROLES`：命座造成的定位變化，例如芙寧娜 6 命可擔任生存位、那維萊特 1 命可自保、班尼特 6 命對非火近戰主C扣分
+- 改完後執行：
   ```bash
+  python tools/build_teams.py      # 產生 js/teams.js，並把翻譯合併進 tools/i18n_source.json
   pip install opencc-python-reimplemented
-  python tools/build_i18n.py
+  python tools/build_i18n.py       # 產生 js/i18n.js（簡中自動轉換）
   ```
-- 在 `teams.js` 新增隊名、說明、命座說明時，請把同樣的繁中字串加到 `i18n_source.json` 的 `phrases`，並寫上 `ja`、`en`。沒有翻譯的字串會直接顯示繁中。
-- 隊名會以「`{角色}` + 片語」逐段翻譯，例如 `{sandrone}＋{mitya} 星輝超導`，只需翻譯「星輝超導」「＋」。
+  `build_teams.py` 會檢查角色 key 是否存在、每個片語是否都有日文與英文翻譯，缺少時會直接報錯。
+- 介面文字的翻譯在 `tools/i18n_source.json` 的 `ui`。
 
 ## 新角色上線時
 
 1. 執行 `python tools/update_characters.py`，更新角色清單（含四語名稱）並下載頭像。
-2. 在 `js/teams.js` 補上新角色：
-   - `TEAMS` 加入配隊範本
-   - `TAGS` 加入對應標籤（例如 `healer`、`dps`）
-   - `CONS` 加入命座加分
+2. 在 `tools/team_data.py` 加入配隊、在 `tools/cons_data.py` 加入命座資料，並在 `build_teams.py` 的 `TAGS` 補上標籤（例如 `healer`、`dps`）。
+3. 依序執行 `build_teams.py`、`build_i18n.py`，並把 `sw.js` 的 `VERSION` 加一。
 
 slot 語法：`"xingqiu|yelan~.95|fischl@6~.8|#healer~.7|*hydro~.6"`
 
@@ -90,7 +96,7 @@ slot 語法：`"xingqiu|yelan~.95|fischl@6~.8|#healer~.7|*hydro~.6"`
 
 ## 資料來源
 
-- 配隊：KeqingMains quickguide、GameWith（7.2 meta）、Pocket Gamer 7.2 Tier List、Beebom 7.1 Tier List、FandomWire、allthings.how 等，整理於 2026 年 12 月
+- 配隊與命座：以 GameWith（gamewith.jp / gamewith.net）的最強編成與凸評價為主，KeqingMains 為輔，整理於 2026 年 12 月
 - 頭像與角色資料：Project Amber（gi.yatta.moe）
 
 本站為非官方粉絲作品，原神相關圖像版權屬於 HoYoverse。
