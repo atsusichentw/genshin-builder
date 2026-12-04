@@ -1,6 +1,6 @@
 // Service Worker：離線快取
 // 更新網站內容時請把 VERSION 加一，舊快取會自動清除。
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = 'gtb-' + VERSION;
 
 const CORE = [

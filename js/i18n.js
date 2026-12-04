@@ -557,10 +557,10 @@ window.I18N = {
    "en": "Plunge Vaporize",
    "zh-CN": "下落蒸发"
   },
-  "下落轉化": {
-   "ja": "落下変換",
-   "en": "Plunge Conversion",
-   "zh-CN": "下落转化"
+  "下落融化": {
+   "ja": "落下溶解",
+   "en": "Plunge Melt",
+   "zh-CN": "下落融化"
   },
   "依反應給場上角色回能／抗打斷／護盾": {
    "ja": "反応に応じて表キャラにエネルギー・中断耐性・シールド",
@@ -576,6 +576,11 @@ window.I18N = {
    "ja": "防御力に応じて攻撃力アップ、メイン運用可",
    "en": "ATK from DEF — viable main DPS",
    "zh-CN": "依防御提升攻击，可当主C"
+  },
+  "元素爆發凍結": {
+   "ja": "元素爆発凍結",
+   "en": "Burst Freeze",
+   "zh-CN": "元素爆发冻结"
   },
   "元素轉化機率提升，配隊更自由": {
    "ja": "元素変換確率アップ、編成の自由度アップ",
@@ -686,6 +691,11 @@ window.I18N = {
    "ja": "氷耐性-15%＋エネルギー回復",
    "en": "-15% Cryo RES and energy",
    "zh-CN": "冰抗 -15% 并回能"
+  },
+  "冰系": {
+   "ja": "氷",
+   "en": "Cryo",
+   "zh-CN": "冰系"
   },
   "冰雷減抗 20%、隊友精通提升": {
    "ja": "氷・雷耐性-20%・味方の熟知アップ",
@@ -1032,6 +1042,16 @@ window.I18N = {
    "en": "F2P Lunar-Charged",
    "zh-CN": "平民月感电"
   },
+  "平民月結晶": {
+   "ja": "無課金月結晶",
+   "en": "F2P Lunar-Crystallize",
+   "zh-CN": "平民月结晶"
+  },
+  "平民月綻放": {
+   "ja": "無課金月開花",
+   "en": "F2P Lunar-Bloom",
+   "zh-CN": "平民月绽放"
+  },
   "平民水冰": {
    "ja": "無課金水氷",
    "en": "F2P Hydro/Cryo",
@@ -1171,6 +1191,11 @@ window.I18N = {
    "ja": "星輝拡散",
    "en": "Stellar-Swirl",
    "zh-CN": "星辉扩散"
+  },
+  "星輝月感電": {
+   "ja": "星電導＋月感電",
+   "en": "Stellar + Lunar-Charged",
+   "zh-CN": "星辉月感电"
   },
   "星輝超導": {
    "ja": "星輝超電導",
@@ -1387,6 +1412,16 @@ window.I18N = {
    "en": "Burning",
    "zh-CN": "燃烧"
   },
+  "燃燒蒸發": {
+   "ja": "燃焼蒸発",
+   "en": "Burning Vaporize",
+   "zh-CN": "燃烧蒸发"
+  },
+  "燃燒融化": {
+   "ja": "燃焼溶解",
+   "en": "Burning Melt",
+   "zh-CN": "燃烧融化"
+  },
   "爆傷 +100%": {
    "ja": "会心ダメージ+100%",
    "en": "+100% CRIT DMG",
@@ -1501,6 +1536,11 @@ window.I18N = {
    "ja": "開花・燃焼・草原核が会心発生＋防御ダウン、草反応編成の要",
    "en": "Bloom/Burning/cores can crit and DEF is shredded — key for Dendro reaction teams",
    "zh-CN": "绽放／燃烧／原核可暴击并降防，草反应队内核"
+  },
+  "聚怪凍結": {
+   "ja": "集敵凍結",
+   "en": "Grouping Freeze",
+   "zh-CN": "聚怪冻结"
   },
   "自由組合": {
    "ja": "おまかせ編成",
@@ -1777,6 +1817,11 @@ window.I18N = {
    "en": "Teammates +200 EM",
    "zh-CN": "队友精通 +200"
   },
+  "雙水": {
+   "ja": "ダブル水",
+   "en": "Double Hydro",
+   "zh-CN": "双水"
+  },
   "雙水蒸發": {
    "ja": "水2蒸発",
    "en": "Double Hydro Vaporize",
@@ -1806,6 +1851,11 @@ window.I18N = {
    "ja": "雷反応後に攻撃力+25%",
    "en": "+25% ATK after Electro reactions",
    "zh-CN": "雷反应后攻击 +25%"
+  },
+  "雷系": {
+   "ja": "雷",
+   "en": "Electro",
+   "zh-CN": "雷系"
   },
   "雷附魔並普攻治療全隊，可站場": {
    "ja": "雷元素付与＋通常攻撃で全員回復、表運用可",
