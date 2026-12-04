@@ -247,6 +247,39 @@
     return best.sel.length ? best.sel : bestPartial.sel;
   }
 
+  // 選好隊伍後：若某格的首選（或排序更前面的候選）其實有擁有、卻沒被派上場，
+  // 就換回攻略的首選，避免「拿替補（例如高命四星）頂替閒置的首選五星」
+  function upgradeToPreferred(chosen, roster, opts) {
+    const used = new Set();
+    chosen.forEach((t) => t.picks.forEach((p) => used.add(ident(p.key))));
+    const rank = (o) => o.q * 10 + (charMap[o.key].rarity === 5 ? 0.5 : 0);
+    let changed = true, guard = 0;
+    while (changed && guard++ < 50) {
+      changed = false;
+      for (const team of chosen) {
+        const lists = team.tpl.parsed.map((slot) => resolveOptions(slot, roster));
+        for (let i = 0; i < team.picks.length; i++) {
+          const cur = team.picks[i];
+          if (roster[cur.key].pin) continue;
+          const better = lists[i]
+            .filter((o) => !!o.flex === !!cur.flex && !used.has(ident(o.key)) && rank(o) > rank(cur))
+            .sort((a, b) => rank(b) - rank(a));
+          for (const o of better) {
+            const picks = team.picks.slice();
+            picks[i] = o;
+            const s = scoreTeam(team.tpl, picks, roster, opts);
+            if (!s) continue;
+            if (opts.sustain && team.sustained && !s.sustained) continue;
+            used.delete(ident(cur.key)); used.add(ident(o.key));
+            Object.assign(team, { picks, score: s.score, why: s.why, sustained: s.sustained });
+            changed = true;
+            break;
+          }
+        }
+      }
+    }
+  }
+
   // 剩餘角色湊成「自由組合」
   function fallbackTeams(roster, usedKeys, need, opts) {
     const usedId = new Set([...usedKeys].map(ident));
@@ -299,7 +332,8 @@
     opts = opts || {};
     const cands = [];
     TEMPLATES.forEach((tpl) => { cands.push(...expandTemplate(tpl, roster, opts)); });
-    const chosen = pickTeams(cands, n);
+    const chosen = pickTeams(cands, n).map((t) => Object.assign({}, t));
+    upgradeToPreferred(chosen, roster, opts);
     const usedKeys = new Set();
     chosen.forEach((t) => t.picks.forEach((p) => usedKeys.add(p.key)));
     let extra = [];
