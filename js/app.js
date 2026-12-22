@@ -279,6 +279,40 @@
     return t('roleSupport');
   }
 
+  /** 連招動作代號 → 目前語言，例如 "N2CA*3~12s" → 「普攻2段＋重擊 ×3（站場約 12 秒）」 */
+  function actText(tok) {
+    let dur = '', rep = '';
+    tok = tok.replace(/~(\d+)s$/, (m, n) => { dur = t('actDur', { n }); return ''; });
+    tok = tok.replace(/\*(\d+)$/, (m, n) => { rep = ' ×' + n; return ''; });
+    const parts = (tok.match(/hE|E|Q|N\d|CA|P|D|J/g) || []).map((a) =>
+      a[0] === 'N' && a.length > 1 ? t('actN', { n: a.slice(1) }) : t('act' + a));
+    const cjk = lang !== 'en';
+    const s = parts.join(cjk ? '＋' : ' + ') + rep;
+    return s && dur ? (cjk ? `${s}（${dur}）` : `${s} (${dur})`) : (s || dur);
+  }
+
+  function rotHTML(tm) {
+    if (!tm.tpl.rot) return '';
+    const steps = tm.tpl.rot.split(/\s*>\s*/).map((st) => {
+      const m = st.match(/^(\d):\s*(.+)$/);
+      if (!m) return '';
+      const p = tm.picks[+m[1] - 1];
+      if (!p) return '';
+      const c = charMap[p.key];
+      const acts = m[2].trim().split(/\s+/).map(actText).filter(Boolean).join('　');
+      return `<li class="rstep"><img src="${c.img}" alt=""><b>${esc(nameOf(p.key))}</b><span>${esc(acts)}</span></li>`;
+    }).join('');
+    const hasSub = tm.picks.some((p) => p.src > 0 || p.flex);
+    const note = tm.tpl.rotNote ? fmt(tm.tpl.rotNote) : '';
+    const src = tm.tpl.rotSrc ? ` <a href="${esc(tm.tpl.rotSrc)}" target="_blank" rel="noopener">${esc(t('rotSrc'))}</a>`
+      : ' ' + esc(t('rotInferred'));
+    return `<details class="rot"><summary>${esc(t('rotTitle'))}</summary>
+      <ol class="rsteps">${steps}</ol>
+      ${note ? `<p class="rnote">${note}</p>` : ''}
+      <p class="rmeta">${hasSub ? esc(t('rotSub')) : ''}${src}</p>
+    </details>`;
+  }
+
   function teamHTML(tm, idx) {
     const why = [];
     tm.picks.forEach((p, i) => {
@@ -324,6 +358,7 @@
       <div class="members">${members}</div>
       ${note ? `<p class="team-note">${note}</p>` : ''}
       ${why.length ? `<ul class="team-why">${why.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
+      ${rotHTML(tm)}
     </article>`;
   }
 

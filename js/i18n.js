@@ -414,6 +414,84 @@ window.I18N = {
    "ja": "{a} {n}凸：{t}。そのため耐久枠に{b}を採用",
    "en": "{a} C{n}: {t} — so the sustain slot goes to {b}",
    "zh-CN": "{a} C{n}：{t}，因此生存位改放 {b}"
+  },
+  "rotTitle": {
+   "zh-TW": "連招按法（一輪）",
+   "ja": "立ち回り（1ローテ）",
+   "en": "Rotation (one cycle)",
+   "zh-CN": "连招按法（一轮）"
+  },
+  "rotSub": {
+   "zh-TW": "隊上有替補角色時，請依該角色的技能調整按法。",
+   "ja": "代用キャラがいる場合は、そのキャラの性能に合わせて調整してください。",
+   "en": "If a substitute is used, adjust to that character's kit.",
+   "zh-CN": "队上有替补角色时，请依该角色的技能调整按法。"
+  },
+  "rotSrc": {
+   "zh-TW": "參考來源",
+   "ja": "参考",
+   "en": "Source",
+   "zh-CN": "参考来源"
+  },
+  "actE": {
+   "zh-TW": "E",
+   "ja": "E",
+   "en": "E",
+   "zh-CN": "E"
+  },
+  "acthE": {
+   "zh-TW": "長按E",
+   "ja": "長押しE",
+   "en": "Hold E",
+   "zh-CN": "长按E"
+  },
+  "actQ": {
+   "zh-TW": "Q",
+   "ja": "Q",
+   "en": "Q",
+   "zh-CN": "Q"
+  },
+  "actN": {
+   "zh-TW": "普攻{n}段",
+   "ja": "通常{n}段",
+   "en": "N{n}",
+   "zh-CN": "普攻{n}段"
+  },
+  "actCA": {
+   "zh-TW": "重擊",
+   "ja": "重撃",
+   "en": "Charged",
+   "zh-CN": "重击"
+  },
+  "actP": {
+   "zh-TW": "下落攻擊",
+   "ja": "落下攻撃",
+   "en": "Plunge",
+   "zh-CN": "下落攻击"
+  },
+  "actD": {
+   "zh-TW": "衝刺",
+   "ja": "ダッシュ",
+   "en": "Dash",
+   "zh-CN": "冲刺"
+  },
+  "actJ": {
+   "zh-TW": "跳躍",
+   "ja": "ジャンプ",
+   "en": "Jump",
+   "zh-CN": "跳跃"
+  },
+  "actDur": {
+   "zh-TW": "站場約 {n} 秒",
+   "ja": "約{n}秒表で戦う",
+   "en": "~{n}s on-field",
+   "zh-CN": "站场约 {n} 秒"
+  },
+  "rotInferred": {
+   "zh-TW": "此連招依角色技能整理，查無對應攻略原文，僅供參考。",
+   "ja": "この立ち回りはキャラ性能から整理したもので、対応する攻略記事はありません（参考程度）。",
+   "en": "Derived from the characters' kits — no matching guide found; use as a reference.",
+   "zh-CN": "此连招依角色技能整理，查无对应攻略原文，仅供参考。"
   }
  },
  "phrases": {
@@ -472,6 +550,11 @@ window.I18N = {
    "en": "Stronger NA after Skill, no combo reset",
    "zh-CN": "E 后普攻增伤、不重置段数"
   },
+  "E 後立刻蓄力射，粒子到前放 Q": {
+   "ja": "E後すぐ重撃、粒子回収前にQ",
+   "en": "E, quick CA, Q before particles land",
+   "zh-CN": "E 后立刻蓄力射，粒子到前放 Q"
+  },
   "E 減防 15%": {
    "ja": "スキルで防御-15%",
    "en": "Skill shreds 15% DEF",
@@ -507,40 +590,205 @@ window.I18N = {
    "en": "{anastasya} holds Skill to enter her attacker form and stay on-field; {danica} shreds Cryo/Electro RES, buffs ATK and shields.",
    "zh-CN": "{anastasya}长按 E 进入攻击型站场输出；{danica}降冰雷抗、加攻并提供护盾。"
   },
+  "{chasca} E 後按住普攻連射彈藥": {
+   "ja": "{chasca}はスキル後に通常長押しで射撃",
+   "en": "{chasca}: E, then hold NA to fire",
+   "zh-CN": "{chasca} E 后按住普攻连射弹药"
+  },
+  "{chevreuse} 未滿 4 命改為 hE Q": {
+   "ja": "{chevreuse}4凸未満はhE Q",
+   "en": "{chevreuse} below C4: hE Q",
+   "zh-CN": "{chevreuse} 未满 4 命改为 hE Q"
+  },
   "{citlali}掛冰並降抗，{xilonen}減抗加治療，{bennett}加攻。": {
    "ja": "{citlali}が氷付着と耐性ダウン、{xilonen}が耐性ダウンと回復、{bennett}が攻撃力バフ。",
    "en": "{citlali} applies Cryo and shreds RES, {xilonen} shreds RES and heals, {bennett} buffs ATK.",
    "zh-CN": "{citlali}挂冰并降抗，{xilonen}减抗加治疗，{bennett}加攻。"
+  },
+  "{columbina} 大招後重擊為強化重擊": {
+   "ja": "{columbina}は爆発後に強化重撃",
+   "en": "{columbina}: enhanced CAs after Q",
+   "zh-CN": "{columbina} 大招后重击为强化重击"
+  },
+  "{dahlia} 點按 E 撿球後放 Q 給攻速與護盾": {
+   "ja": "{dahlia}は短押しE→Qで攻撃速度とシールド",
+   "en": "{dahlia} tap E then Q for ATK SPD + shield",
+   "zh-CN": "{dahlia} 点按 E 捡球后放 Q 给攻速与护盾"
+  },
+  "{danica} 換人自動放特殊 E，開護盾": {
+   "ja": "{danica}は交代で特殊スキル自動発動",
+   "en": "{danica} auto-casts special Skill on swap",
+   "zh-CN": "{danica} 换人自动放特殊 E，开护盾"
   },
   "{danica}攻擊型無法給盾（4 命前），由{valeriy}負責護盾。": {
    "ja": "{danica}はアタッカー型ではシールドを張れない（4凸未満）ため、{valeriy}がシールドを担当。",
    "en": "{danica} cannot shield in attacker form (before C4), so {valeriy} provides the shield.",
    "zh-CN": "{danica}攻击型无法给盾（4 命前），由{valeriy}负责护盾。"
   },
+  "{durin} E 後普攻一下進暗蝕龍": {
+   "ja": "{durin}はスキル後通常1回で暗蝕龍",
+   "en": "{durin} E then N1 for Dark Decay",
+   "zh-CN": "{durin} E 后普攻一下进暗蚀龙"
+  },
+  "{durin} 用黑形態打蒸發": {
+   "ja": "{durin}は黒形態で蒸発",
+   "en": "Use Dark {durin} for Vaporize",
+   "zh-CN": "{durin} 用黑形态打蒸发"
+  },
+  "{durin} 用黑形態；{wriothesley} 發紅光時重擊": {
+   "ja": "{durin}は黒形態、赤く光ったら重撃",
+   "en": "Dark {durin}; CA when {wriothesley} glows red",
+   "zh-CN": "{durin} 用黑形态；{wriothesley} 发红光时重击"
+  },
+  "{durin} 點兩次 E 再放 Q": {
+   "ja": "{durin}はE2回→Q",
+   "en": "{durin} E twice, then Q",
+   "zh-CN": "{durin} 点两次 E 再放 Q"
+  },
+  "{fischl} E/Q 輪流使用": {
+   "ja": "{fischl}はE/Qを交互に",
+   "en": "Alternate {fischl} E/Q",
+   "zh-CN": "{fischl} E/Q 轮流使用"
+  },
+  "{fischl} 狙擊只在第一輪；{lyney} E 時留 4~5 個道具": {
+   "ja": "{fischl}の狙い撃ちは初回のみ",
+   "en": "{fischl} aimed shot on first rotation only",
+   "zh-CN": "{fischl} 狙击只在第一轮；{lyney} E 时留 4~5 个道具"
+  },
   "{flins}特殊 E → 6 秒內短 Q，重複兩次。需要兩名以上月兆角色達成「昇揚」。": {
    "ja": "{flins}は特殊スキル→6秒以内に短縮爆発を2回繰り返す。月兆キャラ2人以上で「満輝」が必要。",
    "en": "{flins}: special Skill → short Burst within 6s, twice. Needs 2+ Moonsign characters for Ascendant Gleam.",
    "zh-CN": "{flins}特殊 E → 6 秒内短 Q，重复两次。需要两名以上月兆角色达成「升扬」。"
+  },
+  "{furina}放技能後由{ayaka}站場": {
+   "ja": "{furina}展開後は{ayaka}が表で戦う",
+   "en": "{furina} sets up; {ayaka} stays on field",
+   "zh-CN": "{furina}放技能后由{ayaka}站场"
+  },
+  "{ifa} E 後按住普攻持續射擊": {
+   "ja": "{ifa}はスキル後に通常長押しで射撃",
+   "en": "{ifa}: after E, hold NA to keep shooting",
+   "zh-CN": "{ifa} E 后按住普攻持续射击"
+  },
+  "{ineffa} 第一輪可不放 Q": {
+   "ja": "{ineffa}は初回Q省略可",
+   "en": "{ineffa} may skip Q on rotation 1",
+   "zh-CN": "{ineffa} 第一轮可不放 Q"
+  },
+  "{kirara} 長按 E 不會觸發{xingqiu} Q": {
+   "ja": "{kirara}の長押しEは{xingqiu}Q発動不可",
+   "en": "{kirara} hold E won't trigger {xingqiu} Q",
+   "zh-CN": "{kirara} 长按 E 不会触发{xingqiu} Q"
+  },
+  "{lauma} 已有 3 個草露時略過開頭普攻": {
+   "ja": "{lauma}の草露が3つあれば最初の通常は不要",
+   "en": "Skip {lauma}'s first NA if she has 3 Verdant Dew",
+   "zh-CN": "{lauma} 已有 3 个草露时略过开头普攻"
+  },
+  "{linnea} 的 Q 只補血，不需要時可跳過": {
+   "ja": "{linnea}のQは回復のみ、不要なら省略可",
+   "en": "{linnea} Q only heals; skip if not needed",
+   "zh-CN": "{linnea} 的 Q 只补血，不需要时可跳过"
+  },
+  "{mavuika}Q留到最後放": {
+   "ja": "{mavuika}の爆発は最後に",
+   "en": "Save {mavuika} Q for last",
+   "zh-CN": "{mavuika}Q留到最后放"
+  },
+  "{mika} 長按 E 給攻速": {
+   "ja": "{mika}は長押しスキルで攻撃速度UP",
+   "en": "{mika} hold E for ATK SPD",
+   "zh-CN": "{mika} 长按 E 给攻速"
+  },
+  "{mitya} 點按 E 當副 C": {
+   "ja": "{mitya}はスキル短押しでサブ",
+   "en": "{mitya} tap Skill for sub-DPS mode",
+   "zh-CN": "{mitya} 点按 E 当副 C"
   },
   "{mitya}長按 E 進入站場模式，以精通縮放，需要較高充能。": {
    "ja": "{mitya}は元素スキル長押しで表アタッカーモードに。熟知依存で、高めの元素チャージ効率が必要。",
    "en": "{mitya} enters on-field mode with a held Skill; scales on Elemental Mastery and needs high Energy Recharge.",
    "zh-CN": "{mitya}长按 E 进入站场模式，以精通缩放，需要较高充能。"
   },
+  "{mizuki} E 後浮空移動觸發擴散": {
+   "ja": "{mizuki}はスキル後浮遊移動",
+   "en": "{mizuki}: float around after Skill",
+   "zh-CN": "{mizuki} E 后浮空移动触发扩散"
+  },
+  "{mona} 普攻延長星異並疊層": {
+   "ja": "{mona}は通常攻撃で泡影を延長",
+   "en": "{mona}: NA to extend Omen and stack",
+   "zh-CN": "{mona} 普攻延长星异并叠层"
+  },
+  "{mualani} 衝撞敵人疊滿 3 層再普攻咬擊": {
+   "ja": "{mualani}は3回当ててから通常攻撃",
+   "en": "{mualani}: hit 3 times, then Normal Attack",
+   "zh-CN": "{mualani} 冲撞敌人叠满 3 层再普攻咬击"
+  },
+  "{navia} 實際在場輸出，{kachina} 輔助": {
+   "ja": "{navia}が表で火力、{kachina}は補助",
+   "en": "{navia} is on-field; {kachina} supports",
+   "zh-CN": "{navia} 实际在场输出，{kachina} 辅助"
+  },
+  "{navia} 彈藥亮兩次（6 層）再按 E": {
+   "ja": "{navia}は弾が2回分溜まってからスキル",
+   "en": "{navia}: E after shard stacks fill twice",
+   "zh-CN": "{navia} 弹药亮两次（6 层）再按 E"
+  },
+  "{navia} 普攻撿結晶片後再按 E": {
+   "ja": "{navia}は通常で結晶片を拾ってからスキル",
+   "en": "{navia}: collect shards with NA, then E",
+   "zh-CN": "{navia} 普攻捡结芯片后再按 E"
+  },
   "{neuvillette}重擊站場，{furina}增傷，風擴散減抗。": {
    "ja": "{neuvillette}が重撃で表に立ち、{furina}がダメージバフ、風元素の拡散で耐性ダウン。",
    "en": "{neuvillette} stays on-field with charged attacks, {furina} buffs damage, and Anemo swirl shreds RES.",
    "zh-CN": "{neuvillette}重击站场，{furina}增伤，风扩散减抗。"
+  },
+  "{nicole} 大招可省略；{durin} 第二次 E 進白焰龍": {
+   "ja": "{nicole}の爆発は省略可、{durin}は再度スキルで白炎龍",
+   "en": "{nicole} Q optional; {durin} recast E",
+   "zh-CN": "{nicole} 大招可省略；{durin} 第二次 E 进白焰龙"
+  },
+  "{nilou} E 後兩段普攻再 E 進入水環": {
+   "ja": "{nilou}はE→通常2段→E",
+   "en": "{nilou}: E N2 E for Lunar Wheel",
+   "zh-CN": "{nilou} E 后两段普攻再 E 进入水环"
+  },
+  "{noelle} 開 Q 在場輸出": {
+   "ja": "{noelle}がQ後に表で攻撃",
+   "en": "{noelle} bursts and stays on field",
+   "zh-CN": "{noelle} 开 Q 在场输出"
+  },
+  "{raiden} E 僅首輪需要": {
+   "ja": "{raiden}のEは初回のみ",
+   "en": "{raiden} E only on first rotation",
+   "zh-CN": "{raiden} E 仅首轮需要"
   },
   "{raiden}全隊回能，配{xiangling}、{xingqiu}、{bennett}經典打法。": {
    "ja": "{raiden}がチーム全体のエネルギーを回復。{xiangling}・{xingqiu}・{bennett}との定番編成。",
    "en": "{raiden} provides team-wide energy; the classic setup with {xiangling}, {xingqiu} and {bennett}.",
    "zh-CN": "{raiden}全队回能，配{xiangling}、{xingqiu}、{bennett}经典打法。"
   },
+  "{sandrone} 重擊為三段，打完接 E": {
+   "ja": "{sandrone}は重撃3段→スキル",
+   "en": "{sandrone}: full 3-stage CA, then Skill",
+   "zh-CN": "{sandrone} 重击为三段，打完接 E"
+  },
   "{sandrone}站場重擊召喚光束，{odette}把超導轉為星爍反應，{yae}掛雷。": {
    "ja": "{sandrone}が表で重撃してビームを召喚、{odette}が超電導を星反応に変換し、{yae}が雷を付着。",
    "en": "{sandrone} stays on-field using charged attacks to summon beams, {odette} converts Superconduct into Stellar reactions, and {yae} applies Electro.",
    "zh-CN": "{sandrone}站场重击召唤光束，{odette}把超导转为星烁反应，{yae}挂雷。"
+  },
+  "{skirk} 長按 E 後直接放大招": {
+   "ja": "{skirk}はスキル長押し→爆発",
+   "en": "{skirk}: hold E, then Burst",
+   "zh-CN": "{skirk} 长按 E 后直接放大招"
+  },
+  "{valeriy} E 後用特殊重擊賦予攻擊指令": {
+   "ja": "{valeriy}はスキル後の特殊重撃で攻撃指令付与",
+   "en": "{valeriy}: special CA after E",
+   "zh-CN": "{valeriy} E 后用特殊重击赋予攻击指令"
   },
   "{varka}傷害依隊友元素轉換（火＞水＞雷＞冰），雙火最強；大招基本不放。": {
    "ja": "{varka}のダメージは味方の元素で変化（炎＞水＞雷＞氷）。炎2が最強、元素爆発は基本使わない。",
@@ -551,6 +799,21 @@ window.I18N = {
    "ja": "{vesna}が表で氷元素を拡散し続けて星反応を発動。攻撃力依存。",
    "en": "{vesna} stays on-field constantly swirling Cryo to trigger Stellar reactions; scales on ATK.",
    "zh-CN": "{vesna}站场持续扩散冰元素触发星烁，靠攻击力缩放。"
+  },
+  "{wanderer} 大招在 E 之前放，E 中放會結束狀態": {
+   "ja": "{wanderer}の爆発はスキル前に（中で使うと解除）",
+   "en": "{wanderer}: Q before E, not during",
+   "zh-CN": "{wanderer} 大招在 E 之前放，E 中放会结束状态"
+  },
+  "{wriothesley} 身體發紅光時重擊": {
+   "ja": "{wriothesley}が赤く光ったら重撃",
+   "en": "CA when {wriothesley} glows red",
+   "zh-CN": "{wriothesley} 身体发红光时重击"
+  },
+  "{xianyun} 需先觸發擴散吃風套": {
+   "ja": "{xianyun}は拡散で翠緑を発動",
+   "en": "{xianyun} must swirl for 4pc VV",
+   "zh-CN": "{xianyun} 需先触发扩散吃风套"
   },
   "下落": {
    "ja": "落下攻撃",
@@ -571,6 +834,11 @@ window.I18N = {
    "ja": "落下溶解",
    "en": "Plunge Melt",
    "zh-CN": "下落融化"
+  },
+  "主要由 {vesna} 站場輸出": {
+   "ja": "{vesna}が場に出て火力を出す",
+   "en": "{vesna} stays on field for damage",
+   "zh-CN": "主要由 {vesna} 站场输出"
   },
   "依反應給場上角色回能／抗打斷／護盾": {
    "ja": "反応に応じて表キャラにエネルギー・中断耐性・シールド",
@@ -596,6 +864,16 @@ window.I18N = {
    "ja": "元素変換確率アップ、編成の自由度アップ",
    "en": "Higher conversion chance — more flexible teams",
    "zh-CN": "元素转化几率提升，配队更自由"
+  },
+  "先觸發超載再長按 {chevreuse} E": {
+   "ja": "過負荷後に{chevreuse}長押しE",
+   "en": "Trigger Overloaded, then hold {chevreuse} E",
+   "zh-CN": "先触发超载再长按 {chevreuse} E"
+  },
+  "先開{childe}E再切人，回場近戰輸出": {
+   "ja": "{childe}E後交代、戻って近接攻撃",
+   "en": "Start {childe} E, swap, return for melee",
+   "zh-CN": "先开{childe}E再切人，回场近战输出"
   },
   "全四星星爍": {
    "ja": "星4星反応",
@@ -1042,6 +1320,11 @@ window.I18N = {
    "en": "Geo teammates cut Burst CD and refund energy",
    "zh-CN": "岩队友越多，Q 冷却与充能越好"
   },
+  "已觸發超載時可略過 {ororon} 的 E": {
+   "ja": "過負荷済みなら{ororon}のスキル省略",
+   "en": "Skip {ororon} E if Overloaded already",
+   "zh-CN": "已触发超载时可略过 {ororon} 的 E"
+  },
   "平民": {
    "ja": "無課金",
    "en": "F2P",
@@ -1136,6 +1419,11 @@ window.I18N = {
    "ja": "感電拡散",
    "en": "Electro-Charged Swirl",
    "zh-CN": "感电扩散"
+  },
+  "戰意已滿可略過第二次 {xilonen}": {
+   "ja": "戦意満タンなら2回目の{xilonen}省略",
+   "en": "Skip 2nd {xilonen} if Fighting Spirit full",
+   "zh-CN": "战意已满可略过第二次 {xilonen}"
   },
   "持續治療": {
    "ja": "継続回復",
@@ -1261,6 +1549,11 @@ window.I18N = {
    "ja": "通常攻撃の段数がリセットされずシールド不要",
    "en": "NA combo no longer resets — no shield needed",
    "zh-CN": "普攻段数不重置，不需要护盾"
+  },
+  "普攻直到 E 冷卻結束": {
+   "ja": "スキルCT明けまで通常攻撃",
+   "en": "Normal attack until Skill is off CD",
+   "zh-CN": "普攻直到 E 冷却结束"
   },
   "普攻轉水並為全隊治療": {
    "ja": "通常攻撃が水元素化し、チーム全体を回復",
@@ -1476,6 +1769,11 @@ window.I18N = {
    "ja": "会心アップ＋被ダメージ大幅軽減",
    "en": "CRIT up and big damage reduction",
    "zh-CN": "爆击提升并大幅减伤"
+  },
+  "爆發中出現印記時放 E": {
+   "ja": "爆発中、印が出たらスキル",
+   "en": "In Burst, use Skill when the mark appears",
+   "zh-CN": "爆发中出现印记时放 E"
   },
   "物傷 +30%": {
    "ja": "物理ダメージ+30%",
@@ -1822,6 +2120,26 @@ window.I18N = {
    "en": "Hold Skill has tap cooldown",
    "zh-CN": "长按 E 冷却与点按相同"
   },
+  "長按 E 進入主 C 模式": {
+   "ja": "スキル長押しでメイン型に",
+   "en": "Hold Skill to enter main-DPS mode",
+   "zh-CN": "长按 E 进入主 C 模式"
+  },
+  "開場先放 {nefer} E，避免觸發一般綻放": {
+   "ja": "最初に{nefer}のスキルで開花回避",
+   "en": "Open with {nefer} E to avoid normal Bloom",
+   "zh-CN": "开场先放 {nefer} E，避免触发一般绽放"
+  },
+  "開場先放 {nefer} E，避免觸發激化": {
+   "ja": "最初に{nefer}のスキルで草激化回避",
+   "en": "Open with {nefer} E to avoid Spread",
+   "zh-CN": "开场先放 {nefer} E，避免触发激化"
+  },
+  "開場先用 {ayaka} 衝刺掛冰": {
+   "ja": "最初に{ayaka}のダッシュで氷付着",
+   "en": "Open with {ayaka} dash to apply Cryo",
+   "zh-CN": "开场先用 {ayaka} 冲刺挂冰"
+  },
   "開場滿層、攻擊 +40%": {
    "ja": "開幕からスタック最大・攻撃力+40%",
    "en": "Full stacks at start and +40% ATK",
@@ -1951,6 +2269,11 @@ window.I18N = {
    "ja": "最初の噛みつきがHP倍率アップ",
    "en": "First bite gets bonus HP scaling",
    "zh-CN": "首咬吃生命倍率提升"
+  },
+  "首輪先 {varesa} ECAP 一次": {
+   "ja": "初回のみ{varesa}のECAPを先に",
+   "en": "First rotation only: {varesa} ECAP first",
+   "zh-CN": "首轮先 {varesa} ECAP 一次"
   },
   "魔女會": {
    "ja": "魔女会",

@@ -8,6 +8,7 @@
 - 每位角色可設定 C0–C6 命座；按 ★ 可指定「一定要上場」
 - 可自訂隊伍數量（1–10 隊）；可選擇「盡量讓每隊都有治療／護盾」
 - 每隊結果都會顯示：攻略評級、主C／輔助／生存定位、替補說明，以及命座帶來的加成
+- **連招按法**：每隊附一輪標準按法（例如「芙寧娜 E Q → 絲柯克 E 普攻5段 Q」），並附攻略來源連結；查無攻略原文的隊伍會標示「依角色技能整理」
 - 資料存在瀏覽器（localStorage）；可複製分享連結給別人
 - **多國語言**：繁體中文、简体中文、日本語、English（依瀏覽器語言自動選擇，可手動切換）
 - **深色／淺色模式**：預設跟隨系統，可手動切換並記住
@@ -42,6 +43,7 @@ git push -u origin main
 | `js/teams.js` | 配隊資料庫（由 `tools/build_teams.py` 自動產生） |
 | `tools/team_data.py` | **隊伍資料**（GameWith 標準配隊） |
 | `tools/cons_data.py` | **命座資料**（加分、定位變化、四語說明） |
+| `tools/rotations.json` | **連招資料**（每隊一輪按法、說明與來源） |
 | `js/solver.js` | 配隊演算法 |
 | `js/app.js` | 介面邏輯 |
 | `assets/avatars/` | 角色頭像 |
@@ -76,6 +78,11 @@ git push -u origin main
   python tools/build_i18n.py       # 產生 js/i18n.js（簡中自動轉換）
   ```
   `build_teams.py` 會檢查角色 key 是否存在、每個片語是否都有日文與英文翻譯，缺少時會直接報錯。
+- 連招：`tools/rotations.json`，以隊伍 id 為 key：
+  ```json
+  "neuv-hyper": {"rot": "2:E Q > 3:hE Q > 4:E Q > 1:Q E CA~12s", "note": {"zh": "…", "ja": "…", "en": "…"}, "src": "https://…"}
+  ```
+  `數字:` 是隊伍第幾格（1＝主C），動作代號：`E` 點按E、`hE` 長按E、`Q`、`N3` 普攻3段、`CA` 重擊、`P` 下落、`D` 衝刺、`J` 跳躍，可串接（`N2CA`）、重複（`*3`）、加站場時間（`~12s`）。`build_teams.py` 會檢查格式。
 - 介面文字的翻譯在 `tools/i18n_source.json` 的 `ui`。
 
 ## 新角色上線時

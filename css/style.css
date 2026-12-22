@@ -262,3 +262,16 @@ h1, h2, h3 { margin: 0; font-weight: 700; }
   .team-note { font-size: 13px; }
 }
 .mobile-only { display: none; }
+
+/* 連招 */
+.rot { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.rot summary { cursor: pointer; color: var(--gold); font-weight: 600; font-size: 14px; }
+.rsteps { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: rs; }
+.rstep { counter-increment: rs; display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 13px; }
+.rstep::before { content: counter(rs); min-width: 18px; height: 18px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--line); font-size: 11px; display: inline-grid; place-items: center; color: var(--muted); }
+.rstep img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+.rstep b { white-space: nowrap; }
+.rstep span { color: var(--text); }
+.rnote { margin: 6px 0 0; font-size: 13px; }
+.rmeta { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+.rmeta a { color: var(--gold); }

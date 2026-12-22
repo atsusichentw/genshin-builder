@@ -1,0 +1,953 @@
+{
+ "anastasya-sc": {
+  "rot": "4:E > 3:E*3 > 2:E Q E > 4:E Q > 1:hE Q N5 E*3 N5",
+  "note": {
+   "zh": "{danica} 換人自動放特殊 E，開護盾",
+   "ja": "{danica}は交代で特殊スキル自動発動",
+   "en": "{danica} auto-casts special Skill on swap"
+  },
+  "src": "https://game8.jp/genshin/854256"
+ },
+ "sandrone-sc": {
+  "rot": "4:E > 3:E*3 > 2:E*2 > 4:Q > 1:CA E Q > 1:CA E > 1:CA",
+  "note": {
+   "zh": "{sandrone} 重擊為三段，打完接 E",
+   "ja": "{sandrone}は重撃3段→スキル",
+   "en": "{sandrone}: full 3-stage CA, then Skill"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/565716"
+ },
+ "danica-sc": {
+  "rot": "3:E*3 > 2:E*2 > 4:E Q N1 > 1:E Q > 1:N4 E E > 1:N2 E > 1:N1 E > 1:N1 E",
+  "src": "https://gamewith.jp/genshin/article/show/565500"
+ },
+ "vesna-ssw": {
+  "rot": "2:E Q > 3:E*2 > 4:E > 1:E > 1:CA E CA E > 1:Q E > 1:CA E CA E",
+  "src": "https://gamewith.jp/genshin/article/show/565497"
+ },
+ "vesna-f2p": {
+  "rot": "3:E > 4:hE Q > 2:E > 1:E > 1:CA E CA E > 1:Q E > 1:CA E CA E",
+  "src": "https://gamewith.jp/genshin/article/show/565510"
+ },
+ "mitya-sc": {
+  "rot": "2:E*3 > 4:E*2 > 3:E Q N1 > 1:hE CA > 1:Q CA",
+  "note": {
+   "zh": "長按 E 進入主 C 模式",
+   "ja": "スキル長押しでメイン型に",
+   "en": "Hold Skill to enter main-DPS mode"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/565495"
+ },
+ "sandrone-mitya": {
+  "rot": "4:E Q > 2:E > 3:E*2 > 1:CA E Q > 1:CA E > 1:CA",
+  "note": {
+   "zh": "{mitya} 點按 E 當副 C",
+   "ja": "{mitya}はスキル短押しでサブ",
+   "en": "{mitya} tap Skill for sub-DPS mode"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/565495"
+ },
+ "mitya-f2p": {
+  "rot": "3:hE Q > 4:E > 2:E Q N1 > 1:hE CA > 1:Q CA",
+  "note": {
+   "zh": "長按 E 進入主 C 模式",
+   "ja": "スキル長押しでメイン型に",
+   "en": "Hold Skill to enter main-DPS mode"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/565495"
+ },
+ "sandrone-f2p": {
+  "rot": "3:E Q > 2:hE Q > 4:E Q > 1:CA E Q > 1:CA E > 1:CA",
+  "src": "https://gamewith.jp/genshin/article/show/565716"
+ },
+ "sandrone-lc": {
+  "rot": "2:E Q > 3:E Q > 4:E N2 > 1:CA E > 1:CA E > 1:CA Q",
+  "src": "https://gamewith.jp/genshin/article/show/565716"
+ },
+ "travcryo-ssw": {
+  "rot": "1:E Q > 2:E*2 > 4:E > 3:E > 3:CA E CA E > 3:Q E > 3:CA E CA E",
+  "note": {
+   "zh": "主要由 {vesna} 站場輸出",
+   "ja": "{vesna}が場に出て火力を出す",
+   "en": "{vesna} stays on field for damage"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/565497"
+ },
+ "travcryo-sc": {
+  "rot": "4:E > 3:E*3 > 2:E*2 > 4:Q > 1:E N3CA > 1:Q",
+  "src": "https://gamewith.jp/genshin/article/show/560437"
+ },
+ "travcryo-f2p": {
+  "rot": "4:E Q > 2:E Q > 3:E Q > 1:E N3CA > 1:Q",
+  "src": ""
+ },
+ "wrio-sc": {
+  "rot": "4:E > 2:E*2 > 3:E*3 > 4:Q > 1:Q E N5 CA N5~10s",
+  "src": "https://gamewith.jp/genshin/article/show/565497"
+ },
+ "cyno-sc": {
+  "rot": "4:E > 3:E*2 > 2:E*3 > 4:Q > 1:Q N5 E N5 E N5 E~12s",
+  "note": {
+   "zh": "爆發中出現印記時放 E",
+   "ja": "爆発中、印が出たらスキル",
+   "en": "In Burst, use Skill when the mark appears"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/565495"
+ },
+ "mizuki-ssw": {
+  "rot": "3:E*2 > 4:E > 2:Q > 1:Q E~12s > 4:Q",
+  "note": {
+   "zh": "{mizuki} E 後浮空移動觸發擴散",
+   "ja": "{mizuki}はスキル後浮遊移動",
+   "en": "{mizuki}: float around after Skill"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/560437"
+ },
+ "zibai-lcr": {
+  "rot": "2:E > 4:E Q > 3:E Q > 1:E N4E*4",
+  "src": "https://gamewith.jp/genshin/article/show/534265"
+ },
+ "mavuika-melt": {
+  "rot": "1:E > 3:E Q > 4:hE > 2:E Q N1 > 1:Q CA~12s",
+  "src": "https://gamewith.jp/genshin/article/show/456743"
+ },
+ "mavuika-overload": {
+  "rot": "1:E > 3:E > 2:hE > 3:Q > 4:E N1 Q > 1:Q CA~12s",
+  "note": {
+   "zh": "已觸發超載時可略過 {ororon} 的 E",
+   "ja": "過負荷済みなら{ororon}のスキル省略",
+   "en": "Skip {ororon} E if Overloaded already"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/456743"
+ },
+ "mavuika-vape": {
+  "rot": "1:E > 3:E N2 Q > 2:E Q > 4:E Q > 3:E N2 > 1:Q CA~12s",
+  "note": {
+   "zh": "戰意已滿可略過第二次 {xilonen}",
+   "ja": "戦意満タンなら2回目の{xilonen}省略",
+   "en": "Skip 2nd {xilonen} if Fighting Spirit full"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/456743"
+ },
+ "mizuki-lc": {
+  "rot": "2:E*3 > 4:E Q > 3:E Q > 1:Q E~12s",
+  "src": "https://gamewith.jp/genshin/article/show/481253"
+ },
+ "mizuki-melt": {
+  "rot": "4:Q E > 3:Q E > 2:E Q > 1:Q E~12s",
+  "src": "https://gamewith.jp/genshin/article/show/481253"
+ },
+ "nefer-lb": {
+  "rot": "4:hE > 3:E Q > 2:N1 Q hE > 1:E CA*3 > 1:E CA*3",
+  "src": "https://gamewith.jp/genshin/article/show/510866"
+ },
+ "nefer-nilou": {
+  "rot": "1:E > 3:E Q > 2:Q hE > 4:E N3 > 1:E CA*3 > 1:E CA*3",
+  "note": {
+   "zh": "開場先放 {nefer} E，避免觸發一般綻放",
+   "ja": "最初に{nefer}のスキルで開花回避",
+   "en": "Open with {nefer} E to avoid normal Bloom"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/510866"
+ },
+ "nefer-f2p": {
+  "rot": "1:E > 3:E Q > 2:E Q > 4:E > 1:E CA*3 > 1:E CA*3",
+  "note": {
+   "zh": "開場先放 {nefer} E，避免觸發激化",
+   "ja": "最初に{nefer}のスキルで草激化回避",
+   "en": "Open with {nefer} E to avoid Spread"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/510866"
+ },
+ "flins-lc": {
+  "rot": "3:E Q > 2:E Q > 4:E Q > 1:E E Q > 1:N5*2 > 1:E Q",
+  "note": {
+   "zh": "普攻直到 E 冷卻結束",
+   "ja": "スキルCT明けまで通常攻撃",
+   "en": "Normal attack until Skill is off CD"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/510863"
+ },
+ "flins-jahoda": {
+  "rot": "3:E Q > 2:E Q > 4:E Q > 1:E E Q > 1:N5*2 > 1:E Q",
+  "note": {
+   "zh": "普攻直到 E 冷卻結束",
+   "ja": "スキルCT明けまで通常攻撃",
+   "en": "Normal attack until Skill is off CD"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/510863"
+ },
+ "flins-f2p": {
+  "rot": "2:E > 3:E Q > 4:E E > 1:E E Q > 1:N5*2 > 1:E Q",
+  "note": {
+   "zh": "普攻直到 E 冷卻結束",
+   "ja": "スキルCT明けまで通常攻撃",
+   "en": "Normal attack until Skill is off CD"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/510863"
+ },
+ "varka-pyro": {
+  "rot": "4:E > 3:E Q E > 2:E Q > 1:E N1CA N4 E N4 E N1CA*2",
+  "note": {
+   "zh": "{nicole} 大招可省略；{durin} 第二次 E 進白焰龍",
+   "ja": "{nicole}の爆発は省略可、{durin}は再度スキルで白炎龍",
+   "en": "{nicole} Q optional; {durin} recast E"
+  },
+  "src": "https://gamewith.net/genshin-impact/article/show/72975"
+ },
+ "varka-hydro": {
+  "rot": "4:E > 2:E Q > 3:E Q N3 > 1:E N1CA N4 E N4 E N1CA*2",
+  "src": "https://gamewith.net/genshin-impact/article/show/72975"
+ },
+ "varka-cryo": {
+  "rot": "4:E > 3:E*2 > 2:E Q > 1:E N1CA N4 E N4 E N1CA*2",
+  "src": "https://gamewith.net/genshin-impact/article/show/72975"
+ },
+ "varka-electro": {
+  "rot": "4:E CA Q > 3:E > 2:E*2 Q > 1:E N1CA N4 E N4 E N1CA*2",
+  "note": {
+   "zh": "{valeriy} E 後用特殊重擊賦予攻擊指令",
+   "ja": "{valeriy}はスキル後の特殊重撃で攻撃指令付与",
+   "en": "{valeriy}: special CA after E"
+  },
+  "src": "https://gamewith.net/genshin-impact/article/show/72975"
+ },
+ "lohen-melt": {
+  "rot": "4:E > 3:E N1 > 2:E Q > 3:Q > 1:N1CA*2 E Q N1CA*2 E N1CA*2 E",
+  "note": {
+   "zh": "{durin} E 後普攻一下進暗蝕龍",
+   "ja": "{durin}はスキル後通常1回で暗蝕龍",
+   "en": "{durin} E then N1 for Dark Decay"
+  },
+  "src": "https://gamewith.net/genshin-impact/article/show/75658"
+ },
+ "lohen-burn": {
+  "rot": "4:E > 3:E N1 > 2:E > 3:Q > 1:N1CA*2 E Q N1CA*2 E N1CA*2 E",
+  "note": {
+   "zh": "{durin} E 後普攻一下進暗蝕龍",
+   "ja": "{durin}はスキル後通常1回で暗蝕龍",
+   "en": "{durin} E then N1 for Dark Decay"
+  },
+  "src": "https://gamewith.net/genshin-impact/article/show/75658"
+ },
+ "lohen-freeze": {
+  "rot": "4:E > 2:E Q > 3:E Q N4 > 1:N1CA*16",
+  "src": "https://gamewith.net/genshin-impact/article/show/75658"
+ },
+ "kinich-burn": {
+  "rot": "2:E > 4:E > 3:E*2 Q > 1:Q E N3 E N3 E~10s",
+  "src": "https://gamewith.net/genshin-impact/article/show/47773"
+ },
+ "kinich-vape": {
+  "rot": "2:E Q > 4:Q E > 3:Q E > 1:Q E N3 E N3 E~10s",
+  "src": "https://gamewith.net/genshin-impact/article/show/47773"
+ },
+ "chasca-melt": {
+  "rot": "3:E > 4:E Q > 2:E Q > 3:Q N4 > 1:E CA*4 Q",
+  "note": {
+   "zh": "{chasca} E 後按住普攻連射彈藥",
+   "ja": "{chasca}はスキル後に通常長押しで射撃",
+   "en": "{chasca}: E, then hold NA to fire"
+  },
+  "src": "https://gamewith.net/genshin-impact/article/show/49090"
+ },
+ "chasca-hex": {
+  "rot": "4:E > 3:E*2 Q > 2:E N1 Q > 1:E CA*4 Q",
+  "note": {
+   "zh": "{chasca} E 後按住普攻連射彈藥",
+   "ja": "{chasca}はスキル後に通常長押しで射撃",
+   "en": "{chasca}: E, then hold NA to fire"
+  },
+  "src": "https://gamewith.net/genshin-impact/article/show/49090"
+ },
+ "venti-pyro": {
+  "rot": "2:Q > 4:E Q > 3:E*2 Q > 1:E Q N4 E N4~12s",
+  "src": "https://gamewith.net/genshin-impact/article/show/38602"
+ },
+ "wanderer-hex": {
+  "rot": "2:Q > 4:E Q > 3:E*2 Q > 1:Q E N2CA*5",
+  "note": {
+   "zh": "{wanderer} 大招在 E 之前放，E 中放會結束狀態",
+   "ja": "{wanderer}の爆発はスキル前に（中で使うと解除）",
+   "en": "{wanderer}: Q before E, not during"
+  },
+  "src": "https://gamewith.net/genshin-impact/article/show/38602"
+ },
+ "wanderer-ssw": {
+  "rot": "3:E*2 > 2:Q > 4:E > 1:Q E N2CA*5",
+  "note": {
+   "zh": "{wanderer} 大招在 E 之前放，E 中放會結束狀態",
+   "ja": "{wanderer}の爆発はスキル前に（中で使うと解除）",
+   "en": "{wanderer}: Q before E, not during"
+  },
+  "src": "https://gamewith.net/genshin-impact/article/show/38602"
+ },
+ "wanderer-lc": {
+  "rot": "4:E Q > 3:Q E > 2:E CA Q > 1:Q E N2CA*5",
+  "note": {
+   "zh": "{wanderer} 大招在 E 之前放，E 中放會結束狀態",
+   "ja": "{wanderer}の爆発はスキル前に（中で使うと解除）",
+   "en": "{wanderer}: Q before E, not during"
+  },
+  "src": "https://keqingmains.com/q/wanderer-quickguide/"
+ },
+ "navia-lcr": {
+  "rot": "2:E > 4:E Q > 3:E Q > 1:Q N4 E N4 E~10s",
+  "note": {
+   "zh": "{navia} 普攻撿結晶片後再按 E",
+   "ja": "{navia}は通常で結晶片を拾ってからスキル",
+   "en": "{navia}: collect shards with NA, then E"
+  },
+  "src": "https://gamewith.net/genshin-impact/article/show/42654"
+ },
+ "itto-lcr": {
+  "rot": "2:E > 4:E Q > 3:E Q > 1:Q E N4 CA*4~12s",
+  "src": "https://gamewith.net/genshin-impact/article/show/73615"
+ },
+ "zibai-easy": {
+  "rot": "4:E Q > 3:E Q > 2:E Q > 1:E N4 E N4 E N4 E N4 E",
+  "src": "https://gamewith.net/genshin-impact/article/show/73615"
+ },
+ "chiori-lcr": {
+  "rot": "1:E > 4:E Q > 3:E Q > 2:Q > 1:Q > 2:E N4 E~10s",
+  "src": "https://gamewith.net/genshin-impact/article/show/44175"
+ },
+ "chiori-noelle": {
+  "rot": "1:E > 4:E Q > 3:E Q > 2:E Q > 1:Q > 2:N4*3~10s",
+  "src": "https://gamewith.net/genshin-impact/article/show/44175"
+ },
+ "columbina-lb": {
+  "rot": "1:E > 4:E Q > 3:Q hE > 2:E N3 > 1:Q CA*6 E",
+  "note": {
+   "zh": "{columbina} 大招後重擊為強化重擊",
+   "ja": "{columbina}は爆発後に強化重撃",
+   "en": "{columbina}: enhanced CAs after Q"
+  },
+  "src": "https://mobalytics.gg/genshin-impact/characters/columbina-build-guide"
+ },
+ "ineffa-f2p": {
+  "rot": "1:E Q > 3:Q E > 4:E N1 Q > 2:Q E CA~10s",
+  "note": {
+   "zh": "{ifa} E 後按住普攻持續射擊",
+   "ja": "{ifa}はスキル後に通常長押しで射撃",
+   "en": "{ifa}: after E, hold NA to keep shooting"
+  },
+  "src": "https://gamewith.net/genshin-impact/article/show/69273"
+ },
+ "ifa-ec": {
+  "rot": "3:E > 4:Q E > 2:E N1 Q > 1:Q E CA~10s",
+  "note": {
+   "zh": "{ifa} E 後按住普攻持續射擊",
+   "ja": "{ifa}はスキル後に通常長押しで射撃",
+   "en": "{ifa}: after E, hold NA to keep shooting"
+  },
+  "src": "https://gamewith.net/genshin-impact/article/show/69273"
+ },
+ "ineffa-lc": {
+  "rot": "2:E Q > 3:E Q > 4:E Q > 1:Q E N3E*6",
+  "src": "https://keqingmains.com/q/clorinde-quickguide/"
+ },
+ "ineffa-neuv": {
+  "rot": "3:E Q > 2:E Q > 4:Q E N2 > 1:E Q CA~12s",
+  "src": "https://gamewith.net/genshin-impact/article/show/69273"
+ },
+ "freminet-lc": {
+  "rot": "3:E D Q > 4:E Q > 2:Q hE > 1:E N1 Q N2 E E N2 E N2 E N2 E N2 E N3 E",
+  "note": {
+   "zh": "{mika} 長按 E 給攻速",
+   "ja": "{mika}は長押しスキルで攻撃速度UP",
+   "en": "{mika} hold E for ATK SPD"
+  },
+  "src": "https://keqingmains.com/q/freminet-quickguide/"
+ },
+ "navia-hex": {
+  "rot": "1:Q > 3:E*2 Q > 2:E N2 > 4:E > 1:E N2D*3 E N2D*3",
+  "note": {
+   "zh": "{navia} 彈藥亮兩次（6 層）再按 E",
+   "ja": "{navia}は弾が2回分溜まってからスキル",
+   "en": "{navia}: E after shard stacks fill twice"
+  },
+  "src": "https://gamewith.net/genshin-impact/article/show/71614"
+ },
+ "mona-hex": {
+  "rot": "3:E > 2:E*2 Q > 4:E N2 > 1:Q E N4*3~10s",
+  "note": {
+   "zh": "{mona} 普攻延長星異並疊層",
+   "ja": "{mona}は通常攻撃で泡影を延長",
+   "en": "{mona}: NA to extend Omen and stack"
+  },
+  "src": ""
+ },
+ "lyney-hex": {
+  "rot": "4:CA > 3:E > 2:hE Q > 4:E > 1:CA*3 Q > 1:E",
+  "note": {
+   "zh": "{fischl} 狙擊只在第一輪；{lyney} E 時留 4~5 個道具",
+   "ja": "{fischl}の狙い撃ちは初回のみ",
+   "en": "{fischl} aimed shot on first rotation only"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/413204"
+ },
+ "lyney-durin": {
+  "rot": "4:E > 3:E > 2:E*2 Q > 1:CA*3 Q > 1:E",
+  "src": "https://gamewith.jp/genshin/article/show/413204"
+ },
+ "razor-hex": {
+  "rot": "1:E > 2:E*2 Q > 3:hE Q > 4:E Q > 1:E Q N4*3~15s",
+  "src": "https://gamewith.jp/genshin/article/show/423763"
+ },
+ "razor-lc": {
+  "rot": "3:E Q > 2:E Q > 4:E Q > 1:E Q N4*3~15s",
+  "src": "https://gamewith.jp/genshin/article/show/423763"
+ },
+ "itto-hex": {
+  "rot": "3:E*2 Q > 4:E Q > 2:E > 1:Q N1 E > 1:N2CA~12s",
+  "src": "https://gamewith.jp/genshin/article/show/312145"
+ },
+ "itto-hydro": {
+  "rot": "3:E Q > 4:E > 2:E N2 > 1:Q N1 E > 1:N2CA~12s",
+  "src": "https://gamewith.jp/genshin/article/show/312145"
+ },
+ "wrio-melt": {
+  "rot": "4:E > 3:E N1 Q > 2:E N2 > 1:E N5 > 1:CA",
+  "note": {
+   "zh": "{durin} 用黑形態；{wriothesley} 發紅光時重擊",
+   "ja": "{durin}は黒形態、赤く光ったら重撃",
+   "en": "Dark {durin}; CA when {wriothesley} glows red"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/420880"
+ },
+ "wrio-burnmelt": {
+  "rot": "2:E > 4:E > 3:E*2 Q > 1:E N5 > 1:CA",
+  "note": {
+   "zh": "{wriothesley} 身體發紅光時重擊",
+   "ja": "{wriothesley}が赤く光ったら重撃",
+   "en": "CA when {wriothesley} glows red"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/420880"
+ },
+ "wrio-freeze": {
+  "rot": "3:E Q > 4:E Q > 2:E Q > 1:E N5CA~10s",
+  "src": "https://gamewith.jp/genshin/article/show/420880"
+ },
+ "durin-overload": {
+  "rot": "1:E > 4:E Q > 2:E Q > 3:hE Q > 1:Q N5*3~7s",
+  "src": "https://gamewith.jp/genshin/article/show/317969"
+ },
+ "neuv-hyper": {
+  "rot": "1:E > 2:E Q > 4:Q E N2 > 3:E Q > 1:CA Q CA*2~12s",
+  "src": "https://gamewith.jp/genshin/article/show/419135"
+ },
+ "neuv-freeze": {
+  "rot": "1:E > 2:E Q > 3:E Q > 4:E > 1:CA Q CA*2~12s",
+  "src": "https://gamewith.jp/genshin/article/show/419135"
+ },
+ "neuv-nahida": {
+  "rot": "1:E > 2:E Q > 3:E > 4:hE > 1:Q CA*3~12s",
+  "src": "https://gamewith.jp/genshin/article/show/419135"
+ },
+ "kokomi-freeze": {
+  "rot": "1:E > 2:E Q > 3:E Q > 4:E Q > 1:Q N3*4~12s",
+  "src": "https://gamewith.jp/genshin/article/show/320137"
+ },
+ "sigewinne": {
+  "rot": "4:E Q > 2:E > 3:Q E > 1:E D*3 N1~8s",
+  "note": {
+   "zh": "{mualani} 衝撞敵人疊滿 3 層再普攻咬擊",
+   "ja": "{mualani}は3回当ててから通常攻撃",
+   "en": "{mualani}: hit 3 times, then Normal Attack"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/453613"
+ },
+ "sigewinne-geo": {
+  "rot": "3:E Q > 1:Q > 2:E > 4:Q E N2 > 1:E N4 > 1:E N4",
+  "src": "https://gamewith.jp/genshin/article/show/453613"
+ },
+ "ayaka-group": {
+  "rot": "1:D > 3:E Q > 2:E Q > 4:E > 1:D E Q > 1:N2CA*3~12s",
+  "note": {
+   "zh": "開場先用 {ayaka} 衝刺掛冰",
+   "ja": "最初に{ayaka}のダッシュで氷付着",
+   "en": "Open with {ayaka} dash to apply Cryo"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/320137"
+ },
+ "neuv-lauma": {
+  "rot": "2:N1 > 1:E > 3:E Q > 2:N1 Q hE > 4:E Q > 1:CA Q CA*2~12s",
+  "note": {
+   "zh": "{lauma} 已有 3 個草露時略過開頭普攻",
+   "ja": "{lauma}の草露が3つあれば最初の通常は不要",
+   "en": "Skip {lauma}'s first NA if she has 3 Verdant Dew"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/517868"
+ },
+ "skirk-freeze": {
+  "rot": "3:E Q > 2:E Q > 4:E > 1:E N5 Q > 1:N5*2 CA N5",
+  "src": "https://gamewith.jp/genshin/article/show/502642"
+ },
+ "skirk-burst": {
+  "rot": "3:E Q > 2:E Q > 4:Q E > 1:hE Q",
+  "note": {
+   "zh": "{skirk} 長按 E 後直接放大招",
+   "ja": "{skirk}はスキル長押し→爆発",
+   "en": "{skirk}: hold E, then Burst"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/502642"
+ },
+ "skirk-easy": {
+  "rot": "4:Q E > 2:E Q > 3:E Q > 1:E N5 Q > 1:N5*2 CA N5",
+  "src": "https://gamewith.jp/genshin/article/show/502642"
+ },
+ "ayaka-freeze": {
+  "rot": "3:E Q > 2:E Q > 4:E > 1:D > 1:E Q > 1:N2CA*3~12s",
+  "src": "https://gamewith.jp/genshin/article/show/316329"
+ },
+ "ayaka-f2p": {
+  "rot": "1:D > 4:E Q > 2:E Q > 3:E > 1:D E Q > 1:N2CA*3~12s",
+  "note": {
+   "zh": "開場先用 {ayaka} 衝刺掛冰",
+   "ja": "最初に{ayaka}のダッシュで氷付着",
+   "en": "Open with {ayaka} dash to apply Cryo"
+  },
+  "src": ""
+ },
+ "ayato-freeze": {
+  "rot": "2:E Q > 3:E Q > 4:E > 1:Q E N5*3~6s",
+  "src": "https://gamewith.jp/genshin/article/show/326211"
+ },
+ "ayato-hex": {
+  "rot": "4:E Q > 3:E N1 Q > 2:E N2 > 1:Q E N5*3~6s",
+  "note": {
+   "zh": "{durin} 用黑形態打蒸發",
+   "ja": "{durin}は黒形態で蒸発",
+   "en": "Use Dark {durin} for Vaporize"
+  },
+  "src": "https://gamewith.jp/genshin/article/show/326211"
+ },
+ "ganyu-freeze": {
+  "rot": "4:E Q > 2:E Q > 1:E Q > 3:E Q > 1:CA*4",
+  "src": "https://gamewith.jp/genshin/article/show/313556"
+ },
+ "aloy-freeze": {
+  "rot": "3:E Q > 2:E Q > 4:E Q > 1:E Q N4*2~8s",
+  "src": "https://gamewith.jp/genshin/article/show/522551"
+ },
+ "freminet-shatter": {
+  "rot": "4:E Q > 2:E Q > 3:E Q > 1:E*2 Q E*2",
+  "src": "https://gamewith.jp/genshin/article/show/416081"
+ },
+ "furina-freeze": {
+  "rot": "1:E D Q > 4:E Q > 3:hE Q > 2:D E N1CA Q > 2:N2CA*3~10s",
+  "note": {
+   "zh": "{furina}放技能後由{ayaka}站場",
+   "ja": "{furina}展開後は{ayaka}が表で戦う",
+   "en": "{furina} sets up; {ayaka} stays on field"
+  },
+  "src": "https://keqingmains.com/q/furina-quickguide/"
+ },
+ "mualani-vape": {
+  "rot": "1:N1 > 2:Q E > 4:E > 3:E Q > 1:E N3 Q",
+  "src": "https://keqingmains.com/q/mualani-quickguide/"
+ },
+ "mualani-durin": {
+  "rot": "1:N1 > 2:E*2 Q > 3:E > 4:E N2 > 1:E N3 Q",
+  "src": "https://www.icy-veins.com/genshin-impact/durin-team-guide"
+ },
+ "arle-vape": {
+  "rot": "1:E > 4:E > 3:hE D > 2:E Q > 4:Q > 1:N3CA N3D*5 N1",
+  "src": "https://keqingmains.com/q/arlecchino-quickguide/"
+ },
+ "arle-melt": {
+  "rot": "1:E > 4:E Q > 3:E N2 > 2:E Q N1 > 1:CA N5D*2 N5",
+  "src": "https://keqingmains.com/q/arlecchino-quickguide/"
+ },
+ "hutao-vape": {
+  "rot": "2:E D Q > 3:E Q N1 > 4:E N2 > 1:E N2CA*7~9s Q",
+  "src": ""
+ },
+ "hutao-double": {
+  "rot": "3:E Q > 2:E Q N1 > 4:hE > 1:E N2CA*8~9s Q",
+  "src": "https://keqingmains.com/q/hu-tao-quickguide/"
+ },
+ "hutao-plunge": {
+  "rot": "3:E D Q > 2:E Q N1 > 4:EP Q > 1:E JP*6~9s Q",
+  "src": "https://icy-veins.com/genshin-impact/hu-tao-guide-best-builds"
+ },
+ "gaming-vape": {
+  "rot": "3:E D Q > 4:E Q > 2:N1 EP Q > 1:Q EP*5 > 4:E > 1:N2",
+  "src": "https://keqingmains.com/q/gaming-quickguide/"
+ },
+ "gaming-melt": {
+  "rot": "4:E Q > 3:E > 2:E Q > 1:Q EP*6",
+  "src": "https://keqingmains.com/q/gaming-quickguide/"
+ },
+ "yoimiya-vape": {
+  "rot": "2:E Q N1 > 4:E Q > 3:E Q > 1:E N5*3~10s > 4:E > 1:Q",
+  "src": "https://keqingmains.com/q/yoimiya-quickguide/"
+ },
+ "yoimiya-melt": {
+  "rot": "3:N1 E > 4:Q E > 2:E Q > 1:E N5*3~10s > 4:E N2",
+  "src": "https://keqingmains.com/q/yoimiya-quickguide/"
+ },
+ "yoimiya-geo": {
+  "rot": "1:Q > 4:hE D > 2:E Q N1 > 3:hE Q > 1:E N5*3~10s",
+  "src": "https://keqingmains.com/q/yoimiya-quickguide/"
+ },
+ "diluc-melt": {
+  "rot": "4:E Q > 3:E Q > 2:EP Q > 1:Q JP*4 E JP*2",
+  "src": "https://keqingmains.com/q/diluc-quickguide/"
+ },
+ "diluc-vape": {
+  "rot": "3:E D Q > 4:E Q > 2:EP Q > 1:Q JP*4 E JP*2",
+  "src": "https://keqingmains.com/q/diluc-quickguide/"
+ },
+ "yanfei-vape": {
+  "rot": "2:E D Q > 3:E Q N1 > 4:E Q > 1:Q N1CA*5~10s E",
+  "src": ""
+ },
+ "childe-national": {
+  "rot": "1:E > 4:Q > 2:EP Q > 3:Q E > 4:E > 1:N2*5~8s Q E",
+  "note": {
+   "zh": "先開{childe}E再切人，回場近戰輸出",
+   "ja": "{childe}E後交代、戻って近接攻撃",
+   "en": "Start {childe} E, swap, return for melee"
+  },
+  "src": ""
+ },
+ "childe-hex": {
+  "rot": "1:E > 4:E Q > 3:E*2 Q > 2:Q E > 1:N2*5~8s Q E",
+  "src": "https://allthings.how/best-nicole-teams-in-genshin-impact/"
+ },
+ "childe-freeze": {
+  "rot": "1:E > 2:E D Q > 4:E Q > 3:E Q > 1:N2*5~8s Q E",
+  "src": ""
+ },
+ "chasca-swirl": {
+  "rot": "2:E N2 Q > 3:E D Q > 4:E Q N1 > 2:N1 E N2 > 1:E CA*3~10s",
+  "src": "https://keqingmains.com/q/chasca-quickguide/"
+ },
+ "dehya-burn": {
+  "rot": "1:E > 3:E > 4:E Q > 1:Q~4s > 2:E N5CA*3~10s Q > 4:E",
+  "src": "https://keqingmains.com/q/dehya-quickguide/"
+ },
+ "wrio-revmelt": {
+  "rot": "3:Q E > 2:Q E > 4:EP Q > 1:E N5CA*3~10s Q > 3:E > 2:E N2",
+  "src": "https://keqingmains.com/q/wriothesley-quickguide/"
+ },
+ "ganyu-melt": {
+  "rot": "1:E > 4:E N2 > 2:E > 3:E Q > 1:CA*5 > 2:Q",
+  "note": {
+   "zh": "{mavuika}Q留到最後放",
+   "ja": "{mavuika}の爆発は最後に",
+   "en": "Save {mavuika} Q for last"
+  },
+  "src": "https://keqingmains.com/q/ganyu-quickguide/"
+ },
+ "shenhe-melt": {
+  "rot": "4:Q E > 3:Q E > 2:hE Q > 1:E N5CA*3~10s Q > 4:E > 3:E N2",
+  "src": "https://keqingmains.com/q/wriothesley-quickguide/"
+ },
+ "aloy-melt": {
+  "rot": "4:Q E > 3:Q E > 2:E Q > 1:E N4*4~10s Q",
+  "src": ""
+ },
+ "kaeya-melt": {
+  "rot": "4:Q E > 3:Q E > 2:E Q > 1:Q E N5 E > 4:E",
+  "src": ""
+ },
+ "lyney-vape": {
+  "rot": "2:E D Q > 4:E Q > 3:EP Q > 1:CA*4 Q E",
+  "src": "https://keqingmains.com/q/lyney-quickguide/"
+ },
+ "varesa-overload": {
+  "rot": "1:ECAP > 4:Q hE > 2:E CA Q > 3:E Q CA*3 > 1:ECAP*2 Q ECAP*2 CAP*2",
+  "note": {
+   "zh": "首輪先 {varesa} ECAP 一次",
+   "ja": "初回のみ{varesa}のECAPを先に",
+   "en": "First rotation only: {varesa} ECAP first"
+  },
+  "src": "https://keqingmains.com/q/varesa-quickguide/"
+ },
+ "varesa-plunge": {
+  "rot": "3:E D Q > 2:E CA Q > 4:N1 E Q > 1:ECAP*2 Q ECAP*2 Q JP*2 ECAP Q",
+  "note": {
+   "zh": "{xianyun} 需先觸發擴散吃風套",
+   "ja": "{xianyun}は拡散で翠緑を発動",
+   "en": "{xianyun} must swirl for 4pc VV"
+  },
+  "src": "https://keqingmains.com/q/varesa-quickguide/"
+ },
+ "raiden-sara": {
+  "rot": "1:E > 2:E CA > 4:Q > 3:Q hE > 2:Q > 1:Q N3CA*4 E > 4:E",
+  "note": {
+   "zh": "{raiden} E 僅首輪需要",
+   "ja": "{raiden}のEは初回のみ",
+   "en": "{raiden} E only on first rotation"
+  },
+  "src": "https://keqingmains.com/q/raiden-quickguide/"
+ },
+ "raiden-national": {
+  "rot": "1:E > 2:E D Q N1 > 4:Q N1 E > 3:N1 Q N1 E > 4:E N1 > 1:Q N3CA*4 E > 4:E",
+  "note": {
+   "zh": "{raiden} E 僅首輪需要",
+   "ja": "{raiden}のEは初回のみ",
+   "en": "{raiden} E only on first rotation"
+  },
+  "src": "https://keqingmains.com/q/raiden-quickguide/"
+ },
+ "raiden-hydro": {
+  "rot": "1:E > 2:E D Q > 4:Q > 3:Q N1 E N1 > 4:E N1 > 1:Q N3CA*4 E > 3:E N1 > 4:E N1",
+  "src": "https://keqingmains.com/q/raiden-quickguide/"
+ },
+ "varesa-agg": {
+  "rot": "3:E Q > 4:E N2 > 2:E CA Q > 1:ECAP*2 Q ECAP*2 Q CAP*2",
+  "src": ""
+ },
+ "travpyro-overload": {
+  "rot": "4:Q hE*3 > 1:E Q > 3:E CA Q > 2:ECAP*2 Q ECAP*2 Q CAP*2 ECAP",
+  "note": {
+   "zh": "{chevreuse} 未滿 4 命改為 hE Q",
+   "ja": "{chevreuse}4凸未満はhE Q",
+   "en": "{chevreuse} below C4: hE Q"
+  },
+  "src": "https://keqingmains.com/q/pyro-traveler-quickguide/"
+ },
+ "clorinde-overload": {
+  "rot": "4:E Q > 3:E*2 Q > 2:Q hE > 1:E N1*9 Q~10s",
+  "src": ""
+ },
+ "clorinde-agg": {
+  "rot": "2:Q > 4:E N2 > 3:E Q > 1:E N1*9 > 1:Q > 2:E > 1:E N1*9",
+  "note": {
+   "zh": "{fischl} E/Q 輪流使用",
+   "ja": "{fischl}はE/Qを交互に",
+   "en": "Alternate {fischl} E/Q"
+  },
+  "src": "https://keqingmains.com/q/clorinde-quickguide/"
+ },
+ "dehya-overload": {
+  "rot": "1:E > 3:E*3 > 4:Q hE > 2:E Q > 3:Q E*3 > 1:Q~4s",
+  "src": "https://lr.in.psf.lt/r/Dehyamains/comments/1fq9abe/how_about_overload_dehya"
+ },
+ "eula-phys": {
+  "rot": "3:E D Q > 2:E > 4:Q E > 1:E Q N4 hE N4~12s > 2:Q N3CA*3",
+  "src": "https://keqingmains.com/q/eula-quickguide/"
+ },
+ "eula-freeze": {
+  "rot": "4:E D Q > 3:E Q > 2:E Q > 1:E Q N4 hE N4~12s",
+  "src": "https://keqingmains.com/q/eula-quickguide/"
+ },
+ "eula-f2p": {
+  "rot": "4:E > 2:E Q > 3:Q E > 1:E Q N4 hE N4~12s",
+  "src": "https://keqingmains.com/q/eula-quickguide/"
+ },
+ "travpyro-burn": {
+  "rot": "3:E > 1:hE Q > 4:E Q > 3:Q > 2:E N1*6 Q~10s > 4:E",
+  "src": "https://keqingmains.com/q/pyro-traveler-quickguide/"
+ },
+ "alhaitham-agg": {
+  "rot": "3:E*3 > 4:hE D > 2:E Q > 1:hEP N2CA D N3CA > 3:Q E*3 > 4:hE D > 1:Q > 2:E > 1:N3D*4 N3~10s",
+  "src": "https://keqingmains.com/q/alhaitham-quickguide/"
+ },
+ "alhaitham-hyper": {
+  "rot": "3:E D Q N1 > 2:hE Q > 1:Q > 4:E > 1:N3D*2 N1 E N3D*5 N2~12s",
+  "src": "https://keqingmains.com/q/alhaitham-quickguide/"
+ },
+ "cyno-quicken": {
+  "rot": "2:E > 3:E Q > 4:E Q > 2:Q > 1:Q N5 E N5 E N5 E~12s",
+  "src": "https://keqingmains.com/q/cyno-quickguide/"
+ },
+ "cyno-hyper": {
+  "rot": "3:E Q > 2:E D Q > 4:N1 E Q > 1:Q N5 E N5 E N5 E~12s",
+  "src": "https://keqingmains.com/q/cyno-quickguide/"
+ },
+ "tighnari-spread": {
+  "rot": "3:E*3 > 4:hE > 2:E Q > 3:Q E*3 > 1:E CA Q CA*5~8s",
+  "note": {
+   "zh": "E 後立刻蓄力射，粒子到前放 Q",
+   "ja": "E後すぐ重撃、粒子回収前にQ",
+   "en": "E, quick CA, Q before particles land"
+  },
+  "src": "https://keqingmains.com/q/tighnari-quickguide/"
+ },
+ "keqing-agg": {
+  "rot": "4:E N2 > 3:E Q > 2:E > 1:E Q E N1CA*5 > 4:E N2 > 3:E > 2:Q > 1:E Q E N1CA*5",
+  "src": "https://keqingmains.com/q/keqing-quickguide/"
+ },
+ "lisa-quicken": {
+  "rot": "4:E > 3:E Q > 2:E Q > 1:Q N4*2 hE N4*2~10s",
+  "src": ""
+ },
+ "dori-quicken": {
+  "rot": "2:E > 3:E Q > 4:E Q > 1:E Q N4CA*3~10s",
+  "src": ""
+ },
+ "kirara-quicken": {
+  "rot": "3:E > 4:E Q > 2:E Q > 1:Q hE E N4*3~10s",
+  "src": ""
+ },
+ "kirara-hyper": {
+  "rot": "2:E Q > 3:E D Q N1 > 4:E > 1:Q hE E N4*3~10s > 3:E > 1:N4*2",
+  "note": {
+   "zh": "{kirara} 長按 E 不會觸發{xingqiu} Q",
+   "ja": "{kirara}の長押しEは{xingqiu}Q発動不可",
+   "en": "{kirara} hold E won't trigger {xingqiu} Q"
+  },
+  "src": "https://keqingmains.com/q/kirara-quickguide/"
+ },
+ "nilou-superbloom": {
+  "rot": "3:E > 2:N1 E > 1:E N2 E > 4:N1 hE Q > 3:Q > 2:Q N3D*5 N2CA~12s",
+  "note": {
+   "zh": "{nilou} E 後兩段普攻再 E 進入水環",
+   "ja": "{nilou}はE→通常2段→E",
+   "en": "{nilou}: E N2 E for Lunar Wheel"
+  },
+  "src": "https://keqingmains.com/q/nilou-quickguide/"
+ },
+ "nilou-bloom": {
+  "rot": "1:E N2 E > 2:E > 3:E Q > 4:E Q > 2:N3CA*4~10s",
+  "src": "https://keqingmains.com/q/nilou-quickguide/"
+ },
+ "ayato-burgeon": {
+  "rot": "3:E > 1:Q > 2:Q E N2 > 4:E Q > 1:E N5*3 > 3:E > 2:E N2 > 4:E > 1:E N5*3",
+  "src": "https://keqingmains.com/q/nahida-quickguide/"
+ },
+ "razor-burgeon": {
+  "rot": "3:E D Q N1 > 2:hE Q > 4:E Q > 1:Q E N4*3~10s",
+  "src": ""
+ },
+ "nahida-hyperbloom": {
+  "rot": "1:E Q > 2:Q N1 > 3:E N1 > 4:E N1 Q > 1:N3 E N3D N3 > 2:N1 E N2 > 1:N1 E N3D N3 > 4:E N1 > 3:Q N1 > 1:N3D N3",
+  "src": "https://keqingmains.com/q/nahida-quickguide/"
+ },
+ "lisa-hyper": {
+  "rot": "4:hE > 2:E Q > 3:E Q > 1:Q hE N4*3~10s",
+  "src": ""
+ },
+ "hyperbloom-4": {
+  "rot": "4:E > 3:E Q > 2:E Q > 1:Q E N4*3~10s",
+  "src": ""
+ },
+ "dahlia-agg": {
+  "rot": "4:E Q > 3:E > 2:E Q > 1:Q E N1E*5~10s",
+  "note": {
+   "zh": "{dahlia} 點按 E 撿球後放 Q 給攻速與護盾",
+   "ja": "{dahlia}は短押しE→Qで攻撃速度とシールド",
+   "en": "{dahlia} tap E then Q for ATK SPD + shield"
+  },
+  "src": "https://keqingmains.com/q/dahlia-quickguide/"
+ },
+ "ayato-ec": {
+  "rot": "1:Q > 2:E*3 > 3:E > 4:Q E > 1:E N1*15~7s",
+  "src": ""
+ },
+ "heizou-ec": {
+  "rot": "2:E Q > 3:E Q > 4:E > 1:Q hE N4*2 hE",
+  "src": ""
+ },
+ "dori-ec": {
+  "rot": "4:Q E > 3:E Q > 2:E Q > 1:Q E N3*3~10s",
+  "src": ""
+ },
+ "beidou-ec": {
+  "rot": "4:E Q > 3:E Q > 2:E Q > 1:Q hE N4*2~10s",
+  "src": ""
+ },
+ "itto-mono": {
+  "rot": "4:hE > 3:E Q > 2:E > 1:Q E N4 CA*4~12s",
+  "src": "https://keqingmains.com/q/linnea-quickguide/"
+ },
+ "navia-plunge": {
+  "rot": "2:E > 3:E Q > 2:Q > 4:E Q > 1:Q E JP*3 E",
+  "note": {
+   "zh": "{linnea} 的 Q 只補血，不需要時可跳過",
+   "ja": "{linnea}のQは回復のみ、不要なら省略可",
+   "en": "{linnea} Q only heals; skip if not needed"
+  },
+  "src": "https://keqingmains.com/q/linnea-quickguide/"
+ },
+ "navia-geo": {
+  "rot": "3:Q > 2:E Q > 3:E N2 > 4:Q E > 1:Q hE N3D N2 > 3:E N2 > 1:hE N2D N2",
+  "src": "https://keqingmains.com/q/ineffa-quickguide/"
+ },
+ "noelle-geo": {
+  "rot": "3:Q > 2:E Q > 4:E Q > 3:E N2 > 1:E Q N4*4~12s",
+  "src": ""
+ },
+ "xinyan-geo": {
+  "rot": "3:E > 2:E Q > 4:Q E > 1:Q E N4*3~10s",
+  "src": ""
+ },
+ "klee-geo": {
+  "rot": "4:E > 2:E Q > 3:E Q > 1:Q E N1CA*3 E",
+  "src": "https://keqingmains.com/q/nicole-quickguide/"
+ },
+ "kachina-pyro": {
+  "rot": "1:E Q > 4:Q E > 3:Q E > 2:Q hE N3D N2 hE",
+  "note": {
+   "zh": "{navia} 實際在場輸出，{kachina} 輔助",
+   "ja": "{navia}が表で火力、{kachina}は補助",
+   "en": "{navia} is on-field; {kachina} supports"
+  },
+  "src": ""
+ },
+ "kachina-hydro": {
+  "rot": "4:E Q > 3:E > 1:E Q > 2:E Q N4*4~12s",
+  "note": {
+   "zh": "{noelle} 開 Q 在場輸出",
+   "ja": "{noelle}がQ後に表で攻撃",
+   "en": "{noelle} bursts and stays on field"
+  },
+  "src": ""
+ },
+ "gorou-geo": {
+  "rot": "4:hE Q > 3:Q E > 2:E Q > 1:E Q N4*4~12s",
+  "src": ""
+ },
+ "venti-lc": {
+  "rot": "2:E > 4:E Q > 3:E > 1:Q hE N4*2 > 2:Q > 3:Q",
+  "note": {
+   "zh": "{ineffa} 第一輪可不放 Q",
+   "ja": "{ineffa}は初回Q省略可",
+   "en": "{ineffa} may skip Q on rotation 1"
+  },
+  "src": "https://keqingmains.com/q/ineffa-quickguide/"
+ },
+ "xiao-plunge": {
+  "rot": "4:E Q > 3:E CA Q > 2:E Q > 1:Q E*2 JP*8",
+  "src": ""
+ },
+ "xiao-hex": {
+  "rot": "2:E CA Q > 3:E*2 Q > 4:E Q > 1:Q E*2 JP*8",
+  "note": {
+   "zh": "{durin} 點兩次 E 再放 Q",
+   "ja": "{durin}はE2回→Q",
+   "en": "{durin} E twice, then Q"
+  },
+  "src": "https://keqingmains.com/q/nicole-quickguide/"
+ },
+ "wanderer": {
+  "rot": "3:E Q > 4:E Q > 2:E Q > 1:E N3*5 Q",
+  "src": "https://keqingmains.com/q/dahlia-quickguide/"
+ },
+ "pure-national": {
+  "rot": "3:E Q > 2:Q E > 4:E > 1:Q E > 3:E > 4:E N3",
+  "src": "https://keqingmains.com/q/ineffa-quickguide/"
+ },
+ "overload-f2p": {
+  "rot": "3:E > 4:Q E > 2:hE Q > 1:Q E N3*3",
+  "note": {
+   "zh": "先觸發超載再長按 {chevreuse} E",
+   "ja": "過負荷後に{chevreuse}長押しE",
+   "en": "Trigger Overloaded, then hold {chevreuse} E"
+  },
+  "src": "https://keqingmains.com/q/nicole-quickguide/"
+ },
+ "freebies": {
+  "rot": "2:hE > 3:E > 4:E Q > 1:Q E N5*2",
+  "src": ""
+ },
+ "freebies-geo": {
+  "rot": "3:E Q > 2:E > 4:Q E > 1:Q E CA*3",
+  "src": ""
+ }
+}

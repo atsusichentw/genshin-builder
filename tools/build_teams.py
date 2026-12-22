@@ -71,6 +71,35 @@ def main():
     for (k, *_rest) in cons_data.CONS:
         check(k, 'CONS')
 
+    # ---- 連招（tools/rotations.json）----
+    rot_trans = {}
+    rp = os.path.join(ROOT, 'tools', 'rotations.json')
+    rots = json.load(open(rp, encoding='utf-8')) if os.path.exists(rp) else {}
+    ids = {t['id'] for t in team_data.T}
+    tok = r'(?:(?:hE|E|Q|N[1-6]|CA|P|D|J)+(?:\*\d+)?(?:~\d+s)?|~\d+s)'
+    step_re = re.compile(r'^[1-4]:%s(?: %s)*$' % (tok, tok))
+    for tid, r in rots.items():
+        if tid not in ids:
+            raise SystemExit('rotations.json 有不存在的隊伍：' + tid)
+        for st in r['rot'].split(' > '):
+            if not step_re.match(st.strip()):
+                raise SystemExit('連招格式錯誤（%s）：%s' % (tid, st))
+        note = r.get('note') or {}
+        if note.get('zh'):
+            for k in re.findall(r'\{([\w-]+)\}', note['zh']):
+                check(k, tid + ' 連招說明')
+            if not note.get('ja') or not note.get('en'):
+                raise SystemExit('連招說明缺翻譯：' + tid)
+            rot_trans[note['zh']] = (note['ja'], note['en'])
+    for t in team_data.T:
+        r = rots.get(t['id'])
+        if r:
+            t['rot'] = r['rot']
+            if (r.get('note') or {}).get('zh'):
+                t['rotNote'] = r['note']['zh']
+            if r.get('src'):
+                t['rotSrc'] = r['src']
+
     # ---- CONS ----
     cons = {}
     trans = {}
@@ -115,6 +144,7 @@ def main():
     src = json.load(open(p, encoding='utf-8'))
     old = src['phrases']
     trans.update({k: tuple(v) for k, v in team_data.NEW_PHRASES.items()})
+    trans.update(rot_trans)
     used = {'自由組合', '＋'}
     for t in team_data.T:
         used.update(s.strip() for s in re.split(r'\{[\w-]+\}', t['name']) if s.strip())
@@ -134,7 +164,11 @@ def main():
         raise SystemExit('缺少翻譯：' + '、'.join(missing))
     src['phrases'] = phrases
     json.dump(src, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
-    print('teams %d, cons %d chars, roles %d, phrases %d' % (len(team_data.T), len(cons), len(roles), len(phrases)))
+    print('teams %d (rotations %d), cons %d chars, roles %d, phrases %d' % (
+        len(team_data.T), len(rots), len(cons), len(roles), len(phrases)))
+    missing_rot = [t['id'] for t in team_data.T if t['id'] not in rots]
+    if missing_rot:
+        print('尚無連招：' + ', '.join(missing_rot))
 
 
 if __name__ == '__main__':
