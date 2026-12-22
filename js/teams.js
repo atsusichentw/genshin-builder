@@ -1,6 +1,6 @@
 // =====================================================================
 // 配隊資料庫（自動產生，請改 tools/team_data.py、tools/cons_data.py 後執行 tools/build_teams.py）
-// 主要參考 GameWith「最強パーティ編成」與各角色凸評價（2026-12 / Ver.7.2），並以 KeqingMains 補充。
+// 主要參考 GameWith「最強パーティ編成」與各角色凸評價（2026-12 / Ver.7.3），並以 KeqingMains 補充。
 //
 // slots 語法（每隊 4 格，第 1 格為主C）：
 //   "a|b~.9|c@6~.8"  依序為候選，「~數字」是替補品質（1 = 最佳），「@N」需要 N 命以上
@@ -9,16 +9,16 @@
 // =====================================================================
 
 window.TAGS = {
-  dps: ["neuvillette", "mavuika", "arlecchino", "skirk", "hutao", "raiden", "alhaitham", "nahida", "ayaka", "ganyu", "wriothesley", "lyney", "clorinde", "navia", "chiori", "varesa", "chasca", "mualani", "kinich", "emilie", "yoimiya", "childe", "ayato", "yae", "keqing", "cyno", "tighnari", "wanderer", "xiao", "eula", "itto", "diluc", "klee", "dehya", "nilou", "flins", "nefer", "zibai", "varka", "lohen", "sandrone", "vesna", "mitya", "columbina", "xiangling", "beidou", "razor", "gaming", "freminet", "yanfei", "sethos", "sigewinne", "mizuki", "traveler-cryo", "durin", "ineffa", "albedo", "aloy", "heizou"],
+  dps: ["neuvillette", "mavuika", "arlecchino", "skirk", "hutao", "raiden", "alhaitham", "nahida", "ayaka", "ganyu", "wriothesley", "lyney", "clorinde", "navia", "chiori", "varesa", "chasca", "mualani", "kinich", "emilie", "yoimiya", "childe", "ayato", "yae", "keqing", "cyno", "tighnari", "wanderer", "xiao", "eula", "itto", "diluc", "klee", "dehya", "nilou", "flins", "nefer", "zibai", "varka", "lohen", "sandrone", "vesna", "mitya", "columbina", "xiangling", "beidou", "razor", "gaming", "freminet", "yanfei", "sethos", "sigewinne", "mizuki", "traveler-cryo", "durin", "ineffa", "albedo", "aloy", "heizou", "anastasya", "danica"],
   healer: ["bennett", "barbara", "qiqi", "jean", "kokomi", "diona", "noelle", "sayu", "shinobu", "dori", "yaoyao", "baizhu", "mika", "charlotte", "sigewinne", "xianyun", "citlali", "escoffier", "jahoda", "linnea", "vodyanitsa", "alyosha", "xilonen", "chevreuse", "ifa", "kachina", "lanyan", "dahlia", "kirara"],
-  shield: ["zhongli", "noelle", "diona", "layla", "kirara", "thoma", "xinyan", "citlali", "lanyan", "ineffa", "nicole", "valeriy", "dahlia", "candace", "beidou"],
+  shield: ["zhongli", "noelle", "diona", "layla", "kirara", "thoma", "xinyan", "citlali", "lanyan", "ineffa", "nicole", "valeriy", "dahlia", "candace", "beidou", "danica"],
   vv: ["kazuha", "sucrose", "venti", "jean", "heizou", "lynette", "lanyan", "traveler-anemo", "ifa", "jahoda", "prune", "xianyun", "mizuki", "sayu"],
-  buffer: ["bennett", "kazuha", "furina", "xilonen", "citlali", "faruzan", "sara", "shenhe", "yunjin", "gorou", "mona", "sucrose", "nicole", "prune", "chevreuse", "mika", "iansan", "illuga", "escoffier", "nahida", "yelan", "xianyun", "columbina", "durin"],
+  buffer: ["bennett", "kazuha", "furina", "xilonen", "citlali", "faruzan", "sara", "shenhe", "yunjin", "gorou", "mona", "sucrose", "nicole", "prune", "chevreuse", "mika", "iansan", "illuga", "escoffier", "nahida", "yelan", "xianyun", "columbina", "durin", "anastasya", "danica"],
   moonsign: ["ineffa", "lauma", "aino", "flins", "nefer", "jahoda", "columbina", "zibai", "illuga", "linnea"],
 };
 
 // 泛用強度微調（萬用欄位排序用）
-window.POWER = {"furina": 6, "kazuha": 6, "bennett": 6, "xilonen": 5, "citlali": 5, "nahida": 5, "yelan": 5, "xingqiu": 5, "zhongli": 4, "escoffier": 5, "columbina": 5, "sucrose": 4, "fischl": 4, "shinobu": 3, "xiangling": 4, "baizhu": 3, "kokomi": 3, "faruzan": 3, "yae": 4, "nicole": 4, "odette": 4, "vodyanitsa": 4, "lauma": 4, "illuga": 3, "linnea": 4, "aino": 3, "jahoda": 2, "prune": 3, "durin": 4, "chevreuse": 3};
+window.POWER = {"furina": 6, "kazuha": 6, "bennett": 6, "xilonen": 5, "citlali": 5, "nahida": 5, "yelan": 5, "xingqiu": 5, "zhongli": 4, "escoffier": 5, "columbina": 5, "sucrose": 4, "fischl": 4, "shinobu": 3, "xiangling": 4, "baizhu": 3, "kokomi": 3, "faruzan": 3, "yae": 4, "nicole": 4, "odette": 4, "vodyanitsa": 4, "lauma": 4, "illuga": 3, "linnea": 4, "aino": 3, "jahoda": 2, "prune": 3, "durin": 4, "chevreuse": 3, "anastasya": 5, "danica": 5};
 
 // 命座加分：{ 層數: [加分, 說明] }（依 GameWith 凸評價換算）
 window.CONS = {
@@ -26,7 +26,7 @@ window.CONS = {
   "diluc": {"2": [4, "受傷疊攻擊與攻速"], "6": [4, "E 後普攻增傷、不重置段數"]},
   "venti": {"1": [4, "重擊多 2 支箭"], "2": [6, "風抗、物抗 -24%"], "6": [4, "大招降風抗並提升自身爆傷"]},
   "klee": {"1": [4, "機率追加攻擊"], "2": [6, "E 命中降防 23%"]},
-  "qiqi": {"6": [7, "星感電隊輔助強化並可復活"]},
+  "qiqi": {"6": [7, "星超導隊輔助強化並可復活"]},
   "mona": {"1": [6, "星異敵人反應增傷"], "2": [4, "重擊給全隊 +80 精通"], "4": [4, "全隊暴擊率 +15%"]},
   "keqing": {"4": [5, "雷反應後攻擊 +25%"]},
   "childe": {"1": [3, "E 冷卻 -20%"]},
@@ -42,11 +42,11 @@ window.CONS = {
   "kokomi": {"1": [3, "普攻追加水魚"]},
   "itto": {"1": [4, "Q 後立即疊層"], "2": [6, "岩隊友越多，Q 冷卻與充能越好"]},
   "shenhe": {"1": [6, "E 多 1 次並助充能"], "2": [4, "Q 延長並提升冰爆傷"]},
-  "yae": {"1": [6, "回能並在超導／星導後全隊增傷"], "2": [6, "全隊精通提升"]},
+  "yae": {"1": [6, "回能並在超導／星爍反應後全隊增傷"], "2": [6, "全隊精通提升"]},
   "ayato": {"2": [4, "浪閃上限 5 層並提升生命"]},
   "yelan": {"1": [6, "E 多 1 次，掛水更穩"], "2": [4, "協同攻擊追加水箭"]},
   "tighnari": {"4": [4, "全隊精通 +60~120"]},
-  "cyno": {"1": [6, "Q 後攻速 +20%"], "2": [6, "雷傷疊層，強化星電導隊友"]},
+  "cyno": {"1": [6, "Q 後攻速 +20%"], "2": [6, "雷傷疊層，強化星超導隊友"]},
   "nilou": {"2": [6, "水抗與草抗 -35%"]},
   "nahida": {"1": [4, "火雷水角色數量各 +1"], "2": [8, "綻放／燃燒／原核可暴擊並降防，草反應隊核心"]},
   "wanderer": {"1": [4, "攻速 +10% 並追加風箭"], "2": [6, "Q 依空居力增傷，最多 +200%"]},
@@ -85,7 +85,7 @@ window.CONS = {
   "linnea": {"1": [4, "輸出提升"], "2": [7, "水、岩隊友 +40% 爆傷"]},
   "nicole": {"2": [7, "攻擊 +300、減抗 25% 並給護盾"]},
   "lohen": {"1": [6, "輸出提升"], "2": [6, "隊友精通 +200"]},
-  "sandrone": {"1": [5, "全隊星感電 +30%"], "2": [7, "冷卻光束爆傷提升"]},
+  "sandrone": {"1": [5, "全隊星超導 +30%"], "2": [7, "冷卻光束爆傷提升"]},
   "odette": {"1": [4, "輸出提升"], "2": [7, "攻擊疊層並減抗 20%"]},
   "vodyanitsa": {"1": [4, "增益強化"], "2": [7, "場上角色水冰爆傷 +50%"]},
   "vesna": {"1": [6, "性價比最高的命座"], "2": [6, "開場滿層、攻擊 +40%"]},
@@ -97,14 +97,14 @@ window.CONS = {
   "amber": {"2": [3, "重擊手動引爆兔兔伯爵，可當融化主C"], "6": [3, "全隊攻擊 +15%"]},
   "bennett": {"1": [4, "大招攻擊加成不受血量限制"], "5": [2, "大招等級 +3"]},
   "noelle": {"1": [3, "護盾期間治療必定觸發"], "6": [4, "依防禦提升攻擊，可當主C"]},
-  "diona": {"2": [3, "護盾強化並給隊友護盾"], "6": [3, "超導與星感電傷害 +40%"]},
+  "diona": {"2": [3, "護盾強化並給隊友護盾"], "6": [3, "超導與星超導傷害 +40%"]},
   "sucrose": {"1": [4, "E 多 1 次"], "6": [4, "全隊對應元素增傷"]},
   "fischl": {"6": [5, "奧茲協同攻擊，雷附著大增"]},
   "rosaria": {"2": [2, "大招持續延長"], "6": [3, "降物理抗性"]},
   "mika": {"6": [4, "物理爆傷 +60%，物理隊必備"]},
   "lynette": {"4": [2, "E 多 1 次"], "6": [3, "風附魔，可當主C"]},
   "xiangling": {"3": [2, "大招等級 +3"], "4": [4, "旋火輪持續時間延長"], "6": [2, "全隊火傷加成"]},
-  "beidou": {"2": [3, "大招多跳目標"], "6": [4, "降雷抗，星感電隊關鍵"]},
+  "beidou": {"2": [3, "大招多跳目標"], "6": [4, "降雷抗，星超導隊關鍵"]},
   "xingqiu": {"2": [4, "大招延長並降水抗"], "6": [3, "大招回能"]},
   "ningguang": {"2": [3, "玉璣屏碎掉重置 E"], "6": [3, "大招給 7 顆星璇"]},
   "xinyan": {"2": [4, "護盾穩定"]},
@@ -143,10 +143,13 @@ window.CONS = {
   "traveler-electro": {"2": [3, "減雷抗 15%"]},
   "traveler-dendro": {"2": [3, "蓮燈延長"]},
   "traveler-pyro": {"6": [4, "火附魔並提升爆傷，可當主C"]},
+  "anastasya": {"1": [3, "冰隊友加攻、其他元素隊友加精通"], "2": [7, "星爍反應爆傷與普攻倍率提升，全隊星爍增傷"], "4": [3, "勳功增益提升至 130%"], "6": [4, "切換形態時追加傷害，全隊星爍增傷"]},
+  "danica": {"1": [7, "給盾或進入攻擊型時回能 20，大招效果強化"], "2": [3, "特殊技次數增加並給全隊星超導層數"], "4": [2, "星超導命中回能，攻擊型也能給盾"], "6": [4, "全隊星超導增傷"]},
 };
 
 // 命座造成的定位變化：sustain=可擔任生存位；selfSustain=主C自保；dps=可當主C；penalty=對特定主C的懲罰
 window.CONS_ROLES = {
+  "danica": [{"at": 4, "selfSustain": true, "text": "星超導命中回能，攻擊型也能給盾"}],
   "furina": [{"at": 6, "sustain": true, "text": "普攻轉水並為全隊治療"}],
   "lauma": [{"at": 1, "sustain": true, "text": "觸發月綻放時大量治療，可當補師"}],
   "yanfei": [{"at": 4, "sustain": true, "text": "大招給護盾"}],
@@ -166,24 +169,26 @@ window.CONS_ROLES = {
 };
 
 window.TEAMS = [
-  {"id": "sandrone-sc", "name": "{sandrone} 星輝超導", "tier": "S", "tags": ["星輝", "超導"], "slots": ["sandrone|wriothesley@2~.92|cyno@2~.88", "odette|traveler-cryo~.85|sucrose~.82", "yae|mitya@1~1|mitya~.92|alyosha~.88|beidou~.85", "escoffier|vodyanitsa~.95|nicole~.95|qiqi~.88|diona~.88|alyosha~.88"], "note": "{sandrone}站場重擊召喚光束，{odette}把超導轉為星輝反應，{yae}掛雷。", "gw": "TOP4"},
-  {"id": "vesna-ssw", "name": "{vesna} 星輝擴散", "tier": "S", "tags": ["星輝", "擴散"], "slots": ["vesna|mizuki@2~.88", "faruzan@6|traveler-cryo~.92|diona~.85|qiqi~.85|sucrose~.85", "odette|traveler-cryo~.88", "vodyanitsa|diona~.85|qiqi~.85|traveler-cryo~.85"], "note": "{vesna}站場持續擴散冰元素觸發星輝，靠攻擊力縮放。", "gw": "TOP4"},
-  {"id": "vesna-f2p", "name": "{vesna} 平民星輝", "tier": "B", "tags": ["星輝", "平民"], "slots": ["vesna", "sucrose", "traveler-cryo", "diona"]},
+  {"id": "anastasya-sc", "name": "{anastasya} 星超導", "tier": "S", "tags": ["星爍", "超導"], "slots": ["anastasya", "odette|sucrose~.85|qiqi~.82|diona~.82", "yae|mitya~.95|alyosha~.88|beidou~.85|sucrose~.85", "danica|vodyanitsa~.9|escoffier~.9|nicole~.88|alyosha~.85|diona~.85|qiqi~.85"], "note": "{anastasya}長按 E 進入攻擊型站場輸出；{danica}降冰雷抗、加攻並提供護盾。", "gw": "TOP4"},
+  {"id": "sandrone-sc", "name": "{sandrone} 星超導", "tier": "S", "tags": ["星爍", "超導"], "slots": ["sandrone|wriothesley@2~.92|cyno@2~.88", "odette|anastasya~1|traveler-cryo~.85|sucrose~.82", "yae|mitya@1~1|mitya~.92|alyosha~.88|beidou~.85", "danica|escoffier~.95|vodyanitsa~.92|nicole~.92|qiqi~.88|diona~.88|alyosha~.88"], "note": "{sandrone}站場重擊召喚光束，{odette}把超導轉為星爍反應，{yae}掛雷。", "gw": "POP"},
+  {"id": "danica-sc", "name": "{danica} 星超導主C", "tier": "A", "tags": ["星爍", "超導"], "slots": ["danica", "odette|anastasya~1", "yae|mitya~.95|alyosha~.88|sucrose~.85", "valeriy|nicole~.92|alyosha~.88|qiqi~.85|diona~.85"], "note": "{danica}攻擊型無法給盾（4 命前），由{valeriy}負責護盾。"},
+  {"id": "vesna-ssw", "name": "{vesna} 星擴散", "tier": "S", "tags": ["星爍", "擴散"], "slots": ["vesna|mizuki@2~.88", "anastasya|faruzan@6~.95|traveler-cryo~.9|diona~.85|qiqi~.85|sucrose~.85", "odette|traveler-cryo~.88|faruzan~.85|sucrose~.82", "vodyanitsa|diona~.85|qiqi~.85|traveler-cryo~.85"], "note": "{vesna}站場持續擴散冰元素觸發星爍，靠攻擊力縮放。", "gw": "TOP4"},
+  {"id": "vesna-f2p", "name": "{vesna} 平民星爍", "tier": "B", "tags": ["星爍", "平民"], "slots": ["vesna", "sucrose", "traveler-cryo", "diona"]},
   {"id": "zibai-lcr", "name": "{zibai} 月結晶", "tier": "S", "tags": ["月結晶", "月兆"], "slots": ["zibai", "linnea|gorou~.88", "illuga@6|illuga~.92|gorou~.88|ineffa~.88|zhongli~.88", "columbina|aino~.85|xingqiu~.8|yelan~.8"], "note": "岩打在水上產生月結晶；沒有{columbina}輸出會明顯下降。", "gw": "TOP4"},
   {"id": "mavuika-melt", "name": "{mavuika} 融化（夜魂）", "tier": "S", "tags": ["融化", "夜魂"], "slots": ["mavuika", "citlali|ganyu~.85|rosaria~.82|kaeya~.8", "iansan|xilonen~1|kazuha~.92|bennett~.95", "chevreuse|bennett~1|xilonen~.98|iansan~.95|durin~.92|xiangling~.85"], "note": "{citlali}掛冰並降抗，{xilonen}減抗加治療，{bennett}加攻。", "gw": "TOP4"},
   {"id": "mavuika-overload", "name": "{mavuika} 超載", "tier": "A", "tags": ["超載"], "slots": ["mavuika", "chevreuse@6|chevreuse~.85", "ororon|fischl~.95", "iansan|bennett~.92"]},
   {"id": "mavuika-vape", "name": "{mavuika} 蒸發", "tier": "A", "tags": ["蒸發"], "slots": ["mavuika", "furina|yelan~.9|mona~.88|xingqiu~.88", "xilonen|citlali~.92|iansan~.9|kachina~.82", "bennett|iansan~.92"]},
-  {"id": "mitya-sc", "name": "{mitya} 星輝超導主C", "tier": "A", "tags": ["星輝", "超導"], "slots": ["mitya", "yae|alyosha~.9|beidou~.88|sucrose~.88", "valeriy|sucrose~.88|diona~.88|qiqi~.88", "odette|diona~.85|qiqi~.85|traveler-cryo~.85"], "note": "{mitya}長按 E 進入站場模式，以精通縮放，需要較高充能。"},
-  {"id": "sandrone-mitya", "name": "{sandrone}＋{mitya} 後台星輝超導", "tier": "A", "tags": ["星輝", "超導"], "slots": ["sandrone|traveler-cryo~.85", "mitya", "odette|sucrose~.85|qiqi~.85|diona~.85", "escoffier|vodyanitsa~.95|nicole~.92|qiqi~.88|diona~.88|alyosha~.88"]},
-  {"id": "mitya-f2p", "name": "{mitya} 平民星輝", "tier": "B", "tags": ["星輝", "平民"], "slots": ["mitya", "valeriy|fischl~.9|alyosha~.9|beidou~.9", "diona|traveler-cryo~.95|qiqi~.95", "sucrose"]},
-  {"id": "sandrone-f2p", "name": "{sandrone} 平民星輝", "tier": "B", "tags": ["星輝", "平民"], "slots": ["sandrone", "diona@6|diona~.88|traveler-cryo~.88|layla~.85", "alyosha|valeriy~.92|beidou~.9|fischl~.85", "sucrose|lynette~.9|valeriy~.9|layla~.88"]},
-  {"id": "sandrone-lc", "name": "{sandrone} 星輝月感電", "tier": "A", "tags": ["星輝", "月感電"], "slots": ["sandrone", "columbina|aino~.88", "ineffa", "xilonen|sucrose~.9"]},
-  {"id": "travcryo-ssw", "name": "{traveler-cryo} 星輝擴散", "tier": "A", "tags": ["星輝", "擴散"], "slots": ["traveler-cryo", "odette|alyosha~.85|qiqi~.85|nicole~.85|diona~.82|sucrose~.82|escoffier~.85|rosaria~.8", "vesna|mizuki~.9|varka~.88|wanderer~.85|ifa~.82|heizou~.82|venti~.85", "vodyanitsa|faruzan@6~.95|sucrose~.85|qiqi~.82|diona~.82|lanyan~.82"]},
-  {"id": "travcryo-sc", "name": "{traveler-cryo} 星輝超導", "tier": "A", "tags": ["星輝", "超導"], "slots": ["traveler-cryo", "odette", "yae|mitya~1|beidou@6~.88|fischl~.82", "alyosha|qiqi~.95|nicole~.95|diona~.9|sucrose~.9"]},
-  {"id": "travcryo-f2p", "name": "{traveler-cryo} 全四星星輝", "tier": "B", "tags": ["星輝", "平民"], "slots": ["traveler-cryo", "beidou@6|beidou~.85", "fischl|yae~1|ororon~.9", "alyosha|qiqi~.95|nicole~.95|diona~.95|sucrose~.9"]},
-  {"id": "wrio-sc", "name": "{wriothesley} 星輝超導", "tier": "A", "tags": ["星輝", "超導"], "slots": ["wriothesley|sandrone~1|cyno~.92|lohen~.9", "odette|traveler-cryo~.88", "yae|mitya~1|beidou@6~.9|fischl~.85", "nicole|escoffier~.95|zhongli~.9|beidou@6~.9|diona@6~.88|alyosha~.88"]},
-  {"id": "cyno-sc", "name": "{cyno} 星輝超導", "tier": "A", "tags": ["星輝", "超導"], "slots": ["cyno", "yae|mitya~.95|alyosha~.88|beidou~.85", "odette|traveler-cryo~.85", "valeriy|nicole~.95|qiqi~.88|diona~.88|alyosha~.88"]},
-  {"id": "mizuki-ssw", "name": "{mizuki} 星輝擴散", "tier": "B", "tags": ["星輝", "擴散"], "slots": ["mizuki", "faruzan@6|faruzan~.85|sucrose~.85", "odette|qiqi~.82|diona~.82", "traveler-cryo|vodyanitsa~1|qiqi~.85|diona~.85"]},
+  {"id": "mitya-sc", "name": "{mitya} 星超導主C", "tier": "A", "tags": ["星爍", "超導"], "slots": ["mitya", "yae|alyosha~.9|beidou~.88|sucrose~.88", "valeriy|sucrose~.88|diona~.88|qiqi~.88", "odette|diona~.85|qiqi~.85|traveler-cryo~.85"], "note": "{mitya}長按 E 進入站場模式，以精通縮放，需要較高充能。"},
+  {"id": "sandrone-mitya", "name": "{sandrone}＋{mitya} 後台星超導", "tier": "A", "tags": ["星爍", "超導"], "slots": ["sandrone|traveler-cryo~.85", "mitya", "odette|sucrose~.85|qiqi~.85|diona~.85", "escoffier|vodyanitsa~.95|nicole~.92|qiqi~.88|diona~.88|alyosha~.88"]},
+  {"id": "mitya-f2p", "name": "{mitya} 平民星爍", "tier": "B", "tags": ["星爍", "平民"], "slots": ["mitya", "valeriy|fischl~.9|alyosha~.9|beidou~.9", "diona|traveler-cryo~.95|qiqi~.95", "sucrose"]},
+  {"id": "sandrone-f2p", "name": "{sandrone} 平民星爍", "tier": "B", "tags": ["星爍", "平民"], "slots": ["sandrone", "diona@6|diona~.88|traveler-cryo~.88|layla~.85", "alyosha|valeriy~.92|beidou~.9|fischl~.85", "sucrose|lynette~.9|valeriy~.9|layla~.88"]},
+  {"id": "sandrone-lc", "name": "{sandrone} 星爍月感電", "tier": "A", "tags": ["星爍", "月感電"], "slots": ["sandrone", "columbina|aino~.88", "ineffa", "xilonen|sucrose~.9"]},
+  {"id": "travcryo-ssw", "name": "{traveler-cryo} 星擴散", "tier": "A", "tags": ["星爍", "擴散"], "slots": ["traveler-cryo", "odette|alyosha~.85|qiqi~.85|nicole~.85|diona~.82|sucrose~.82|escoffier~.85|rosaria~.8", "vesna|mizuki~.9|varka~.88|wanderer~.85|ifa~.82|heizou~.82|venti~.85", "vodyanitsa|faruzan@6~.95|sucrose~.85|qiqi~.82|diona~.82|lanyan~.82"]},
+  {"id": "travcryo-sc", "name": "{traveler-cryo} 星超導", "tier": "A", "tags": ["星爍", "超導"], "slots": ["traveler-cryo", "odette|anastasya~1", "yae|mitya~1|beidou@6~.88|fischl~.82", "danica|alyosha~.92|qiqi~.9|nicole~.92|diona~.88|sucrose~.88"]},
+  {"id": "travcryo-f2p", "name": "{traveler-cryo} 全四星星爍", "tier": "B", "tags": ["星爍", "平民"], "slots": ["traveler-cryo", "beidou@6|beidou~.85", "fischl|yae~1|ororon~.9", "alyosha|qiqi~.95|nicole~.95|diona~.95|sucrose~.9"]},
+  {"id": "wrio-sc", "name": "{wriothesley} 星超導", "tier": "A", "tags": ["星爍", "超導"], "slots": ["wriothesley|sandrone~1|cyno~.92|lohen~.9", "odette|anastasya~1|traveler-cryo~.88", "yae|mitya~1|beidou@6~.9|fischl~.85", "danica|nicole~.95|escoffier~.92|zhongli~.9|beidou@6~.9|diona@6~.88|alyosha~.88"]},
+  {"id": "cyno-sc", "name": "{cyno} 星超導", "tier": "A", "tags": ["星爍", "超導"], "slots": ["cyno", "yae|mitya~.95|alyosha~.88|beidou~.85", "odette|anastasya~1|traveler-cryo~.85", "danica|valeriy~.95|nicole~.95|qiqi~.88|diona~.88|alyosha~.88"]},
+  {"id": "mizuki-ssw", "name": "{mizuki} 星擴散", "tier": "B", "tags": ["星爍", "擴散"], "slots": ["mizuki", "faruzan@6|faruzan~.85|sucrose~.85", "odette|qiqi~.82|diona~.82", "traveler-cryo|vodyanitsa~1|qiqi~.85|diona~.85"]},
   {"id": "mizuki-lc", "name": "{mizuki} 月感電", "tier": "A", "tags": ["月感電", "月兆"], "slots": ["mizuki", "yae|ororon~.9|fischl~.88|aino~.88", "ineffa", "columbina|aino~.9|furina~.88|kokomi~.85"]},
   {"id": "mizuki-melt", "name": "{mizuki} 融化", "tier": "B", "tags": ["融化", "平民"], "slots": ["mizuki", "kaeya|rosaria~1", "xiangling", "bennett|diona~.85"]},
   {"id": "nefer-lb", "name": "{nefer} 月綻放", "tier": "S", "tags": ["月綻放", "月兆"], "slots": ["nefer", "lauma|nahida~.85", "columbina|aino~.9", "zhongli|valeriy~.9|ineffa~.9|diona~.88|shinobu~.88|#shield~.8"], "note": "隊友先放技能，{nefer} E→E→Q 打 6 發特殊重擊；{lauma}幾乎不可替代。", "gw": "BEST", "sus": 3, "flex": "nahida~1|sucrose~.95"},
@@ -214,7 +219,7 @@ window.TEAMS = [
   {"id": "kinich-vape", "name": "{kinich} 燃燒蒸發", "tier": "A", "tags": ["燃燒", "蒸發"], "slots": ["kinich", "furina", "xiangling|mavuika~1|dehya~.88|thoma~.85", "bennett|sigewinne~.9|baizhu~.9|yaoyao~.85"]},
   {"id": "venti-pyro", "name": "{venti} 魔女會", "tier": "A", "tags": ["魔女會", "擴散"], "slots": ["venti", "faruzan|prune~1|mona~.88", "durin|mavuika~.95|fischl~.85|xingqiu~.85", "nicole|bennett~.9"]},
   {"id": "wanderer-hex", "name": "{wanderer} 魔女會", "tier": "A", "tags": ["魔女會", "風"], "slots": ["wanderer", "faruzan|prune~.95|venti~.9|mona~.85", "durin|fischl~.85|yelan~.85|xingqiu~.85", "nicole|bennett~.9"]},
-  {"id": "wanderer-ssw", "name": "{wanderer} 星輝擴散", "tier": "A", "tags": ["星輝", "擴散"], "slots": ["wanderer", "faruzan", "odette|traveler-cryo~.88", "vodyanitsa|diona~.85|qiqi~.85|nicole~.85"]},
+  {"id": "wanderer-ssw", "name": "{wanderer} 星擴散", "tier": "A", "tags": ["星爍", "擴散"], "slots": ["wanderer", "faruzan", "odette|traveler-cryo~.88", "vodyanitsa|diona~.85|qiqi~.85|nicole~.85"]},
   {"id": "wanderer-lc", "name": "{wanderer} 月感電", "tier": "A", "tags": ["月感電", "風"], "slots": ["wanderer", "faruzan|sucrose~.88|linnea~.85", "columbina|aino~.85|yelan~.85|xingqiu~.82", "ineffa"]},
   {"id": "chasca-melt", "name": "{chasca} 融化", "tier": "A", "tags": ["融化"], "slots": ["chasca", "citlali|shenhe~.9|escoffier~.9|kaeya~.8", "mavuika|furina~.9|xiangling~.88", "bennett|nicole~.9"]},
   {"id": "chasca-hex", "name": "{chasca} 魔女會", "tier": "A", "tags": ["魔女會", "超載"], "slots": ["chasca", "iansan|mona~.9|citlali~.9|fischl~.88", "durin|mavuika~.95|xiangling~.88", "nicole|bennett~.92"]},
@@ -310,7 +315,7 @@ window.TEAMS = [
   {"id": "ayato-ec", "name": "{ayato} 感電", "tier": "B", "tags": ["感電"], "slots": ["ayato", "yae", "fischl", "sayu|kazuha~1"]},
   {"id": "heizou-ec", "name": "{heizou} 感電擴散", "tier": "B", "tags": ["感電", "擴散"], "slots": ["heizou", "xingqiu", "beidou", "fischl"]},
   {"id": "dori-ec", "name": "{dori} 感電擴散", "tier": "C", "tags": ["感電", "擴散"], "slots": ["dori", "sucrose", "yelan|xingqiu~.95", "beidou"]},
-  {"id": "beidou-ec", "name": "{beidou} 四星感電擴散", "tier": "B", "tags": ["感電", "平民"], "slots": ["beidou", "sucrose|heizou~.95", "xingqiu", "ororon|fischl~1|shinobu~.9|lisa~.85"]},
+  {"id": "beidou-ec", "name": "{beidou} 四星超導擴散", "tier": "B", "tags": ["感電", "平民"], "slots": ["beidou", "sucrose|heizou~.95", "xingqiu", "ororon|fischl~1|shinobu~.9|lisa~.85"]},
   {"id": "itto-mono", "name": "{itto} 純岩", "tier": "B", "tags": ["岩"], "slots": ["itto|noelle@6~.9", "chiori|albedo~.95|ningguang~.85", "gorou", "zhongli|baizhu~.9|layla~.88|diona~.88|ningguang~.85|albedo~.85"], "sus": 3, "flex": "illuga~.95|xilonen~1"},
   {"id": "navia-plunge", "name": "{navia} 下落", "tier": "A", "tags": ["岩", "下落"], "slots": ["navia", "linnea|zhongli~.88|chiori~.88|ineffa~.88", "furina|columbina~.95", "xianyun"]},
   {"id": "navia-geo", "name": "{navia} 結晶", "tier": "B", "tags": ["岩"], "slots": ["navia", "furina|xingqiu~.88", "xilonen|zhongli~.88|chiori~.9|illuga~.92", "bennett|xiangling~.88|chevreuse~.88"]},

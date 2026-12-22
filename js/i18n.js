@@ -502,10 +502,20 @@ window.I18N = {
    "en": "Instant stacks after Burst",
    "zh-CN": "Q 后立即叠层"
   },
+  "{anastasya}長按 E 進入攻擊型站場輸出；{danica}降冰雷抗、加攻並提供護盾。": {
+   "ja": "{anastasya}はスキル長押しでアタッカー型として表で戦う。{danica}は氷・雷耐性ダウン、攻撃力バフ、シールドを担当。",
+   "en": "{anastasya} holds Skill to enter her attacker form and stay on-field; {danica} shreds Cryo/Electro RES, buffs ATK and shields.",
+   "zh-CN": "{anastasya}长按 E 进入攻击型站场输出；{danica}降冰雷抗、加攻并提供护盾。"
+  },
   "{citlali}掛冰並降抗，{xilonen}減抗加治療，{bennett}加攻。": {
    "ja": "{citlali}が氷付着と耐性ダウン、{xilonen}が耐性ダウンと回復、{bennett}が攻撃力バフ。",
    "en": "{citlali} applies Cryo and shreds RES, {xilonen} shreds RES and heals, {bennett} buffs ATK.",
    "zh-CN": "{citlali}挂冰并降抗，{xilonen}减抗加治疗，{bennett}加攻。"
+  },
+  "{danica}攻擊型無法給盾（4 命前），由{valeriy}負責護盾。": {
+   "ja": "{danica}はアタッカー型ではシールドを張れない（4凸未満）ため、{valeriy}がシールドを担当。",
+   "en": "{danica} cannot shield in attacker form (before C4), so {valeriy} provides the shield.",
+   "zh-CN": "{danica}攻击型无法给盾（4 命前），由{valeriy}负责护盾。"
   },
   "{flins}特殊 E → 6 秒內短 Q，重複兩次。需要兩名以上月兆角色達成「昇揚」。": {
    "ja": "{flins}は特殊スキル→6秒以内に短縮爆発を2回繰り返す。月兆キャラ2人以上で「満輝」が必要。",
@@ -527,20 +537,20 @@ window.I18N = {
    "en": "{raiden} provides team-wide energy; the classic setup with {xiangling}, {xingqiu} and {bennett}.",
    "zh-CN": "{raiden}全队回能，配{xiangling}、{xingqiu}、{bennett}经典打法。"
   },
-  "{sandrone}站場重擊召喚光束，{odette}把超導轉為星輝反應，{yae}掛雷。": {
-   "ja": "{sandrone}が表で重撃してビームを召喚、{odette}が超電導を星輝反応に変換し、{yae}が雷を付着。",
+  "{sandrone}站場重擊召喚光束，{odette}把超導轉為星爍反應，{yae}掛雷。": {
+   "ja": "{sandrone}が表で重撃してビームを召喚、{odette}が超電導を星反応に変換し、{yae}が雷を付着。",
    "en": "{sandrone} stays on-field using charged attacks to summon beams, {odette} converts Superconduct into Stellar reactions, and {yae} applies Electro.",
-   "zh-CN": "{sandrone}站场重击召唤光束，{odette}把超导转为星辉反应，{yae}挂雷。"
+   "zh-CN": "{sandrone}站场重击召唤光束，{odette}把超导转为星烁反应，{yae}挂雷。"
   },
   "{varka}傷害依隊友元素轉換（火＞水＞雷＞冰），雙火最強；大招基本不放。": {
    "ja": "{varka}のダメージは味方の元素で変化（炎＞水＞雷＞氷）。炎2が最強、元素爆発は基本使わない。",
    "en": "{varka}'s damage converts based on teammates' elements (Pyro > Hydro > Electro > Cryo); double Pyro is strongest. Burst is usually skipped.",
    "zh-CN": "{varka}伤害依队友元素转换（火＞水＞雷＞冰），双火最强；大招基本不放。"
   },
-  "{vesna}站場持續擴散冰元素觸發星輝，靠攻擊力縮放。": {
-   "ja": "{vesna}が表で氷元素を拡散し続けて星輝を発動。攻撃力依存。",
+  "{vesna}站場持續擴散冰元素觸發星爍，靠攻擊力縮放。": {
+   "ja": "{vesna}が表で氷元素を拡散し続けて星反応を発動。攻撃力依存。",
    "en": "{vesna} stays on-field constantly swirling Cryo to trigger Stellar reactions; scales on ATK.",
-   "zh-CN": "{vesna}站场持续扩散冰元素触发星辉，靠攻击力缩放。"
+   "zh-CN": "{vesna}站场持续扩散冰元素触发星烁，靠攻击力缩放。"
   },
   "下落": {
    "ja": "落下攻撃",
@@ -587,10 +597,10 @@ window.I18N = {
    "en": "Higher conversion chance — more flexible teams",
    "zh-CN": "元素转化几率提升，配队更自由"
   },
-  "全四星星輝": {
-   "ja": "星4星輝",
+  "全四星星爍": {
+   "ja": "星4星反応",
    "en": "All-4★ Stellar",
-   "zh-CN": "全四星星辉"
+   "zh-CN": "全四星星烁"
   },
   "全水冰隊時冰爆傷 +60%": {
    "ja": "水・氷のみの編成で氷会心ダメ+60%",
@@ -617,10 +627,15 @@ window.I18N = {
    "en": "Team +15% ATK",
    "zh-CN": "全队攻击 +15%"
   },
-  "全隊星感電 +30%": {
-   "ja": "全員の星感電+30%",
+  "全隊星超導 +30%": {
+   "ja": "全員の星電導+30%",
    "en": "Team Stellar-Conduct +30%",
-   "zh-CN": "全队星感电 +30%"
+   "zh-CN": "全队星超导 +30%"
+  },
+  "全隊星超導增傷": {
+   "ja": "チームの星電導ダメージアップ",
+   "en": "Team Stellar-Conduct DMG up",
+   "zh-CN": "全队星超导增伤"
   },
   "全隊普攻傷害 +15%": {
    "ja": "全員の通常攻撃ダメージ+15%",
@@ -697,6 +712,11 @@ window.I18N = {
    "en": "Cryo",
    "zh-CN": "冰系"
   },
+  "冰隊友加攻、其他元素隊友加精通": {
+   "ja": "氷キャラの攻撃力・他元素キャラの元素熟知アップ",
+   "en": "ATK for Cryo allies, EM for other-element allies",
+   "zh-CN": "冰队友加攻、其他元素队友加精通"
+  },
   "冰雷減抗 20%、隊友精通提升": {
    "ja": "氷・雷耐性-20%・味方の熟知アップ",
    "en": "-20% Cryo/Electro RES and teammate EM",
@@ -712,6 +732,11 @@ window.I18N = {
    "en": "Freeze",
    "zh-CN": "冻结"
   },
+  "切換形態時追加傷害，全隊星爍增傷": {
+   "ja": "切り替え時の追加ダメージ＋チーム星反応ダメアップ",
+   "en": "Extra DMG on form switch; team Stellar DMG up",
+   "zh-CN": "切换形态时追加伤害，全队星烁增伤"
+  },
   "前台攻擊提升": {
    "ja": "表キャラの攻撃力アップ",
    "en": "On-field ATK up",
@@ -726,6 +751,11 @@ window.I18N = {
    "ja": "熟知アップ・表キャラにシールド・耐性-40%",
    "en": "EM, on-field shield, -40% RES",
    "zh-CN": "加精通、盾覆盖场上角色、减抗 40%"
+  },
+  "勳功增益提升至 130%": {
+   "ja": "勲功のバフ効果が130%に",
+   "en": "Merit buffs raised to 130%",
+   "zh-CN": "勋功增益提升至 130%"
   },
   "協同攻擊追加水箭": {
    "ja": "協同攻撃で水の矢が追加",
@@ -772,11 +802,6 @@ window.I18N = {
    "en": "Energy from crystallize shards",
    "zh-CN": "吸收结芯片并回能"
   },
-  "四星感電擴散": {
-   "ja": "星4感電拡散",
-   "en": "All-4★ EC Swirl",
-   "zh-CN": "四星感电扩散"
-  },
   "四星激化": {
    "ja": "星4激化",
    "en": "All-4★ Aggravate",
@@ -786,6 +811,11 @@ window.I18N = {
    "ja": "星4溶解",
    "en": "All-4★ Melt",
    "zh-CN": "四星融化"
+  },
+  "四星超導擴散": {
+   "ja": "星4感電拡散",
+   "en": "All-4★ EC Swirl",
+   "zh-CN": "四星超导扩散"
   },
   "四星超綻放": {
    "ja": "星4超開花",
@@ -797,10 +827,10 @@ window.I18N = {
    "en": "Energy regen",
    "zh-CN": "回能"
   },
-  "回能並在超導／星導後全隊增傷": {
-   "ja": "エネルギー回復＋超電導・星導で全員ダメージアップ",
+  "回能並在超導／星爍反應後全隊增傷": {
+   "ja": "エネルギー回復＋超電導・星反応で全員ダメージアップ",
    "en": "Energy and team DMG after Superconduct/Stellar",
-   "zh-CN": "回能并在超导／星导后全队增伤"
+   "zh-CN": "回能并在超导／星烁反应后全队增伤"
   },
   "回能並提升防禦": {
    "ja": "エネルギー回復＋防御力アップ",
@@ -1032,10 +1062,10 @@ window.I18N = {
    "en": "F2P Geo",
    "zh-CN": "平民岩"
   },
-  "平民星輝": {
-   "ja": "無課金星輝",
+  "平民星爍": {
+   "ja": "無課金星反応",
    "en": "F2P Stellar",
-   "zh-CN": "平民星辉"
+   "zh-CN": "平民星烁"
   },
   "平民月感電": {
    "ja": "無課金月感電",
@@ -1072,10 +1102,10 @@ window.I18N = {
    "en": "Better Dendro Core triggering",
    "zh-CN": "强化草原核触发"
   },
-  "後台星輝超導": {
-   "ja": "裏星輝超電導",
+  "後台星超導": {
+   "ja": "裏星電導",
    "en": "Off-field Stellar-Conduct",
-   "zh-CN": "后台星辉超导"
+   "zh-CN": "后台星超导"
   },
   "後台範圍水附著，可帶進蒸發隊": {
    "ja": "後半の範囲水付着、蒸発編成で運用可",
@@ -1172,40 +1202,50 @@ window.I18N = {
    "en": "Stronger Star Blades",
    "zh-CN": "星刃增伤"
   },
-  "星感電隊輔助強化並可復活": {
-   "ja": "星感電サポート強化＋蘇生",
-   "en": "Stellar-Conduct buffs and revive",
-   "zh-CN": "星感电队辅助强化并可复活"
+  "星擴散": {
+   "ja": "星拡散",
+   "en": "Stellar-Swirl",
+   "zh-CN": "星扩散"
+  },
+  "星爍": {
+   "ja": "星反応",
+   "en": "Stellar",
+   "zh-CN": "星烁"
+  },
+  "星爍反應爆傷與普攻倍率提升，全隊星爍增傷": {
+   "ja": "星反応の会心ダメ・通常攻撃倍率強化＋チーム星反応ダメアップ",
+   "en": "Stellar reaction CRIT DMG & NA multipliers up; team Stellar DMG up",
+   "zh-CN": "星烁反应爆伤与普攻倍率提升，全队星烁增伤"
+  },
+  "星爍月感電": {
+   "ja": "星電導＋月感電",
+   "en": "Stellar + Lunar-Charged",
+   "zh-CN": "星烁月感电"
   },
   "星異敵人反應增傷": {
    "ja": "星異の敵への反応ダメージアップ",
    "en": "Reaction DMG vs Stellar-marked enemies",
    "zh-CN": "星异敌人反应增伤"
   },
-  "星輝": {
-   "ja": "星輝",
-   "en": "Stellar",
-   "zh-CN": "星辉"
-  },
-  "星輝擴散": {
-   "ja": "星輝拡散",
-   "en": "Stellar-Swirl",
-   "zh-CN": "星辉扩散"
-  },
-  "星輝月感電": {
-   "ja": "星電導＋月感電",
-   "en": "Stellar + Lunar-Charged",
-   "zh-CN": "星辉月感电"
-  },
-  "星輝超導": {
-   "ja": "星輝超電導",
+  "星超導": {
+   "ja": "星電導",
    "en": "Stellar-Conduct",
-   "zh-CN": "星辉超导"
+   "zh-CN": "星超导"
   },
-  "星輝超導主C": {
-   "ja": "星輝超電導メイン",
+  "星超導主C": {
+   "ja": "星電導メイン",
    "en": "Stellar-Conduct Carry",
-   "zh-CN": "星辉超导主C"
+   "zh-CN": "星超导主C"
+  },
+  "星超導命中回能，攻擊型也能給盾": {
+   "ja": "星電導命中で元素エネルギー回復、アタッカー形態でもシールド",
+   "en": "Energy on Stellar-Conduct hits; shields in attacker form too",
+   "zh-CN": "星超导命中回能，攻击型也能给盾"
+  },
+  "星超導隊輔助強化並可復活": {
+   "ja": "星電導サポート強化＋蘇生",
+   "en": "Stellar-Conduct buffs and revive",
+   "zh-CN": "星超导队辅助强化并可复活"
   },
   "普攻吃防禦，可當主C": {
    "ja": "通常攻撃が防御依存に、メイン運用可",
@@ -1457,6 +1497,11 @@ window.I18N = {
    "en": "More special Skill uses",
    "zh-CN": "特殊技次数增加"
   },
+  "特殊技次數增加並給全隊星超導層數": {
+   "ja": "特殊スキル回数アップ＋チームに星電導スタック",
+   "en": "More special Skill uses; team Stellar-Conduct stacks",
+   "zh-CN": "特殊技次数增加并给全队星超导层数"
+  },
   "特殊重擊傷害翻倍": {
    "ja": "特殊重撃ダメージ倍増",
    "en": "Doubled special charged attack damage",
@@ -1526,6 +1571,11 @@ window.I18N = {
    "ja": "結晶",
    "en": "Crystallize",
    "zh-CN": "结晶"
+  },
+  "給盾或進入攻擊型時回能 20，大招效果強化": {
+   "ja": "シールド／アタッカー形態時に元素エネルギー20回復＋元素爆発強化",
+   "en": "Restores 20 Energy on shield/attacker form; stronger Burst",
+   "zh-CN": "给盾或进入攻击型时回能 20，大招效果强化"
   },
   "綻放": {
    "ja": "開花",
@@ -1647,10 +1697,10 @@ window.I18N = {
    "en": "Superconduct",
    "zh-CN": "超导"
   },
-  "超導與星感電傷害 +40%": {
-   "ja": "超電導・星感電ダメージ+40%",
+  "超導與星超導傷害 +40%": {
+   "ja": "超電導・星電導ダメージ+40%",
    "en": "+40% Superconduct/Stellar-Conduct DMG",
-   "zh-CN": "超导与星感电伤害 +40%"
+   "zh-CN": "超导与星超导伤害 +40%"
   },
   "超綻放": {
    "ja": "超開花",
@@ -1792,10 +1842,10 @@ window.I18N = {
    "en": "-30% DEF",
    "zh-CN": "降防 30%"
   },
-  "降雷抗，星感電隊關鍵": {
-   "ja": "雷耐性ダウン、星感電編成で重要",
+  "降雷抗，星超導隊關鍵": {
+   "ja": "雷耐性ダウン、星電導編成で重要",
    "en": "Electro RES shred — key in Stellar-Conduct",
-   "zh-CN": "降雷抗，星感电队关键"
+   "zh-CN": "降雷抗，星超导队关键"
   },
   "隊上只放冰、水角色以發揮{skirk}天賦；{escoffier}是核心輔助。": {
    "ja": "{skirk}の天賦を活かすため氷・水キャラのみで編成。{escoffier}が核となるサポート。",
@@ -1842,10 +1892,10 @@ window.I18N = {
    "en": "+60% Electro CRIT DMG",
    "zh-CN": "雷伤爆伤 +60%"
   },
-  "雷傷疊層，強化星電導隊友": {
-   "ja": "雷ダメージスタック、星導の味方を強化",
+  "雷傷疊層，強化星超導隊友": {
+   "ja": "雷ダメージスタック、星反応の味方を強化",
    "en": "Electro stacks; buffs Stellar teammates",
-   "zh-CN": "雷伤叠层，强化星电导队友"
+   "zh-CN": "雷伤叠层，强化星超导队友"
   },
   "雷反應後攻擊 +25%": {
    "ja": "雷反応後に攻撃力+25%",

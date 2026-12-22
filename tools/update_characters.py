@@ -24,6 +24,11 @@ WP = {'SWORD_ONE_HAND': 'sword', 'CLAYMORE': 'claymore', 'POLE': 'polearm', 'CAT
 RENAME = {'kaedeharakazuha': 'kazuha', 'kamisatoayaka': 'ayaka', 'raidenshogun': 'raiden', 'kujousara': 'sara',
           'sangonomiyakokomi': 'kokomi', 'aratakiitto': 'itto', 'yaemiko': 'yae', 'kamisatoayato': 'ayato',
           'kukishinobu': 'shinobu', 'shikanoinheizou': 'heizou', 'yumemizukimizuki': 'mizuki', 'tartaglia': 'childe'}
+# 資料源尚未收錄其他語言時的官方名稱（以 zh-TW 名稱對照）；資料源補上後可刪除
+NAME_FALLBACK = {
+    '達妮卡': {'key': 'danica', 'zh-CN': '达妮卡', 'ja': 'ダニカ', 'en': 'Danica'},
+    '安娜絲塔夏': {'key': 'anastasya', 'zh-CN': '安娜丝塔夏', 'ja': 'アナスターシャ', 'en': 'Anastasya'},
+}
 
 
 def get(url):
@@ -47,7 +52,10 @@ def main():
             ename = en[k]['name'] if k in en else x['route']
             key = re.sub(r'[^a-z0-9]+', '', ename.lower())
             key = RENAME.get(key, key)
-            names = {lang: (data[lang][k]['name'] if k in data[lang] else x['name']) for lang in LANGS}
+            fb = NAME_FALLBACK.get(x['name'], {})
+            if fb.get('key') and k not in en:
+                key = fb['key']
+            names = {lang: (data[lang][k]['name'] if k in data[lang] else fb.get(lang, x['name'])) for lang in LANGS}
         fn = x['icon'].replace('UI_AvatarIcon_', '') + '.png'
         path = os.path.join(ROOT, 'assets', 'avatars', fn)
         if not os.path.exists(path):

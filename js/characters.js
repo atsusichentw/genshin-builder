@@ -130,4 +130,6 @@ window.CHARACTERS = [
   {"key": "vesna", "names": {"zh-TW": "薇斯納", "zh-CN": "薇斯纳", "ja": "ヴェスナ", "en": "Vesna"}, "rarity": 5, "element": "anemo", "weapon": "sword", "region": "SNEZHNAYA_STAR", "release": "2026-09-21", "img": "assets/avatars/Vesna.png"},
   {"key": "mitya", "names": {"zh-TW": "米提亞", "zh-CN": "米提亚", "ja": "ミティヤ", "en": "Mitya"}, "rarity": 5, "element": "electro", "weapon": "catalyst", "region": "SNEZHNAYA_STAR", "release": "2026-11-02", "img": "assets/avatars/Mitya.png"},
   {"key": "valeriy", "names": {"zh-TW": "瓦列里", "zh-CN": "瓦列里", "ja": "バレリー", "en": "Valeriy"}, "rarity": 4, "element": "electro", "weapon": "sword", "region": "SNEZHNAYA", "release": "2026-11-02", "img": "assets/avatars/Valeriy.png"},
+  {"key": "danica", "names": {"zh-TW": "達妮卡", "zh-CN": "达妮卡", "ja": "ダニカ", "en": "Danica"}, "rarity": 5, "element": "electro", "weapon": "claymore", "region": "SNEZHNAYA_STAR", "release": "2026-12-14", "img": "assets/avatars/Danica.png"},
+  {"key": "anastasya", "names": {"zh-TW": "安娜絲塔夏", "zh-CN": "安娜丝塔夏", "ja": "アナスターシャ", "en": "Anastasya"}, "rarity": 5, "element": "cryo", "weapon": "bow", "region": "SNEZHNAYA_STAR", "release": "2026-12-14", "img": "assets/avatars/Anastasya.png"},
 ];

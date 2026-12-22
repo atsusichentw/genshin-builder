@@ -1,17 +1,23 @@
-# 隊伍資料（以 GameWith 標準配隊為主，2026-12 / Ver.7.2）
+# 隊伍資料（以 GameWith 標準配隊為主，2026-12 / Ver.7.3）
 # team(id, 隊名, 評級, 標籤, slots, **選項)
 #   隊名：'{key} 片語'；選項：sus=生存位格子, flex=隊上已有人負責生存時可改放的角色, note=說明, gw=GameWith 分組
 T = []
 def team(id, name, tier, tags, slots, **kw): T.append(dict(id=id, name=name, tier=tier, tags=tags, slots=slots, **kw))
 
 # ======== GameWith 現環境最強 4 隊 ========
-team('sandrone-sc','{sandrone} 星輝超導','S',['星輝','超導'],
-  ['sandrone|wriothesley@2~.92|cyno@2~.88','odette|traveler-cryo~.85|sucrose~.82','yae|mitya@1~1|mitya~.92|alyosha~.88|beidou~.85','escoffier|vodyanitsa~.95|nicole~.95|qiqi~.88|diona~.88|alyosha~.88'],
-  note='{sandrone}站場重擊召喚光束，{odette}把超導轉為星輝反應，{yae}掛雷。', gw='TOP4')
-team('vesna-ssw','{vesna} 星輝擴散','S',['星輝','擴散'],
-  ['vesna|mizuki@2~.88','faruzan@6|traveler-cryo~.92|diona~.85|qiqi~.85|sucrose~.85','odette|traveler-cryo~.88','vodyanitsa|diona~.85|qiqi~.85|traveler-cryo~.85'],
-  note='{vesna}站場持續擴散冰元素觸發星輝，靠攻擊力縮放。', gw='TOP4')
-team('vesna-f2p','{vesna} 平民星輝','B',['星輝','平民'],
+team('anastasya-sc','{anastasya} 星超導','S',['星爍','超導'],
+  ['anastasya','odette|sucrose~.85|qiqi~.82|diona~.82','yae|mitya~.95|alyosha~.88|beidou~.85|sucrose~.85','danica|vodyanitsa~.9|escoffier~.9|nicole~.88|alyosha~.85|diona~.85|qiqi~.85'],
+  note='{anastasya}長按 E 進入攻擊型站場輸出；{danica}降冰雷抗、加攻並提供護盾。', gw='TOP4')
+team('sandrone-sc','{sandrone} 星超導','S',['星爍','超導'],
+  ['sandrone|wriothesley@2~.92|cyno@2~.88','odette|anastasya~1|traveler-cryo~.85|sucrose~.82','yae|mitya@1~1|mitya~.92|alyosha~.88|beidou~.85','danica|escoffier~.95|vodyanitsa~.92|nicole~.92|qiqi~.88|diona~.88|alyosha~.88'],
+  note='{sandrone}站場重擊召喚光束，{odette}把超導轉為星爍反應，{yae}掛雷。', gw='POP')
+team('danica-sc','{danica} 星超導主C','A',['星爍','超導'],
+  ['danica','odette|anastasya~1','yae|mitya~.95|alyosha~.88|sucrose~.85','valeriy|nicole~.92|alyosha~.88|qiqi~.85|diona~.85'],
+  note='{danica}攻擊型無法給盾（4 命前），由{valeriy}負責護盾。')
+team('vesna-ssw','{vesna} 星擴散','S',['星爍','擴散'],
+  ['vesna|mizuki@2~.88','anastasya|faruzan@6~.95|traveler-cryo~.9|diona~.85|qiqi~.85|sucrose~.85','odette|traveler-cryo~.88|faruzan~.85|sucrose~.82','vodyanitsa|diona~.85|qiqi~.85|traveler-cryo~.85'],
+  note='{vesna}站場持續擴散冰元素觸發星爍，靠攻擊力縮放。', gw='TOP4')
+team('vesna-f2p','{vesna} 平民星爍','B',['星爍','平民'],
   ['vesna','sucrose','traveler-cryo','diona'])
 team('zibai-lcr','{zibai} 月結晶','S',['月結晶','月兆'],
   ['zibai','linnea|gorou~.88','illuga@6|illuga~.92|gorou~.88|ineffa~.88|zhongli~.88','columbina|aino~.85|xingqiu~.8|yelan~.8'],
@@ -24,29 +30,29 @@ team('mavuika-overload','{mavuika} 超載','A',['超載'],
 team('mavuika-vape','{mavuika} 蒸發','A',['蒸發'],
   ['mavuika','furina|yelan~.9|mona~.88|xingqiu~.88','xilonen|citlali~.92|iansan~.9|kachina~.82','bennett|iansan~.92'])
 
-# ======== 星輝（Stellar） ========
-team('mitya-sc','{mitya} 星輝超導主C','A',['星輝','超導'],
+# ======== 星爍（Stellar） ========
+team('mitya-sc','{mitya} 星超導主C','A',['星爍','超導'],
   ['mitya','yae|alyosha~.9|beidou~.88|sucrose~.88','valeriy|sucrose~.88|diona~.88|qiqi~.88','odette|diona~.85|qiqi~.85|traveler-cryo~.85'],
   note='{mitya}長按 E 進入站場模式，以精通縮放，需要較高充能。')
-team('sandrone-mitya','{sandrone}＋{mitya} 後台星輝超導','A',['星輝','超導'],
+team('sandrone-mitya','{sandrone}＋{mitya} 後台星超導','A',['星爍','超導'],
   ['sandrone|traveler-cryo~.85','mitya','odette|sucrose~.85|qiqi~.85|diona~.85','escoffier|vodyanitsa~.95|nicole~.92|qiqi~.88|diona~.88|alyosha~.88'])
-team('mitya-f2p','{mitya} 平民星輝','B',['星輝','平民'],
+team('mitya-f2p','{mitya} 平民星爍','B',['星爍','平民'],
   ['mitya','valeriy|fischl~.9|alyosha~.9|beidou~.9','diona|traveler-cryo~.95|qiqi~.95','sucrose'])
-team('sandrone-f2p','{sandrone} 平民星輝','B',['星輝','平民'],
+team('sandrone-f2p','{sandrone} 平民星爍','B',['星爍','平民'],
   ['sandrone','diona@6|diona~.88|traveler-cryo~.88|layla~.85','alyosha|valeriy~.92|beidou~.9|fischl~.85','sucrose|lynette~.9|valeriy~.9|layla~.88'])
-team('sandrone-lc','{sandrone} 星輝月感電','A',['星輝','月感電'],
+team('sandrone-lc','{sandrone} 星爍月感電','A',['星爍','月感電'],
   ['sandrone','columbina|aino~.88','ineffa','xilonen|sucrose~.9'])
-team('travcryo-ssw','{traveler-cryo} 星輝擴散','A',['星輝','擴散'],
+team('travcryo-ssw','{traveler-cryo} 星擴散','A',['星爍','擴散'],
   ['traveler-cryo','odette|alyosha~.85|qiqi~.85|nicole~.85|diona~.82|sucrose~.82|escoffier~.85|rosaria~.8','vesna|mizuki~.9|varka~.88|wanderer~.85|ifa~.82|heizou~.82|venti~.85','vodyanitsa|faruzan@6~.95|sucrose~.85|qiqi~.82|diona~.82|lanyan~.82'])
-team('travcryo-sc','{traveler-cryo} 星輝超導','A',['星輝','超導'],
-  ['traveler-cryo','odette','yae|mitya~1|beidou@6~.88|fischl~.82','alyosha|qiqi~.95|nicole~.95|diona~.9|sucrose~.9'])
-team('travcryo-f2p','{traveler-cryo} 全四星星輝','B',['星輝','平民'],
+team('travcryo-sc','{traveler-cryo} 星超導','A',['星爍','超導'],
+  ['traveler-cryo','odette|anastasya~1','yae|mitya~1|beidou@6~.88|fischl~.82','danica|alyosha~.92|qiqi~.9|nicole~.92|diona~.88|sucrose~.88'])
+team('travcryo-f2p','{traveler-cryo} 全四星星爍','B',['星爍','平民'],
   ['traveler-cryo','beidou@6|beidou~.85','fischl|yae~1|ororon~.9','alyosha|qiqi~.95|nicole~.95|diona~.95|sucrose~.9'])
-team('wrio-sc','{wriothesley} 星輝超導','A',['星輝','超導'],
-  ['wriothesley|sandrone~1|cyno~.92|lohen~.9','odette|traveler-cryo~.88','yae|mitya~1|beidou@6~.9|fischl~.85','nicole|escoffier~.95|zhongli~.9|beidou@6~.9|diona@6~.88|alyosha~.88'])
-team('cyno-sc','{cyno} 星輝超導','A',['星輝','超導'],
-  ['cyno','yae|mitya~.95|alyosha~.88|beidou~.85','odette|traveler-cryo~.85','valeriy|nicole~.95|qiqi~.88|diona~.88|alyosha~.88'])
-team('mizuki-ssw','{mizuki} 星輝擴散','B',['星輝','擴散'],
+team('wrio-sc','{wriothesley} 星超導','A',['星爍','超導'],
+  ['wriothesley|sandrone~1|cyno~.92|lohen~.9','odette|anastasya~1|traveler-cryo~.88','yae|mitya~1|beidou@6~.9|fischl~.85','danica|nicole~.95|escoffier~.92|zhongli~.9|beidou@6~.9|diona@6~.88|alyosha~.88'])
+team('cyno-sc','{cyno} 星超導','A',['星爍','超導'],
+  ['cyno','yae|mitya~.95|alyosha~.88|beidou~.85','odette|anastasya~1|traveler-cryo~.85','danica|valeriy~.95|nicole~.95|qiqi~.88|diona~.88|alyosha~.88'])
+team('mizuki-ssw','{mizuki} 星擴散','B',['星爍','擴散'],
   ['mizuki','faruzan@6|faruzan~.85|sucrose~.85','odette|qiqi~.82|diona~.82','traveler-cryo|vodyanitsa~1|qiqi~.85|diona~.85'])
 team('mizuki-lc','{mizuki} 月感電','A',['月感電','月兆'],
   ['mizuki','yae|ororon~.9|fischl~.88|aino~.88','ineffa','columbina|aino~.9|furina~.88|kokomi~.85'])
@@ -116,7 +122,7 @@ team('venti-pyro','{venti} 魔女會','A',['魔女會','擴散'],
   ['venti','faruzan|prune~1|mona~.88','durin|mavuika~.95|fischl~.85|xingqiu~.85','nicole|bennett~.9'])
 team('wanderer-hex','{wanderer} 魔女會','A',['魔女會','風'],
   ['wanderer','faruzan|prune~.95|venti~.9|mona~.85','durin|fischl~.85|yelan~.85|xingqiu~.85','nicole|bennett~.9'])
-team('wanderer-ssw','{wanderer} 星輝擴散','A',['星輝','擴散'],
+team('wanderer-ssw','{wanderer} 星擴散','A',['星爍','擴散'],
   ['wanderer','faruzan','odette|traveler-cryo~.88','vodyanitsa|diona~.85|qiqi~.85|nicole~.85'])
 team('wanderer-lc','{wanderer} 月感電','A',['月感電','風'],
   ['wanderer','faruzan|sucrose~.88|linnea~.85','columbina|aino~.85|yelan~.85|xingqiu~.82','ineffa'])
@@ -326,7 +332,7 @@ team('heizou-ec','{heizou} 感電擴散','B',['感電','擴散'],
   ['heizou','xingqiu','beidou','fischl'])
 team('dori-ec','{dori} 感電擴散','C',['感電','擴散'],
   ['dori','sucrose','yelan|xingqiu~.95','beidou'])
-team('beidou-ec','{beidou} 四星感電擴散','B',['感電','平民'],
+team('beidou-ec','{beidou} 四星超導擴散','B',['感電','平民'],
   ['beidou','sucrose|heizou~.95','xingqiu','ororon|fischl~1|shinobu~.9|lisa~.85'])
 
 # ======== 岩 ========
@@ -372,10 +378,16 @@ team('freebies-geo','{amber} 配布火岩','C',['平民','岩'],
 
 # 新片語翻譯（隊名後綴／標籤）：繁中 → (日文, 英文)
 NEW_PHRASES = {
+  '{anastasya}長按 E 進入攻擊型站場輸出；{danica}降冰雷抗、加攻並提供護盾。': (
+    '{anastasya}はスキル長押しでアタッカー型として表で戦う。{danica}は氷・雷耐性ダウン、攻撃力バフ、シールドを担当。',
+    '{anastasya} holds Skill to enter her attacker form and stay on-field; {danica} shreds Cryo/Electro RES, buffs ATK and shields.'),
+  '{danica}攻擊型無法給盾（4 命前），由{valeriy}負責護盾。': (
+    '{danica}はアタッカー型ではシールドを張れない（4凸未満）ため、{valeriy}がシールドを担当。',
+    '{danica} cannot shield in attacker form (before C4), so {valeriy} provides the shield.'),
   '冰系': ('氷', 'Cryo'),
   '雷系': ('雷', 'Electro'),
   '平民月綻放': ('無課金月開花', 'F2P Lunar-Bloom'),
-  '星輝月感電': ('星電導＋月感電', 'Stellar + Lunar-Charged'),
+  '星爍月感電': ('星電導＋月感電', 'Stellar + Lunar-Charged'),
   '平民月結晶': ('無課金月結晶', 'F2P Lunar-Crystallize'),
   '下落融化': ('落下溶解', 'Plunge Melt'),
   '聚怪凍結': ('集敵凍結', 'Grouping Freeze'),
@@ -383,7 +395,7 @@ NEW_PHRASES = {
   '燃燒蒸發': ('燃焼蒸発', 'Burning Vaporize'),
   '雙水': ('ダブル水', 'Double Hydro'),
   '元素爆發凍結': ('元素爆発凍結', 'Burst Freeze'),
-  '後台星輝超導': ('裏星輝超電導', 'Off-field Stellar-Conduct'),
+  '後台星超導': ('裏星電導', 'Off-field Stellar-Conduct'),
   '逆蒸發': ('逆蒸発', 'Reverse Vaporize'),
   '逆融化': ('逆溶解', 'Reverse Melt'),
   '魔女會融化': ('魔女会溶解', 'Hexerei Melt'),
@@ -397,7 +409,7 @@ NEW_PHRASES = {
   '岩水': ('岩水', 'Geo/Hydro'),
   '岩蒸發': ('岩蒸発', 'Geo Vaporize'),
   '感電擴散': ('感電拡散', 'Electro-Charged Swirl'),
-  '四星感電擴散': ('星4感電拡散', 'All-4★ EC Swirl'),
+  '四星超導擴散': ('星4感電拡散', 'All-4★ EC Swirl'),
   '四星融化': ('星4溶解', 'All-4★ Melt'),
   '四星超綻放': ('星4超開花', 'All-4★ Hyperbloom'),
   '四星激化': ('星4激化', 'All-4★ Aggravate'),

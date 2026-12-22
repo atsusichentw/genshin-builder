@@ -15,16 +15,16 @@ TAGS = {
             'lyney', 'clorinde', 'navia', 'chiori', 'varesa', 'chasca', 'mualani', 'kinich', 'emilie', 'yoimiya', 'childe', 'ayato', 'yae',
             'keqing', 'cyno', 'tighnari', 'wanderer', 'xiao', 'eula', 'itto', 'diluc', 'klee', 'dehya', 'nilou', 'flins', 'nefer', 'zibai',
             'varka', 'lohen', 'sandrone', 'vesna', 'mitya', 'columbina', 'xiangling', 'beidou', 'razor', 'gaming', 'freminet',
-            'yanfei', 'sethos', 'sigewinne', 'mizuki', 'traveler-cryo', 'durin', 'ineffa', 'albedo', 'aloy', 'heizou'],
+            'yanfei', 'sethos', 'sigewinne', 'mizuki', 'traveler-cryo', 'durin', 'ineffa', 'albedo', 'aloy', 'heizou', 'anastasya', 'danica'],
     # 治療（C0 就能擔任生存位；命座才有治療的角色寫在 CONS_ROLES）
     'healer': ['bennett', 'barbara', 'qiqi', 'jean', 'kokomi', 'diona', 'noelle', 'sayu', 'shinobu', 'dori', 'yaoyao', 'baizhu', 'mika',
                'charlotte', 'sigewinne', 'xianyun', 'citlali', 'escoffier', 'jahoda', 'linnea', 'vodyanitsa', 'alyosha', 'xilonen',
                'chevreuse', 'ifa', 'kachina', 'lanyan', 'dahlia', 'kirara'],
     'shield': ['zhongli', 'noelle', 'diona', 'layla', 'kirara', 'thoma', 'xinyan', 'citlali', 'lanyan', 'ineffa', 'nicole', 'valeriy',
-               'dahlia', 'candace', 'beidou'],
+               'dahlia', 'candace', 'beidou', 'danica'],
     'vv': ['kazuha', 'sucrose', 'venti', 'jean', 'heizou', 'lynette', 'lanyan', 'traveler-anemo', 'ifa', 'jahoda', 'prune', 'xianyun', 'mizuki', 'sayu'],
     'buffer': ['bennett', 'kazuha', 'furina', 'xilonen', 'citlali', 'faruzan', 'sara', 'shenhe', 'yunjin', 'gorou', 'mona', 'sucrose',
-               'nicole', 'prune', 'chevreuse', 'mika', 'iansan', 'illuga', 'escoffier', 'nahida', 'yelan', 'xianyun', 'columbina', 'durin'],
+               'nicole', 'prune', 'chevreuse', 'mika', 'iansan', 'illuga', 'escoffier', 'nahida', 'yelan', 'xianyun', 'columbina', 'durin', 'anastasya', 'danica'],
     'moonsign': ['ineffa', 'lauma', 'aino', 'flins', 'nefer', 'jahoda', 'columbina', 'zibai', 'illuga', 'linnea'],
 }
 
@@ -32,12 +32,12 @@ POWER = {
     'furina': 6, 'kazuha': 6, 'bennett': 6, 'xilonen': 5, 'citlali': 5, 'nahida': 5, 'yelan': 5, 'xingqiu': 5, 'zhongli': 4,
     'escoffier': 5, 'columbina': 5, 'sucrose': 4, 'fischl': 4, 'shinobu': 3, 'xiangling': 4, 'baizhu': 3, 'kokomi': 3,
     'faruzan': 3, 'yae': 4, 'nicole': 4, 'odette': 4, 'vodyanitsa': 4, 'lauma': 4, 'illuga': 3, 'linnea': 4, 'aino': 3,
-    'jahoda': 2, 'prune': 3, 'durin': 4, 'chevreuse': 3,
+    'jahoda': 2, 'prune': 3, 'durin': 4, 'chevreuse': 3, 'anastasya': 5, 'danica': 5,
 }
 
 HEADER = """// =====================================================================
 // 配隊資料庫（自動產生，請改 tools/team_data.py、tools/cons_data.py 後執行 tools/build_teams.py）
-// 主要參考 GameWith「最強パーティ編成」與各角色凸評價（2026-12 / Ver.7.2），並以 KeqingMains 補充。
+// 主要參考 GameWith「最強パーティ編成」與各角色凸評價（2026-12 / Ver.7.3），並以 KeqingMains 補充。
 //
 // slots 語法（每隊 4 格，第 1 格為主C）：
 //   "a|b~.9|c@6~.8"  依序為候選，「~數字」是替補品質（1 = 最佳），「@N」需要 N 命以上
