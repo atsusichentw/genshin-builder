@@ -319,29 +319,20 @@
       if (p.src > 0 && !p.flex) {
         const first = tm.tpl.parsed && tm.tpl.parsed[i][0];
         if (first && first.type === 'char' && charMap[first.value]) {
-          why.push(t('whySub', { a: nameOf(p.key), b: nameOf(first.value) + (first.minC ? ` (C${first.minC})` : '') }));
+          why.push(t('whySub', { a: nameOf(p.key), b: nameOf(first.value) }));
         }
       }
       if (state.roster[p.key] && state.roster[p.key].pin) why.push(t('whyPin', { a: nameOf(p.key) }));
-    });
-    // 同一命座若已有「生存位改放」說明，就不再重複列出
-    const freedKeys = new Set(tm.why.filter((w) => w.freed).map((w) => w.key + ':' + w.lvl));
-    tm.why.forEach((w) => {
-      if (!w.freed && freedKeys.has(w.key + ':' + w.lvl)) return;
-      if (w.freed) why.push(t('whyFreed', { a: nameOf(w.key), n: w.lvl, t: tp(w.text), b: nameOf(w.freed) }));
-      else why.push((w.warn ? '⚠ ' : '') + t('whyCons', { a: nameOf(w.key), n: w.lvl, t: tp(w.text) }));
     });
     if (state.sustain && !tm.sustained) why.push(t('noSustain'));
 
     const members = tm.picks.map((p, i) => {
       const c = charMap[p.key];
-      const con = state.roster[p.key] ? state.roster[p.key].con : 0;
       const name = esc(nameOf(p.key));
       return `<div class="member r${c.rarity}">
         <div class="av"><img src="${c.img}" alt="${name}">
           <span class="role">${esc(roleOf(p.key, i))}</span>
           <span class="el el-${c.element}"></span>
-          <span class="clabel">C${con}</span>
           ${p.src > 0 && !p.flex ? `<span class="subb">${esc(t('subBadge'))}</span>` : ''}</div>
         <div class="mname">${name}</div>
       </div>`;
